@@ -6,6 +6,6 @@ Personal research repository: curated, verified learning material on game theory
 - [research/simulations.md](research/simulations.md) — executive simulations, one-by-one, with build notes
 - [research/papers_classic.md](research/papers_classic.md) — foundational + business-strategy papers
 - [research/papers_recent.md](research/papers_recent.md) — 2026 top-journal research + current affairs
-- [simulation/](simulation/) — the HTML simulation itself (not started yet)
+- [simulation/prisoners-dilemma/index.html](simulation/prisoners-dilemma/index.html) — repeated Prisoner's Dilemma vs. 6 AI strategies, built
 
 See `CLAUDE.md` for conventions, and `.claude/agents/game-theory-brain.md` for the curator subagent.

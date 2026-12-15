@@ -1,18 +1,28 @@
-# Game Theory Playground
+# House of Ledgers
 
 **[Open the playground →](index.html)**
 
-Four playable game-theory simulations set in the Indian startup and business world, plus a personal research archive this repo grew out of.
+A single-page game-theory playground: four playable simulations framed as a Game-of-Thrones-style political saga with a business twist (original Houses, not the show's own characters or places), plus a personal research archive this repo grew out of.
 
-## Simulations
+## The four trials
 
-- [index.html](index.html) — landing page / portfolio hub linking all four
-- [simulation/prisoners-dilemma/index.html](simulation/prisoners-dilemma/index.html) — **Price War**: repeated Prisoner's Dilemma vs. 6 AI strategies, Indian quick-commerce price-war framing
-- [simulation/beer-game/index.html](simulation/beer-game/index.html) — **Swadesh Snacks**: MIT Sloan Beer Game, supply-chain bullwhip effect, Indian D2C FMCG distribution chain (Kirana Store → Distributor → C&F Agent → Factory)
-- [simulation/fishbanks/index.html](simulation/fishbanks/index.html) — **Fishbanks: Konkan Coast**: shared fish stock, tragedy of the commons, Indian coastal fishery framing
-- [simulation/negotiation/index.html](simulation/negotiation/index.html) — **Term Sheet Day**: scored three-party negotiation, added value, Indian startup Series A term-sheet framing
+`index.html` is one self-contained file: a "Great Hall" cover screen with a persistent top nav lets you jump between all four chapters, each a classic game-theory simulation in disguise.
 
-Each simulation is a single self-contained HTML file — no build step, no server, no dependencies. Open any of them directly in a browser, or serve the repo root to browse from the landing page.
+- **Chapter I — The Broken Pact**: repeated Prisoner's Dilemma vs. 6 rival Houses (Thorne, Vrask, Korrath, Drammon, the Freeblades, Veyne), fixed vs. unknown game length, the Folk Theorem
+- **Chapter II — The Long Supply**: MIT Sloan Beer Game, supply-chain bullwhip effect, across four links of House Ashford's war-provisioning chain
+- **Chapter III — The Shared Tides**: Fishbanks-style shared resource, tragedy of the commons, four Houses fishing one silverfin shoal in the Saltmere
+- **Chapter IV — The Alliance Accord**: scored three-party negotiation, added value / integrative bargaining, a marriage-alliance merger between three Houses
+
+## Same chapters, as separate pages
+
+The four simulations also still exist as standalone single-file pages, same House of Ledgers theme and game logic, just unmerged and in their earlier (pre-merge) visual style — handy for linking to one trial on its own:
+
+- [simulation/prisoners-dilemma/index.html](simulation/prisoners-dilemma/index.html) — Chapter I
+- [simulation/beer-game/index.html](simulation/beer-game/index.html) — Chapter II
+- [simulation/fishbanks/index.html](simulation/fishbanks/index.html) — Chapter III
+- [simulation/negotiation/index.html](simulation/negotiation/index.html) — Chapter IV
+
+Each is a single self-contained HTML file — no build step, no server, no dependencies.
 
 ## Research archive
 

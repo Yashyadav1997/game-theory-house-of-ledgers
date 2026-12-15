@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Term Sheet Day — A Startup Funding Negotiation</title>
+<title>The Alliance Accord — House of Ledgers, Chapter IV</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -143,18 +143,18 @@
 
   <div class="wrap">
     <header>
-      <div class="kicker">Game Theory / Integrative Bargaining / Added Value / Indian Startup Funding</div>
-      <h1>Term Sheet Day</h1>
-      <p class="sub">You are the founder of Disha Labs, negotiating a Series A term sheet with two investors: Himalaya Ventures and Sahyadri Capital. All three of you must agree to the exact same package. No one can see the others' scoring — but every counter-offer they make tells you something about what they actually value.</p>
+      <div class="kicker">Chapter IV · Integrative Bargaining</div>
+      <h1>The Alliance Accord</h1>
+      <p class="sub">You speak for House Ashford, brokering an alliance accord with two other Houses: House Korrath and House Veyne. All three Houses must agree to the exact same terms. No House can see the others' true priorities — but every counter-demand they make tells you something about what they actually value.</p>
     </header>
 
     <section id="briefing" class="panel glass">
-      <h2>Your confidential position (Disha Labs)</h2>
-      <p>Disha Labs built the product and owns all the IP. Himalaya Ventures is leading this round with the largest check; Sahyadri Capital is co-investing for its strategic distribution reach. The three of you must agree on four terms of the term sheet. Here is exactly how <b>you</b> are scored out of 100 points total:</p>
+      <h2>Your confidential position (House Ashford)</h2>
+      <p>House Ashford holds the land and the old claim. House Korrath is leading this accord with the largest host; House Veyne is joining for its strategic trade routes. The three Houses must agree on four terms of the Accord. Here is exactly how <b>you</b> are scored out of 100 points total:</p>
       <div class="priority-list" id="novaPriorityList"></div>
-      <p>Your walk-away alternative (BATNA) — raising from a different investor syndicate instead — is worth <b>30 points</b> to you. If no deal is reached after 8 rounds, everyone walks away with half their BATNA value instead of a deal.</p>
-      <p>You don't know exactly how Himalaya and Sahyadri are scored — but their counter-offers each round will tell you what they're pushing hardest for, and what they're willing to give up. Read the pattern.</p>
-      <button class="start-btn" id="startBtn">Begin the term sheet negotiation →</button>
+      <p>Your walk-away alternative (BATNA) — raising a host from a different alliance of lesser houses instead — is worth <b>30 points</b> to you. If no accord is reached after 8 rounds, every House walks away with half their BATNA value instead of a deal.</p>
+      <p>You don't know exactly how House Korrath and House Veyne are scored — but their counter-demands each round will tell you what they're pushing hardest for, and what they're willing to give up. Read the pattern.</p>
+      <button class="start-btn" id="startBtn">Begin the alliance negotiation →</button>
     </section>
 
     <section id="game">
@@ -166,27 +166,27 @@
       <div class="issues-panel glass" id="issuesPanel"></div>
 
       <div class="propose-row">
-        <button class="propose-btn" id="proposeBtn">Propose this package →</button>
+        <button class="propose-btn" id="proposeBtn">Propose this accord →</button>
         <button class="ghost-btn" id="restartBtn">Start over</button>
       </div>
 
       <div class="history-panel glass" id="historyPanel" style="display:none">
-        <h3>Negotiation log</h3>
+        <h3>Council log</h3>
         <div id="historyList"></div>
       </div>
 
       <details class="info glass">
         <summary>Why this matters — integrative bargaining and added value</summary>
         <div class="body">
-          <p><b>Every issue here has a weight, not just a direction.</b> Himalaya and Sahyadri both generally want the opposite of what Disha Labs wants on every single term — but they don't want it <i>equally badly</i> on every term. That gap between "direction" and "intensity" is where all the value in this negotiation lives — the exact gap that shows up in every real Indian startup term sheet, where founders and investors rarely disagree equally hard on equity, board seats, milestones, and budget allocation. A naive 50/50 split on every single issue leaves real value on the table, because it treats every issue as equally important to everyone, when it almost never is.</p>
+          <p><b>Every issue here has a weight, not just a direction.</b> House Korrath and House Veyne both generally want the opposite of what House Ashford wants on every single term — but they don't want it <i>equally badly</i> on every term. That gap between "direction" and "intensity" is where all the value in this negotiation lives. A naive 50/50 split on every single issue leaves real value on the table, because it treats every issue as equally important to everyone, when it almost never is.</p>
           <p><b>Logrolling</b> — conceding fully on the issues you care about least, in exchange for getting your way on the one issue you care about most — is how skilled negotiators grow the total pie before they argue about how to split it. This is the live version of the "added value" math in Brandenburger &amp; Stuart's paper already in this repo's <code>papers_classic.md</code>: the size of the deal isn't fixed, and how it's structured changes how much total value exists to divide.</p>
-          <p><b>But creating more value and capturing more of it for yourself are two different problems</b> — this is Howard Raiffa's "negotiator's dilemma." The package that maximizes total value across all three parties isn't automatically the one that maximizes Disha Labs' own score. After this term sheet negotiation ends, compare your own point total to the total value created across all three parties, and see which one you actually optimized for.</p>
-          <p><b>You also learned the other parties' priorities only by watching what they pushed back on</b> — the same core idea as Spence's job-market signaling paper in <code>papers_classic.md</code>: real information gets revealed through costly, credible action (what someone keeps fighting for, round after round), not through what anyone simply states.</p>
+          <p><b>But creating more value and capturing more of it for yourself are two different problems</b> — this is Howard Raiffa's "negotiator's dilemma." The terms that maximize total value across all three Houses aren't automatically the ones that maximize House Ashford's own score. After this accord ends, compare your own point total to the total value created across all three Houses, and see which one you actually optimized for.</p>
+          <p><b>You also learned the other Houses' priorities only by watching what they pushed back on</b> — the same core idea as Spence's job-market signaling paper in <code>papers_classic.md</code>: real information gets revealed through costly, credible action (what someone keeps fighting for, round after round), not through what anyone simply states.</p>
         </div>
       </details>
     </section>
 
-    <footer>game theory research repository — simulation/negotiation — Indian startup term-sheet edition</footer>
+    <footer>house of ledgers — chapter iv: the alliance accord</footer>
   </div>
 
 <script>
@@ -196,36 +196,36 @@
   const MAX_ROUNDS = 8;
 
   const ISSUES = [
-    { key: 'equity', label: "Founder Equity Retained (Disha Labs' ownership share)",
-      levels: ['Disha Labs 50% / Himalaya 25% / Sahyadri 25%', 'Disha Labs 42.5% / Himalaya 28.75% / Sahyadri 28.75%', 'Disha Labs 35% / Himalaya 32.5% / Sahyadri 32.5%', 'Disha Labs 27.5% / Himalaya 36.25% / Sahyadri 36.25%', 'Disha Labs 20% / Himalaya 40% / Sahyadri 40%'] },
-    { key: 'control', label: 'Board Control',
-      levels: ['Disha Labs leads the board solely', 'Disha Labs leads, Himalaya holds a seat', 'Joint / rotating board control', 'Himalaya leads, Sahyadri holds a seat', 'Sahyadri leads the board solely'] },
-    { key: 'timeline', label: 'Runway to Next Milestone',
-      levels: ['3 months (aggressive sprint)', '6 months', '9 months', '12 months', '18 months (cushioned runway)'] },
-    { key: 'rnd', label: 'Product R&D vs GTM Budget Split',
-      levels: ['40% R&D / 60% GTM', '30% R&D / 70% GTM', '20% R&D / 80% GTM', '10% R&D / 90% GTM', '5% R&D / 95% GTM'] }
+    { key: 'equity', label: "Lands &amp; Levies Retained (House Ashford's share)",
+      levels: ['Ashford 50% / Korrath 25% / Veyne 25%', 'Ashford 42.5% / Korrath 28.75% / Veyne 28.75%', 'Ashford 35% / Korrath 32.5% / Veyne 32.5%', 'Ashford 27.5% / Korrath 36.25% / Veyne 36.25%', 'Ashford 20% / Korrath 40% / Veyne 40%'] },
+    { key: 'control', label: 'Council Seats',
+      levels: ['Ashford leads the council solely', 'Ashford leads, Korrath holds a seat', 'Joint / rotating council control', 'Korrath leads, Veyne holds a seat', 'Veyne leads the council solely'] },
+    { key: 'timeline', label: 'Truce Duration Before the Next Harvest Tithe',
+      levels: ['3 months (a rushed truce)', '6 months', '9 months', '12 months', '18 months (a generous truce)'] },
+    { key: 'rnd', label: 'Steel vs. Silver (army vs. trade-coin allocation)',
+      levels: ['40% Steel / 60% Silver', '30% Steel / 70% Silver', '20% Steel / 80% Silver', '10% Steel / 90% Silver', '5% Steel / 95% Silver'] }
   ];
   const ISSUE_KEYS = ISSUES.map(i => i.key);
 
   const PARTIES = {
-    nova:   { label: 'Disha Labs (You)', color: 'var(--nova)',   hex: '#22d3ee', bestAt1: true,
+    nova:   { label: 'House Ashford (You)', color: 'var(--nova)',   hex: '#22d3ee', bestAt1: true,
       weights: { equity: 20, control: 35, timeline: 20, rnd: 25 }, reservation: 30, impasseValue: 15 },
-    atlas:  { label: 'Himalaya Ventures', color: 'var(--atlas)', hex: '#fbbf24', bestAt1: false,
+    atlas:  { label: 'House Korrath', color: 'var(--atlas)', hex: '#fbbf24', bestAt1: false,
       weights: { equity: 30, control: 20, timeline: 30, rnd: 20 }, reservation: 65, impasseValue: 33 },
-    zenith: { label: 'Sahyadri Capital', color: 'var(--zenith)', hex: '#a78bfa', bestAt1: false,
+    zenith: { label: 'House Veyne', color: 'var(--zenith)', hex: '#a78bfa', bestAt1: false,
       weights: { equity: 35, control: 10, timeline: 15, rnd: 40 }, reservation: 65, impasseValue: 33 }
   };
   const AI_PARTIES = ['atlas', 'zenith'];
 
   const AI_PAIN_LINES = {
-    atlas: { equity: "This equity split still doesn't reflect the check size we're writing. We need more ownership.",
-      control: "We're leading this round — we need a real board seat and real say, not just capital.",
-      timeline: "This runway is too aggressive. Eighteen months of cushion is how you avoid a down round.",
-      rnd: "Too much of this budget is still going to R&D instead of proving out growth metrics for the next round." },
-    zenith: { equity: "Our capital is carrying real risk at this stage. The equity split needs to reflect that.",
-      control: "We're comfortable with a lighter hand on the board, honestly — governance isn't our fight.",
-      timeline: "We'd like to see a longer runway before the next milestone check-in, but we're not rigid on it.",
-      rnd: "There's too much budget still earmarked for R&D. We'd rather see it scaling go-to-market." }
+    atlas: { equity: "This share still doesn't reflect the host we're committing. We need more land and levies.",
+      control: "We're leading this host — we need a real council seat and real say, not just swords.",
+      timeline: "This truce is too short. A generous truce is how you avoid marching into a bad winter.",
+      rnd: "Too much is still going to steel instead of proving out the trade routes for next season." },
+    zenith: { equity: "Our ships are carrying real risk on this venture. The share needs to reflect that.",
+      control: "We're comfortable with a lighter hand on the council, honestly — governance isn't our fight.",
+      timeline: "We'd like to see a longer truce before the next tithe comes due, but we're not rigid on it.",
+      rnd: "There's too much still earmarked for steel. We'd rather see it spent widening the trade routes." }
   };
 
   const briefingSection = document.getElementById('briefing');

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Price War — The Quick-Commerce Dilemma</title>
+<title>The Broken Pact — House of Ledgers, Chapter I</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -396,30 +396,30 @@
 
   <div class="wrap">
     <header>
-      <div class="kicker">Game Theory / Repeated Games / India's Quick-Commerce Wars</div>
-      <h1>Price War</h1>
-      <p class="sub">You run a quick-commerce startup going head-to-head with a rival app for the same dark-store customers. Play week after week against a chosen rival strategy. Watch what holding your margins is actually worth — and what happens to it when the funding round has a known closing date.</p>
+      <div class="kicker">Chapter I · Repeated Games</div>
+      <h1>The Broken Pact</h1>
+      <p class="sub">You lead House Ashford, sharing the Shiverpass trade route with a rival House. Play season after season against a chosen rival's temperament. Watch what honoring the pact is actually worth — and what happens to it when both Houses know exactly when the alliance ends.</p>
     </header>
 
     <section id="setup" class="glass setup">
       <div class="setup-row">
         <div class="setup-col">
-          <span class="setup-label">Choose your rival app</span>
+          <span class="setup-label">Choose your rival House</span>
           <div class="strategy-grid" id="strategyGrid"></div>
         </div>
         <div class="setup-col" style="max-width:320px;">
-          <span class="setup-label">Game length</span>
+          <span class="setup-label">Length of the pact</span>
           <div class="mode-row">
             <button class="mode-btn active" data-mode="fixed" id="modeFixedBtn">
-              Fixed — 10 rounds
-              <div class="mode-desc">Both players know exactly when it ends.</div>
+              Fixed — 10 seasons
+              <div class="mode-desc">Both Houses know exactly when the pact ends.</div>
             </button>
             <button class="mode-btn" data-mode="unknown" id="modeUnknownBtn">
               Unknown length
-              <div class="mode-desc">Ends at random. Neither player knows when.</div>
+              <div class="mode-desc">Ends without warning. Neither House knows when.</div>
             </button>
           </div>
-          <button class="start-btn" id="startBtn">Launch the price war →</button>
+          <button class="start-btn" id="startBtn">Open the Shiverpass season →</button>
         </div>
       </div>
     </section>
@@ -429,75 +429,75 @@
 
       <div class="scoreboard">
         <div class="score-card you glass">
-          <div class="who">Your Startup</div>
+          <div class="who">House Ashford</div>
           <div class="val" id="youScore">0</div>
-          <div class="strat">Founder-led</div>
+          <div class="strat">"We Endure, We Profit"</div>
         </div>
         <div class="score-card opp glass">
-          <div class="who">Rival App</div>
+          <div class="who">Rival House</div>
           <div class="val" id="oppScore">0</div>
           <div class="strat" id="oppStratLabel">—</div>
         </div>
       </div>
 
-      <div class="round-indicator" id="roundIndicator">Round <b>1</b></div>
+      <div class="round-indicator" id="roundIndicator">Season <b>1</b></div>
 
       <div class="main-grid">
         <div class="matrix-card glass">
-          <div class="matrix-title">Quarterly profit matrix (you, rival), ₹ crore notional</div>
+          <div class="matrix-title">Seasonal toll matrix (you, rival), gold marks</div>
           <div class="matrix">
             <div class="corner"></div>
-            <div class="colhead">Rival: Hold Price</div>
-            <div class="colhead">Rival: Discount War</div>
-            <div class="rowhead">You: Hold Price</div>
+            <div class="colhead">Rival: Honor the Pact</div>
+            <div class="colhead">Rival: Raid the Caravan</div>
+            <div class="rowhead">You: Honor the Pact</div>
             <div class="cell" data-cell="CC"><span class="p1">3</span> , <span class="p2">3</span></div>
             <div class="cell" data-cell="CD"><span class="p1">0</span> , <span class="p2">5</span></div>
-            <div class="rowhead">You: Discount War</div>
+            <div class="rowhead">You: Raid the Caravan</div>
             <div class="cell" data-cell="DC"><span class="p1">5</span> , <span class="p2">0</span></div>
             <div class="cell" data-cell="DD"><span class="p1">1</span> , <span class="p2">1</span></div>
           </div>
         </div>
 
         <div class="arena-card glass">
-          <div class="flavor" id="flavorText">Set this week's pricing. Will you hold your margins, or slash prices to grab share?</div>
+          <div class="flavor" id="flavorText">Decide this season's conduct on the Shiverpass: will you honor the pact, or raid the caravan?</div>
           <div class="action-row">
             <button class="action-btn cooperate" id="cooperateBtn">
-              <span class="emoji">🤝</span> Hold Price
+              <span class="emoji">🤝</span> Honor the Pact
             </button>
             <button class="action-btn defect" id="defectBtn">
-              <span class="emoji">⚔️</span> Discount War
+              <span class="emoji">⚔️</span> Raid the Caravan
             </button>
           </div>
         </div>
       </div>
 
       <div class="chart-card glass">
-        <div class="chart-title">Cumulative quarterly profit (₹ crore notional)</div>
+        <div class="chart-title">Cumulative gold marks banked, by season</div>
         <svg id="chart" viewBox="0 0 600 160" preserveAspectRatio="none"></svg>
       </div>
 
       <div class="history-card glass">
-        <div class="history-title">Round-by-round history</div>
+        <div class="history-title">Season-by-season history</div>
         <div class="history-strip" id="historyStrip"></div>
       </div>
 
       <div class="controls-row">
-        <button class="ghost-btn" id="newGameBtn">New game</button>
-        <button class="ghost-btn" id="changeOppBtn">Change rival / mode</button>
+        <button class="ghost-btn" id="newGameBtn">New pact</button>
+        <button class="ghost-btn" id="changeOppBtn">Change rival House / term</button>
       </div>
 
       <details class="info glass">
-        <summary>Why this matters — the theory behind the game</summary>
+        <summary>Why this matters — the theory behind the pact</summary>
         <div class="body">
-          <p><b>Holding your margins is the best joint outcome for both apps (3,3), but discounting is each founder's dominant move in any single quarter</b> — whatever the rival does, slashing prices grabs more orders this week. Played once, two rational founders both discount and get (1,1), worse off than if they'd both held price. That's the dilemma every quick-commerce founder in India has lived through since 2022.</p>
-          <p><b>Fixed, known length:</b> if both apps know the funding runway ends in 10 quarters, backward induction unravels price discipline completely. In the last quarter — with no future round to protect — the dominant move is to discount hard for growth metrics that quarter's board deck needs. Knowing that, the second-to-last quarter is effectively the last one that matters, so discount there too. The logic chains all the way back to quarter 1. (Yale ECON 159, lectures 21-24.)</p>
-          <p><b>Unknown length:</b> when neither app knows which quarter is its last — because nobody knows exactly when the next funding round (or the music) stops — every quarter might not be the last one. There's always a "shadow of the future." That's enough to sustain mutual price discipline as an equilibrium, if the probability of continuing is high enough. This is the core idea behind the Folk Theorem (MIT 14.12, lecture 14, "Implicit Cartels") — and it's a big part of why India's quick-commerce price wars cooled off once investors made clear the easy money had an end date.</p>
-          <p>Try beating <b>Tit-for-Tat</b> in both modes — it's famously hard to beat, and the mode you're in changes what "beating it" even means.</p>
+          <p><b>Honoring the pact is the best joint outcome for both Houses (3,3), but raiding is each House's dominant move in any single season</b> — whatever the rival House does, raiding the caravan grabs more gold this season. Played once, two rational Houses both raid and get (1,1), worse off than if they'd both honored the pact. That's the dilemma every border lord along the Shiverpass has lived through for a thousand years.</p>
+          <p><b>Fixed, known length:</b> if both Houses know the pact's term ends in 10 seasons, backward induction unravels trust completely. In the last season — with no future season to protect — the dominant move is to raid for everything the caravan carries. Knowing that, the second-to-last season is effectively the last one that matters, so raid there too. The logic chains all the way back to season 1. (Yale ECON 159, lectures 21-24.)</p>
+          <p><b>Unknown length:</b> when neither House knows which season is its last — because nobody knows exactly when the pact ends, or when winter finally breaks it — every season might not be the last one. There's always a shadow of the future. That's enough to sustain mutual trust as an equilibrium, if the chance of the pact continuing is high enough. This is the core idea behind the Folk Theorem (MIT 14.12, lecture 14, "Implicit Cartels") — and it's a big part of why long-standing alliances between Great Houses hold even without a written law to enforce them.</p>
+          <p>Try beating <b>House Korrath's Mirror</b> in both modes — it's famously hard to beat, and which mode you're in changes what "beating it" even means.</p>
         </div>
       </details>
     </section>
 
-    <footer>game theory research repository — simulation/prisoners-dilemma — Indian quick-commerce edition</footer>
+    <footer>house of ledgers — chapter i: the broken pact</footer>
   </div>
 
 <script>
@@ -506,33 +506,33 @@
 
   const STRATEGIES = {
     allCoop: {
-      name: "Always Holds Price",
-      desc: "Never discounts, every week, no matter what you do. The rival that never joins the race to the bottom.",
+      name: "House Thorne — The Honor-Bound",
+      desc: "Never raids, season after season, no matter the provocation. The House that never joins a raiding war.",
       fn: (history) => 'C'
     },
     allDefect: {
-      name: "Always Discounts",
-      desc: "Permanently burning cash on discounts. Exploits any pricing discipline relentlessly.",
+      name: "House Vrask — The Oathbreakers",
+      desc: "Raids the caravan every season without fail. Exploits any trust relentlessly.",
       fn: (history) => 'D'
     },
     titForTat: {
-      name: "Tit-for-Tat",
-      desc: "Holds price first, then mirrors your last move exactly. Famously hard to beat.",
+      name: "House Korrath — The Mirror",
+      desc: "Honors the pact first, then mirrors your last move exactly. Famously hard to outplay.",
       fn: (history) => history.length === 0 ? 'C' : history[history.length-1].you
     },
     grim: {
-      name: "Grim Trigger",
-      desc: "Holds price until you discount once, then discounts forever. Unforgiving.",
+      name: "House Drammon — The Unforgiving",
+      desc: "Honors the pact until you raid once, then raids forever after. No second chances.",
       fn: (history) => history.some(r => r.you === 'D') ? 'D' : 'C'
     },
     random: {
-      name: "Random",
-      desc: "Flips a coin each week. No pattern to exploit — some growth teams really do run like this.",
+      name: "The Freeblades — Hired Swords",
+      desc: "A mercenary company with no banner and no pattern. Some seasons they raid, some they don't — nobody knows why.",
       fn: () => Math.random() < 0.5 ? 'C' : 'D'
     },
     titFor2Tats: {
-      name: "Tit-for-Two-Tats",
-      desc: "Only retaliates after you discount twice in a row. More forgiving than Tit-for-Tat.",
+      name: "House Veyne — The Patient",
+      desc: "Only retaliates after you raid twice running. More forgiving than House Korrath's mirror.",
       fn: (history) => {
         if (history.length < 2) return 'C';
         const last = history[history.length-1], prev = history[history.length-2];
@@ -546,10 +546,10 @@
   };
 
   const FLAVOR = {
-    CC: ["Both apps held their prices. Unit economics actually look sane this week.", "Price discipline held, for now — the CFOs of both apps can breathe.", "Nobody tried to buy growth with investor cash. Everybody's burn rate says thank you."],
-    CD: ["You held your prices. They launched a flash-discount and ate your orders.", "Classic growth-hacking move: you played it steady, they didn't.", "That's the risk of pricing discipline: it only works if both sides keep it."],
-    DC: ["You discounted while they held firm: you grab the orders, at their expense this week.", "A short-term GMV win. Not exactly sustainable, but the dashboard looks great.", "They held the line. You didn't return the favor."],
-    DD: ["Mutual discounting, the one-shot Nash equilibrium. Nobody actually wins — just two burn rates on fire.", "Fear of losing share bred more discounting. This is what a price war produces.", "Both of you protected your market share, and both of you lost margin."]
+    CC: ["Both Houses honored the pact. The Shiverpass stays quiet, and both treasuries stay healthy.", "Trust held, for now — the stewards of both Houses can breathe easy.", "Neither House reached for the easy coin. Both granaries thank them for it."],
+    CD: ["You honored the pact. They raided your caravan under cover of night.", "An old border trick: you played it steady, they didn't.", "That's the risk of honor: it only works if both sides keep their word."],
+    DC: ["You raided while they held firm: the caravan's gold is yours this season, at their expense.", "A short-term windfall. Not exactly honorable, but the treasury looks great.", "They held the pact. You didn't return the favor."],
+    DD: ["Mutual raiding, the one-shot Nash equilibrium. Nobody actually wins — just two granaries on fire.", "Fear of being raided bred more raiding. This is what a broken pact produces.", "Both of you protected your pride, and both of you lost the harvest."]
   };
 
   let state = null;
@@ -622,10 +622,10 @@
     setupSection.style.display = 'none';
     gameSection.classList.add('visible');
     gameoverBanner.classList.remove('visible');
-    oppStratLabel.textContent = STRATEGIES[state.strategy].name + (state.mode === 'unknown' ? ' - unknown length' : ' - 10 rounds');
+    oppStratLabel.textContent = STRATEGIES[state.strategy].name + (state.mode === 'unknown' ? ' - unknown length' : ' - 10 seasons');
     youScoreEl.textContent = '0';
     oppScoreEl.textContent = '0';
-    flavorText.textContent = "Set this week's pricing. Will you hold your margins, or slash prices to grab share?";
+    flavorText.textContent = "Decide this season's conduct on the Shiverpass: will you honor the pact, or raid the caravan?";
     historyStrip.innerHTML = '';
     clearMatrixHighlight();
     updateRoundIndicator();
@@ -642,9 +642,9 @@
 
   function updateRoundIndicator(){
     if (state.mode === 'fixed'){
-      roundIndicator.innerHTML = 'Round <b>' + state.round + '</b> of <b>' + state.maxRounds + '</b>';
+      roundIndicator.innerHTML = 'Season <b>' + state.round + '</b> of <b>' + state.maxRounds + '</b>';
     } else {
-      roundIndicator.innerHTML = 'Round <b>' + state.round + '</b> <span style="opacity:0.6">(length unknown)</span>';
+      roundIndicator.innerHTML = 'Season <b>' + state.round + '</b> <span style="opacity:0.6">(the pact\'s end is unknown)</span>';
     }
   }
 
@@ -704,12 +704,12 @@
     state.over = true;
     setButtonsEnabled(false);
     let verdict;
-    if (state.youScore > state.oppScore) verdict = "Your startup came out ahead.";
-    else if (state.youScore < state.oppScore) verdict = "The rival app came out ahead.";
-    else verdict = "A dead heat.";
-    gameoverBanner.innerHTML = '<b>Game over</b> after ' + state.history.length + ' quarters. Final profit: You ₹' + state.youScore + ' cr, Rival ₹' + state.oppScore + ' cr. ' + verdict;
+    if (state.youScore > state.oppScore) verdict = "House Ashford came out ahead.";
+    else if (state.youScore < state.oppScore) verdict = "The rival House came out ahead.";
+    else verdict = "A dead heat — pact and raid alike, in the end.";
+    gameoverBanner.innerHTML = '<b>The pact is settled</b> after ' + state.history.length + ' seasons. Final tally: House Ashford banked Ⓖ' + state.youScore + ', the rival House banked Ⓖ' + state.oppScore + '. ' + verdict;
     gameoverBanner.classList.add('visible');
-    roundIndicator.innerHTML = 'Finished at round <b>' + state.history.length + '</b>';
+    roundIndicator.innerHTML = 'Finished at season <b>' + state.history.length + '</b>';
   }
 
   function addHistoryItem(roundNum, youMove, oppMove){

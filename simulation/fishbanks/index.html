@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Fishbanks: Konkan Coast — The Tragedy of the Commons</title>
+<title>The Shared Tides — House of Ledgers, Chapter III</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -153,19 +153,19 @@
 
   <div class="wrap">
     <header>
-      <div class="kicker">Game Theory / Common-Pool Resources / Tragedy of the Commons / Konkan Coast</div>
-      <h1>Fishbanks: Konkan Coast</h1>
-      <p class="sub">You run one fishing company off India's Konkan coast, competing with three others for a single shared pomfret and mackerel stock in the Arabian Sea. No one owns the sea, no one pays for depleting it, and no one can stop anyone else from fishing. Decide how many boats to send out each year — and watch what "everyone acting rationally" does to a resource that belongs to no one, the same dynamic behind India's own real declining catch-per-boat data off Maharashtra and Gujarat.</p>
+      <div class="kicker">Chapter III · The Tragedy of the Commons</div>
+      <h1>The Shared Tides</h1>
+      <p class="sub">You lead House Ashford's fleet upon the Saltmere, competing with three rival Houses for a single shared silverfin shoal. No House owns the water, none pays for depleting it, and none can stop another from fishing. Decide how many ships to send out each year — and watch what "every House acting rationally" does to a resource that belongs to no one.</p>
     </header>
 
     <section id="setup" class="glass setup">
-      <span class="setup-label">Fishery fragility</span>
+      <span class="setup-label">The Saltmere's fragility</span>
       <div class="difficulty-grid" id="difficultyGrid"></div>
 
-      <span class="setup-label">Your three competitors this game</span>
+      <span class="setup-label">The three rival Houses this game</span>
       <div class="competitor-list" id="competitorList"></div>
 
-      <button class="start-btn" id="startBtn">Set sail from the Konkan coast →</button>
+      <button class="start-btn" id="startBtn">Set sail onto the Saltmere →</button>
     </section>
 
     <section id="game">
@@ -174,28 +174,28 @@
 
       <div class="stock-gauge glass">
         <div class="stock-gauge-top">
-          <span class="label">Shared fish stock (Arabian Sea)</span>
+          <span class="label">Shared silverfin stock (the Saltmere)</span>
           <span class="value" id="stockValue">1000</span>
         </div>
         <div class="stock-bar-track"><div class="stock-bar-fill" id="stockBarFill"></div></div>
-        <div class="stock-gauge-note">Fish regrow each year, but only up to a point — and the closer the stock gets to zero, the less it can regrow.</div>
+        <div class="stock-gauge-note">Silverfin regrow each year, but only up to a point — and the closer the stock gets to zero, the less it can regrow.</div>
       </div>
 
       <div class="company-grid" id="companyGrid"></div>
 
       <div class="advance-row">
-        <button class="advance-btn" id="advanceBtn">Deploy boats → Fish this year</button>
+        <button class="advance-btn" id="advanceBtn">Deploy ships → Fish this year</button>
         <button class="ghost-btn" id="changeSetupBtn">Change setup</button>
       </div>
 
       <div class="chart-card glass">
-        <div class="chart-title">Shared fish stock over time</div>
+        <div class="chart-title">Shared silverfin stock over time</div>
         <div class="chart-sub">This is the commons. Once it hits bottom, it stays there — fishing effort can't bring back a collapsed stock within the game.</div>
         <svg id="chartStock" viewBox="0 0 640 200" preserveAspectRatio="none"></svg>
       </div>
 
       <div class="chart-card glass">
-        <div class="chart-title">Cumulative profit per company</div>
+        <div class="chart-title">Cumulative marks banked per House</div>
         <div class="chart-sub">Whoever fishes hardest, soonest, often leads on paper — right up until the stock they all depend on gives out.</div>
         <svg id="chartProfit" viewBox="0 0 640 200" preserveAspectRatio="none"></svg>
         <div class="legend" id="legendProfit"></div>
@@ -204,14 +204,14 @@
       <details class="info glass">
         <summary>Why this matters — the tragedy of the commons</summary>
         <div class="body">
-          <p><b>Garrett Hardin's 1968 essay</b> gave this its name: when a resource is shared, nobody owns the cost of depleting it, so each user's individually rational move is to take as much as they can, now, before someone else does. No one here is being irrational or malicious — every company is just responding to its own incentives. The tragedy is that this is exactly what destroys the shared resource — and it's not hypothetical: India's own Central Marine Fisheries Research Institute has tracked falling catch-per-unit-effort off the Konkan and Malabar coasts for years, for exactly this reason.</p>
-          <p><b>Notice Matsya Sustainable Fisheries.</b> It deliberately holds back, targeting only half of the stock's own natural regrowth each year — real restraint, not a token gesture. Watch what happens to the stock anyway if Konkan Trawlers Pvt Ltd and Sagar Fishing Co-operative keep fishing at their own fixed pace regardless. One party's self-restraint can slow the decline, but it can't unilaterally fix a shared-resource problem — it still ends in the same place unless <i>everyone's</i> combined effort stays under what the stock can regrow.</p>
-          <p><b>The same shape, a third way:</b> the Beer Game (our previous simulation) showed how local, well-intentioned decisions can wreck a shared system purely through structural delay, with no one to blame. This one shows the same breakdown happening through a shared, depletable resource instead of a shared supply chain. In both, the fix isn't "try harder" or "be more careful" — it's a structural change: enforceable catch limits, quotas, or property rights that make the true cost of overfishing fall on whoever causes it. That's the real-world answer real fisheries use (India's own seasonal fishing ban during the monsoon is one such rule) — and it's also, abstractly, a coordination problem the repeated-game Folk Theorem (see the Prisoner's Dilemma simulation) says can only be solved if players can observe each other and threaten credible future punishment.</p>
+          <p><b>Garrett Hardin's 1968 essay</b> gave this its name: when a resource is shared, nobody owns the cost of depleting it, so each House's individually rational move is to take as much as it can, now, before another House does. No House here is being irrational or malicious — each is just responding to its own incentives. The tragedy is that this is exactly what destroys the shared resource.</p>
+          <p><b>Notice House Thorne.</b> It deliberately holds back, taking only half of the shoal's own natural regrowth each year — real restraint, not a token gesture. Watch what happens to the stock anyway if House Vrask and House Korrath keep fishing at their own pace regardless. One House's self-restraint can slow the decline, but it can't unilaterally fix a shared-resource problem — it still ends in the same place unless <i>every</i> House's combined effort stays under what the stock can regrow.</p>
+          <p><b>The same shape, a third way:</b> The Long Supply (our previous trial) showed how local, well-intentioned decisions can wreck a shared system purely through structural delay, with no one to blame. This one shows the same breakdown happening through a shared, depletable resource instead of a shared supply chain. In both, the fix isn't "try harder" or "be more careful" — it's a structural change: enforceable catch limits, quotas, or rights that make the true cost of overfishing fall on whoever causes it. That's also, abstractly, a coordination problem the repeated-game Folk Theorem (see The Broken Pact) says can only be solved if Houses can observe each other and threaten credible future punishment.</p>
         </div>
       </details>
     </section>
 
-    <footer>game theory research repository — simulation/fishbanks — Konkan coast edition</footer>
+    <footer>house of ledgers — chapter iii: the shared tides</footer>
   </div>
 
 <script>
@@ -224,22 +224,22 @@
   const MAX_BOATS = 30;
 
   const DIFFICULTIES = {
-    balanced:  { name: 'Balanced fishery',  desc: 'K=1000, growth rate 0.35. A healthy but not invincible stock.', K: 1000, r: 0.35, q: 0.01, collapseAt: 15 },
-    fragile:   { name: 'Fragile fishery',   desc: 'K=700, growth rate 0.22. Slower to recover from overfishing — the real-world case of long-lived, slow-breeding species.', K: 700, r: 0.22, q: 0.012, collapseAt: 12 },
-    resilient: { name: 'Resilient fishery', desc: 'K=1200, growth rate 0.5. Fast-breeding stock that can absorb more pressure before trouble starts.', K: 1200, r: 0.5, q: 0.009, collapseAt: 15 }
+    balanced:  { name: "The Saltmere's Bounty", desc: 'K=1000, growth rate 0.35. A healthy but not invincible stock.', K: 1000, r: 0.35, q: 0.01, collapseAt: 15 },
+    fragile:   { name: 'The Dying Tide',        desc: 'K=700, growth rate 0.22. Slower to recover from overfishing — the real-world case of long-lived, slow-breeding species.', K: 700, r: 0.22, q: 0.012, collapseAt: 12 },
+    resilient: { name: 'The Teeming Sea',       desc: 'K=1200, growth rate 0.5. Fast-breeding stock that can absorb more pressure before trouble starts.', K: 1200, r: 0.5, q: 0.009, collapseAt: 15 }
   };
 
   const COMPANIES = {
-    player:      { label: 'Your Company',               color: 'var(--player)',      hex: '#22d3ee' },
-    aggressive:  { label: 'Konkan Trawlers Pvt Ltd',     color: 'var(--aggressive)', hex: '#fb7185' },
-    steady:      { label: 'Sagar Fishing Co-operative',  color: 'var(--steady)',    hex: '#fbbf24' },
-    sustainable: { label: 'Matsya Sustainable Fisheries', color: 'var(--sustainable)', hex: '#34d399' }
+    player:      { label: 'House Ashford', color: 'var(--player)',      hex: '#22d3ee' },
+    aggressive:  { label: 'House Vrask',   color: 'var(--aggressive)', hex: '#fb7185' },
+    steady:      { label: 'House Korrath', color: 'var(--steady)',    hex: '#fbbf24' },
+    sustainable: { label: 'House Thorne',  color: 'var(--sustainable)', hex: '#34d399' }
   };
   const COMPANY_ORDER = ['player','aggressive','steady','sustainable'];
   const COMPANY_NOTES = {
-    aggressive: 'Always deploys close to its full fleet, every year, regardless of stock level.',
-    steady: 'Deploys the same fixed number of boats every year, never adjusting to the stock.',
-    sustainable: 'Targets only half of the stock\'s own current regrowth — genuine, deliberate restraint.'
+    aggressive: 'Always sends out its full fleet, season after season, regardless of the shoal\'s health.',
+    steady: 'Sends the same fixed number of ships every season, never adjusting to the shoal.',
+    sustainable: 'Takes only half of the shoal\'s own current regrowth — genuine, deliberate restraint.'
   };
 
   let selectedDifficulty = 'balanced';
@@ -424,17 +424,17 @@
       const catchDisplay = revealed ? cs.catchThisRound.toFixed(0) : '\u2013';
       let body =
         '<div class="co-name">' + meta.label + '</div>' +
-        '<div class="co-sub">' + (c === 'player' ? 'you choose boats each year' : COMPANY_NOTES[c]) + '</div>' +
+        '<div class="co-sub">' + (c === 'player' ? 'you choose ships each year' : COMPANY_NOTES[c]) + '</div>' +
         '<div class="co-stats">' +
-          '<div class="stat-box"><div class="lbl">Boats this year</div><div class="v">' + boatsDisplay + '</div></div>' +
+          '<div class="stat-box"><div class="lbl">Ships this year</div><div class="v">' + boatsDisplay + '</div></div>' +
           '<div class="stat-box"><div class="lbl">Catch this year</div><div class="v">' + catchDisplay + '</div></div>' +
-          '<div class="stat-box ' + (cs.cumulativeProfit < 0 ? 'bad' : 'good') + '"><div class="lbl">Cumulative profit</div><div class="v">₹' + cs.cumulativeProfit.toFixed(0) + '</div></div>' +
+          '<div class="stat-box ' + (cs.cumulativeProfit < 0 ? 'bad' : 'good') + '"><div class="lbl">Cumulative profit</div><div class="v">Ⓖ' + cs.cumulativeProfit.toFixed(0) + '</div></div>' +
           '<div class="stat-box"><div class="lbl">Fleet cap</div><div class="v">' + MAX_BOATS + '</div></div>' +
         '</div>';
 
       if (c === 'player'){
         body += '<div class="order-input-wrap">' +
-          '<label>Boats to deploy this year</label>' +
+          '<label>Ships to deploy this year</label>' +
           '<input type="number" min="0" max="' + MAX_BOATS + '" class="order-input" id="order-player" value="' + suggestedPlayerBoats() + '" />' +
           '<div class="suggestion">Sustainable-yield suggestion: <b>' + suggestedPlayerBoats() + '</b> — matches only half the stock\'s current regrowth. Even following it, the stock may still decline if others overfish.</div>' +
         '</div>';
@@ -504,17 +504,17 @@
 
   function showGameOver(){
     const totalFish = COMPANY_ORDER.reduce((a,c) => a + state.companyState[c].catchHistory.reduce((x,y)=>x+y,0), 0);
-    const perRole = COMPANY_ORDER.map(c => COMPANIES[c].label + ': ₹' + state.companyState[c].cumulativeProfit.toFixed(0)).join(' &nbsp;·&nbsp; ');
+    const perRole = COMPANY_ORDER.map(c => COMPANIES[c].label + ': Ⓖ' + state.companyState[c].cumulativeProfit.toFixed(0)).join(' &nbsp;·&nbsp; ');
 
     gameoverBanner.classList.toggle('collapse', state.collapsed);
     gameoverBanner.innerHTML =
       (state.collapsed
-        ? '<h3>The fishery has collapsed</h3><div>The shared stock fell to ' + Math.round(state.stock) + ' in year ' + (state.round - 1) + ' and can no longer support fishing. Everyone loses the resource at once — including whoever was "winning" on profit right up to the end.</div>'
-        : '<h3>Simulation complete — ' + MAX_YEARS + ' years</h3><div>The fishery survived the full game at a final stock of ' + Math.round(state.stock) + ' / ' + state.cfg.K + '.</div>'
+        ? '<h3>The Saltmere has collapsed</h3><div>The shared stock fell to ' + Math.round(state.stock) + ' in year ' + (state.round - 1) + ' and can no longer support fishing. Every House loses the resource at once — including whoever was "winning" on profit right up to the end.</div>'
+        : '<h3>The season\'s fishing ends — ' + MAX_YEARS + ' years</h3><div>The Saltmere survived the full game at a final stock of ' + Math.round(state.stock) + ' / ' + state.cfg.K + '.</div>'
       ) +
       '<div style="margin-top:10px">' + perRole + '</div>' +
       '<div class="stat-row">' +
-        '<div class="stat"><div class="lbl">Total fish caught (all companies)</div><div class="v">' + totalFish.toFixed(0) + '</div></div>' +
+        '<div class="stat"><div class="lbl">Total silverfin caught (all Houses)</div><div class="v">' + totalFish.toFixed(0) + '</div></div>' +
         '<div class="stat"><div class="lbl">Final stock</div><div class="v">' + Math.round(state.stock) + '</div></div>' +
       '</div>';
     gameoverBanner.classList.add('visible');
@@ -527,7 +527,7 @@
     gameSection.classList.add('visible');
     gameoverBanner.classList.remove('visible', 'collapse');
     advanceBtn.disabled = false;
-    advanceBtn.textContent = 'Deploy boats → Fish this year';
+    advanceBtn.textContent = 'Deploy ships → Fish this year';
     updateRoundIndicator();
     updateStockGauge();
     buildCompanyCards();

@@ -739,6 +739,8 @@
   .issue-block .ilabel{ font-weight:600; font-size:14px; }
   .issue-block .icurrent{ font-size:12px; color:var(--text-faint); font-family:var(--font-mono); }
   .level-pills{ display:grid; grid-template-columns: repeat(5, 1fr); gap:8px; }
+  @media (max-width: 640px){ .level-pills{ grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 420px){ .level-pills{ grid-template-columns: 1fr; } }
   .level-pill{ background: var(--surface); border:1px solid var(--border); border-radius:10px; padding:10px 8px; cursor:pointer;
     text-align:center; font-size:11.5px; line-height:1.3; color:var(--text-dim); transition: all 0.15s ease; }
   .level-pill:hover{ border-color: var(--border-strong); }
@@ -815,7 +817,7 @@
         </div>
 
         <div class="chapter-grid">
-          <div class="chapter-card" data-target="view-c1" style="--c-accent:#e0a940; --c-glow:rgba(224,169,64,0.28);">
+          <div class="chapter-card" data-target="view-c1" tabindex="0" role="button" style="--c-accent:#e0a940; --c-glow:rgba(224,169,64,0.28);">
             <div class="chapter-num">Chapter I</div>
             <div class="chapter-emoji">&#9876;&#65039;</div>
             <h2>The Broken Pact</h2>
@@ -823,7 +825,7 @@
             <div class="chapter-tags"><span>Repeated games</span><span>Folk Theorem</span></div>
             <div class="enter-btn">Enter the trial &rarr;</div>
           </div>
-          <div class="chapter-card" data-target="view-c2" style="--c-accent:#c98f3a; --c-glow:rgba(201,143,58,0.28);">
+          <div class="chapter-card" data-target="view-c2" tabindex="0" role="button" style="--c-accent:#c98f3a; --c-glow:rgba(201,143,58,0.28);">
             <div class="chapter-num">Chapter II</div>
             <div class="chapter-emoji">&#127806;</div>
             <h2>The Long Supply</h2>
@@ -831,7 +833,7 @@
             <div class="chapter-tags"><span>Supply chains</span><span>The Bullwhip Effect</span></div>
             <div class="enter-btn">Enter the trial &rarr;</div>
           </div>
-          <div class="chapter-card" data-target="view-c3" style="--c-accent:#5fa876; --c-glow:rgba(95,168,118,0.28);">
+          <div class="chapter-card" data-target="view-c3" tabindex="0" role="button" style="--c-accent:#5fa876; --c-glow:rgba(95,168,118,0.28);">
             <div class="chapter-num">Chapter III</div>
             <div class="chapter-emoji">&#127754;</div>
             <h2>The Shared Tides</h2>
@@ -839,7 +841,7 @@
             <div class="chapter-tags"><span>Tragedy of the commons</span><span>Common-pool resources</span></div>
             <div class="enter-btn">Enter the trial &rarr;</div>
           </div>
-          <div class="chapter-card" data-target="view-c4" style="--c-accent:#9c3b54; --c-glow:rgba(156,59,84,0.3);">
+          <div class="chapter-card" data-target="view-c4" tabindex="0" role="button" style="--c-accent:#9c3b54; --c-glow:rgba(156,59,84,0.3);">
             <div class="chapter-num">Chapter IV</div>
             <div class="chapter-emoji">&#128141;</div>
             <h2>The Alliance Accord</h2>
@@ -1221,6 +1223,18 @@
   const changeOppBtn = document.getElementById('c1-changeOppBtn');
   const gameoverBanner = document.getElementById('c1-gameoverBanner');
 
+
+  function makeKeyboardClickable(el){
+    el.tabIndex = 0;
+    el.setAttribute('role', 'button');
+    el.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' '){
+        e.preventDefault();
+        el.click();
+      }
+    });
+  }
+
   let selectedStrategy = 'titForTat';
   let selectedMode = 'fixed';
 
@@ -1236,6 +1250,7 @@
         selectedStrategy = key;
         [...strategyGrid.children].forEach(c => c.classList.toggle('active', c.dataset.key === key));
       });
+      makeKeyboardClickable(card);
       strategyGrid.appendChild(card);
     });
   }
@@ -1333,8 +1348,14 @@
     if (state.mode === 'fixed'){
       continues = state.round < state.maxRounds;
     } else {
+      // Guarantee a minimum run before any chance of ending: a 12%-per-round
+      // chance of stopping from round 1 means the "shadow of the future" the
+      // theory section promises could vanish after a single round, which
+      // defeats the point of this mode. Players are never told the floor
+      // exists, same as a real indefinitely-repeated game.
+      const MIN_ROUNDS_UNKNOWN = 5;
       const p = 0.88;
-      continues = state.round < 40 && Math.random() < p;
+      continues = state.round < 40 && (state.round < MIN_ROUNDS_UNKNOWN || Math.random() < p);
     }
 
     if (continues){
@@ -1418,6 +1439,7 @@
   const BACKLOG_COST = 1.0;
   const TARGET_INVENTORY = 12;
   const MAX_WEEKS = 20;
+  const MAX_ORDER = 50;
 
   const ROLE_ORDER = ['retailer','wholesaler','distributor','factory'];
   const ROLE_META = {
@@ -1443,6 +1465,18 @@
     spike:       { name: 'The Harvest Feast', desc: 'Steady 4 wagon-loads/week, a two-week feast-tide spike to 12, then straight back down to 4.' },
     steady:      { name: 'Peacetime Rationing (control)', desc: 'A flat 4 wagon-loads/week the whole game. Use this to see what "no bullwhip" looks like.' }
   };
+
+
+  function makeKeyboardClickable(el){
+    el.tabIndex = 0;
+    el.setAttribute('role', 'button');
+    el.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' '){
+        e.preventDefault();
+        el.click();
+      }
+    });
+  }
 
   let selectedPattern = 'classicStep';
   let selectedLeadTime = 2;
@@ -1476,6 +1510,7 @@
         selectedPattern = key;
         [...patternGrid.children].forEach(c => c.classList.toggle('active', c.dataset.key === key));
       });
+      makeKeyboardClickable(card);
       patternGrid.appendChild(card);
     });
   }
@@ -1590,7 +1625,7 @@
 
     ROLE_ORDER.forEach(r => {
       const rs = s.roleState[r];
-      const newOrder = Math.max(0, Math.round(playerOrders[r] || 0));
+      const newOrder = Math.max(0, Math.min(MAX_ORDER, Math.round(playerOrders[r] || 0)));
       rs.orderHistory.push(newOrder);
       rs.lastOrderPlaced = newOrder;
       if (r === 'factory'){
@@ -1627,8 +1662,8 @@
         '</div>' +
         '<div class="order-input-wrap">' +
           '<label>Your order this week (wagon-loads)</label>' +
-          '<input type="number" min="0" class="order-input" id="c2-order-' + r + '" value="' + suggestedOrder(r) + '" />' +
-          '<div class="suggestion">Naive order-up-to suggestion: <b>' + suggestedOrder(r) + '</b> — following this exactly every week is what causes the bullwhip.</div>' +
+          '<input type="number" min="0" max="' + MAX_ORDER + '" class="order-input" id="c2-order-' + r + '" value="' + suggestedOrder(r) + '" />' +
+          '<div class="suggestion">Naive order-up-to suggestion: <b>' + suggestedOrder(r) + '</b> — following this exactly every week is what causes the bullwhip. (Capped at ' + MAX_ORDER + ' wagon-loads/week.)</div>' +
         '</div>';
       roleGrid.appendChild(card);
     });
@@ -1787,6 +1822,18 @@
     sustainable: 'Takes only half of the shoal\'s own current regrowth — genuine, deliberate restraint.'
   };
 
+
+  function makeKeyboardClickable(el){
+    el.tabIndex = 0;
+    el.setAttribute('role', 'button');
+    el.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' '){
+        e.preventDefault();
+        el.click();
+      }
+    });
+  }
+
   let selectedDifficulty = 'balanced';
   let state = null;
 
@@ -1818,6 +1865,7 @@
         selectedDifficulty = key;
         [...difficultyGrid.children].forEach(c => c.classList.toggle('active', c.dataset.key === key));
       });
+      makeKeyboardClickable(card);
       difficultyGrid.appendChild(card);
     });
   }
@@ -2151,6 +2199,18 @@
   const restartBtn = document.getElementById('c4-restartBtn');
   const historyPanel = document.getElementById('c4-historyPanel');
   const historyList = document.getElementById('c4-historyList');
+
+  function makeKeyboardClickable(el){
+    el.tabIndex = 0;
+    el.setAttribute('role', 'button');
+    el.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' '){
+        e.preventDefault();
+        el.click();
+      }
+    });
+  }
+
   const outcomeBanner = document.getElementById('c4-outcomeBanner');
 
   function buildNovaPriorityList(){
@@ -2217,7 +2277,12 @@
     if (concessionIssue){
       newPkg[concessionIssue] = party.bestAt1 ? Math.min(5, pkg[concessionIssue] + 1) : Math.max(1, pkg[concessionIssue] - 1);
     }
-    return { painIssue: worstIssue, counterPkg: newPkg };
+    return { painIssue: worstIssue, concessionIssue: concessionIssue, counterPkg: newPkg };
+  }
+
+  function issueShortLabel(key){
+    const issue = ISSUES.find(i => i.key === key);
+    return issue ? issue.label.split('(')[0].trim() : key;
   }
 
   function newGameState(){
@@ -2245,6 +2310,7 @@
         buildIssuesPanel();
         updatePartyStatus(false);
       });
+      makeKeyboardClickable(pill);
     });
   }
 
@@ -2341,6 +2407,9 @@
         allAccept = false;
         const result = aiCounter(key, pkgSnapshot);
         reactions[key] = AI_PAIN_LINES[key][result.painIssue];
+        if (result.concessionIssue){
+          reactions[key] += ' In return, we would ease up on ' + issueShortLabel(result.concessionIssue) + '.';
+        }
       }
     });
 
@@ -2404,6 +2473,12 @@
 
   document.querySelectorAll('[data-target]').forEach(function(el){
     el.addEventListener('click', function(){ showView(el.dataset.target); });
+    el.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' '){
+        e.preventDefault();
+        showView(el.dataset.target);
+      }
+    });
   });
   document.querySelectorAll('[data-view]').forEach(function(el){
     el.addEventListener('click', function(){ showView(el.dataset.view); });

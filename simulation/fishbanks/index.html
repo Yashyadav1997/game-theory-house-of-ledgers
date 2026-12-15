@@ -242,6 +242,18 @@
     sustainable: 'Takes only half of the shoal\'s own current regrowth — genuine, deliberate restraint.'
   };
 
+
+  function makeKeyboardClickable(el){
+    el.tabIndex = 0;
+    el.setAttribute('role', 'button');
+    el.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' '){
+        e.preventDefault();
+        el.click();
+      }
+    });
+  }
+
   let selectedDifficulty = 'balanced';
   let state = null;
 
@@ -273,6 +285,7 @@
         selectedDifficulty = key;
         [...difficultyGrid.children].forEach(c => c.classList.toggle('active', c.dataset.key === key));
       });
+      makeKeyboardClickable(card);
       difficultyGrid.appendChild(card);
     });
   }

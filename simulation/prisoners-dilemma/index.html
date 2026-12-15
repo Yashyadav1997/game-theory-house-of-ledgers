@@ -573,6 +573,18 @@
   const changeOppBtn = document.getElementById('changeOppBtn');
   const gameoverBanner = document.getElementById('gameoverBanner');
 
+
+  function makeKeyboardClickable(el){
+    el.tabIndex = 0;
+    el.setAttribute('role', 'button');
+    el.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' '){
+        e.preventDefault();
+        el.click();
+      }
+    });
+  }
+
   let selectedStrategy = 'titForTat';
   let selectedMode = 'fixed';
 
@@ -588,6 +600,7 @@
         selectedStrategy = key;
         [...strategyGrid.children].forEach(c => c.classList.toggle('active', c.dataset.key === key));
       });
+      makeKeyboardClickable(card);
       strategyGrid.appendChild(card);
     });
   }
@@ -685,8 +698,14 @@
     if (state.mode === 'fixed'){
       continues = state.round < state.maxRounds;
     } else {
+      // Guarantee a minimum run before any chance of ending: a 12%-per-round
+      // chance of stopping from round 1 means the "shadow of the future" the
+      // theory section promises could vanish after a single round, which
+      // defeats the point of this mode. Players are never told the floor
+      // exists, same as a real indefinitely-repeated game.
+      const MIN_ROUNDS_UNKNOWN = 5;
       const p = 0.88;
-      continues = state.round < 40 && Math.random() < p;
+      continues = state.round < 40 && (state.round < MIN_ROUNDS_UNKNOWN || Math.random() < p);
     }
 
     if (continues){

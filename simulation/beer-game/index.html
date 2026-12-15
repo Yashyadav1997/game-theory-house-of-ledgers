@@ -214,6 +214,7 @@
   const BACKLOG_COST = 1.0;
   const TARGET_INVENTORY = 12;
   const MAX_WEEKS = 20;
+  const MAX_ORDER = 50;
 
   const ROLE_ORDER = ['retailer','wholesaler','distributor','factory'];
   const ROLE_META = {
@@ -239,6 +240,18 @@
     spike:       { name: 'The Harvest Feast', desc: 'Steady 4 wagon-loads/week, a two-week feast-tide spike to 12, then straight back down to 4.' },
     steady:      { name: 'Peacetime Rationing (control)', desc: 'A flat 4 wagon-loads/week the whole game. Use this to see what "no bullwhip" looks like.' }
   };
+
+
+  function makeKeyboardClickable(el){
+    el.tabIndex = 0;
+    el.setAttribute('role', 'button');
+    el.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' '){
+        e.preventDefault();
+        el.click();
+      }
+    });
+  }
 
   let selectedPattern = 'classicStep';
   let selectedLeadTime = 2;
@@ -272,6 +285,7 @@
         selectedPattern = key;
         [...patternGrid.children].forEach(c => c.classList.toggle('active', c.dataset.key === key));
       });
+      makeKeyboardClickable(card);
       patternGrid.appendChild(card);
     });
   }
@@ -386,7 +400,7 @@
 
     ROLE_ORDER.forEach(r => {
       const rs = s.roleState[r];
-      const newOrder = Math.max(0, Math.round(playerOrders[r] || 0));
+      const newOrder = Math.max(0, Math.min(MAX_ORDER, Math.round(playerOrders[r] || 0)));
       rs.orderHistory.push(newOrder);
       rs.lastOrderPlaced = newOrder;
       if (r === 'factory'){
@@ -423,8 +437,8 @@
         '</div>' +
         '<div class="order-input-wrap">' +
           '<label>Your order this week (wagon-loads)</label>' +
-          '<input type="number" min="0" class="order-input" id="order-' + r + '" value="' + suggestedOrder(r) + '" />' +
-          '<div class="suggestion">Naive order-up-to suggestion: <b>' + suggestedOrder(r) + '</b> — following this exactly every week is what causes the bullwhip.</div>' +
+          '<input type="number" min="0" max="' + MAX_ORDER + '" class="order-input" id="order-' + r + '" value="' + suggestedOrder(r) + '" />' +
+          '<div class="suggestion">Naive order-up-to suggestion: <b>' + suggestedOrder(r) + '</b> — following this exactly every week is what causes the bullwhip. (Capped at ' + MAX_ORDER + ' wagon-loads/week.)</div>' +
         '</div>';
       roleGrid.appendChild(card);
     });

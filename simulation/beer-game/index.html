@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>The Beer Game — Supply Chain Bullwhip Simulator</title>
+<title>Swadesh Snacks — The Supply Chain Bullwhip Simulator</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -150,19 +150,19 @@
 
   <div class="wrap">
     <header>
-      <div class="kicker">Game Theory / Supply Chains / Incomplete Information</div>
-      <h1>The Beer Game</h1>
-      <p class="sub">You control all four links of a supply chain: Retailer, Wholesaler, Distributor, Factory. Each round, each role only sees its own orders and inventory — no one sees the whole chain, and no one talks to anyone else. Watch what that does to a single, modest change in real demand.</p>
+      <div class="kicker">Game Theory / Supply Chains / Incomplete Information / Indian FMCG Distribution</div>
+      <h1>Swadesh Snacks: The Bullwhip Effect</h1>
+      <p class="sub">You run the entire distribution chain for Swadesh Snacks, a D2C namkeen startup scaling across India: Kirana Store, Distributor, C&amp;F Agent, Factory. Each round, each link only sees its own orders and inventory — no one sees the whole chain, and no one talks to anyone else. Watch what that does to a single, modest change in real consumer demand.</p>
     </header>
 
     <section id="setup" class="glass setup">
-      <span class="setup-label">Customer demand pattern</span>
+      <span class="setup-label">Consumer demand pattern</span>
       <div class="pattern-grid" id="patternGrid"></div>
 
       <span class="setup-label">Shipping lead time (weeks between an order being filled and the goods arriving)</span>
       <div class="leadtime-row" id="leadtimeRow"></div>
 
-      <button class="start-btn" id="startBtn">Start the simulation →</button>
+      <button class="start-btn" id="startBtn">Start scaling Swadesh Snacks →</button>
     </section>
 
     <section id="game">
@@ -178,7 +178,7 @@
 
       <div class="chart-card glass">
         <div class="chart-title">Orders placed each week — the bullwhip</div>
-        <div class="chart-sub">Watch how far upstream (Factory) over-reacts to a small, permanent change in real customer demand.</div>
+        <div class="chart-sub">Watch how far upstream (Factory) over-reacts to a small, permanent change in real consumer demand.</div>
         <svg id="chartOrders" viewBox="0 0 640 200" preserveAspectRatio="none"></svg>
         <div class="legend" id="legendOrders"></div>
       </div>
@@ -193,15 +193,15 @@
       <details class="info glass">
         <summary>Why this matters — the bullwhip effect</summary>
         <div class="body">
-          <p><b>Every role here is behaving reasonably.</b> Each one only sees its own incoming orders and inventory, reacts to what it sees, and places an order upstream. Nobody is irrational, nobody is lying, nobody is colluding or defecting. And yet a demand change of a few units at the customer end turns into wild, expensive swings by the time it reaches the Factory.</p>
-          <p><b>Why it happens:</b> shipping takes real time to arrive (the lead time you chose), so every role is always reacting to slightly stale information. When inventory looks low, the natural response is to over-order to rebuild a buffer and protect against running out — but that extra order looks like a wave of real demand to the role above, which over-orders in turn, and so on up the chain. This is the same mechanism Jay Forrester identified in 1958 ("industrial dynamics") and MIT Sloan later turned into this exact exercise.</p>
-          <p><b>The suggested "order-up-to" number</b> shown under each input is the textbook naive ordering rule: replace what you just shipped out, plus close the gap to a target inventory buffer, all in one round. Try following it exactly every round — the bullwhip still happens. That's the real lesson: this isn't a bug caused by someone ordering carelessly. It's what locally sensible, zero-communication decision-making does structurally, across any chain with delay in it.</p>
+          <p><b>Every link here is behaving reasonably.</b> Each one only sees its own incoming orders and inventory, reacts to what it sees, and places an order upstream. Nobody is irrational, nobody is lying, nobody is colluding or defecting. And yet a demand change of a few cases at the kirana counter turns into wild, expensive swings by the time it reaches the Factory — this is exactly the dynamic Indian FMCG and D2C founders run into the moment they expand from a few hundred kirana stores to a few thousand.</p>
+          <p><b>Why it happens:</b> shipping takes real time to arrive (the lead time you chose — in India, often longer the further you are from the C&amp;F agent's home state), so every link is always reacting to slightly stale information. When inventory looks low, the natural response is to over-order to rebuild a buffer and protect against running out — but that extra order looks like a wave of real demand to the link above, which over-orders in turn, and so on up the chain. This is the same mechanism Jay Forrester identified in 1958 ("industrial dynamics") and MIT Sloan later turned into this exact exercise.</p>
+          <p><b>The suggested "order-up-to" number</b> shown under each input is the textbook naive ordering rule: replace what you just shipped out, plus close the gap to a target inventory buffer, all in one round. Try following it exactly every round — the bullwhip still happens. That's the real lesson: this isn't a bug caused by someone ordering carelessly, or any one distributor or C&amp;F agent being bad at their job. It's what locally sensible, zero-communication decision-making does structurally, across any chain with delay in it — which is exactly why many Indian FMCG companies now push real-time sell-through data back down the chain instead of relying on each layer's own stock counts.</p>
           <p>This is the same deep idea as the Tragedy of the Commons (our next simulation, Fishbanks): individually rational local decisions producing a collectively bad global outcome, with no villain anywhere in the system.</p>
         </div>
       </details>
     </section>
 
-    <footer>game theory research repository — simulation/beer-game</footer>
+    <footer>game theory research repository — simulation/beer-game — Indian FMCG distribution edition</footer>
   </div>
 
 <script>
@@ -215,10 +215,10 @@
 
   const ROLE_ORDER = ['retailer','wholesaler','distributor','factory'];
   const ROLE_META = {
-    retailer:    { label: 'Retailer',    color: 'var(--retailer)',    hex: '#22d3ee' },
-    wholesaler:  { label: 'Wholesaler',  color: 'var(--wholesaler)',  hex: '#a78bfa' },
-    distributor: { label: 'Distributor', color: 'var(--distributor)', hex: '#fbbf24' },
-    factory:     { label: 'Factory',     color: 'var(--factory)',    hex: '#fb7185' }
+    retailer:    { label: 'Kirana Store',  color: 'var(--retailer)',    hex: '#22d3ee' },
+    wholesaler:  { label: 'Distributor',   color: 'var(--wholesaler)',  hex: '#a78bfa' },
+    distributor: { label: 'C&F Agent',     color: 'var(--distributor)', hex: '#fbbf24' },
+    factory:     { label: 'Factory',       color: 'var(--factory)',    hex: '#fb7185' }
   };
   const DOWNSTREAM_OF = { wholesaler: 'retailer', distributor: 'wholesaler', factory: 'distributor' };
 
@@ -233,9 +233,9 @@
   }
 
   const PATTERNS = {
-    classicStep: { name: 'Classic step increase', desc: 'Steady 4/week, then permanently jumps to 8/week at week 5. The original MIT scenario.' },
-    spike:       { name: 'Temporary spike', desc: 'Steady 4/week, a two-week spike to 12, then straight back down to 4.' },
-    steady:      { name: 'Steady demand (control)', desc: 'A flat 4/week the whole game. Use this to see what "no bullwhip" looks like.' }
+    classicStep: { name: 'Classic step increase', desc: 'Steady 4 cases/week, then permanently jumps to 8/week at week 5 — a festival-season demand jump that never comes back down. The original MIT scenario.' },
+    spike:       { name: 'Temporary spike', desc: 'Steady 4 cases/week, a two-week Diwali-style spike to 12, then straight back down to 4.' },
+    steady:      { name: 'Steady demand (control)', desc: 'A flat 4 cases/week the whole game. Use this to see what "no bullwhip" looks like.' }
   };
 
   let selectedPattern = 'classicStep';
@@ -409,7 +409,7 @@
       const card = document.createElement('div');
       card.className = 'role-card glass';
       card.style.setProperty('--role-color', meta.hex);
-      const incomingLabel = r === 'retailer' ? 'Customer demand' : 'Incoming order';
+      const incomingLabel = r === 'retailer' ? 'Consumer demand' : 'Incoming order';
       card.innerHTML =
         '<div class="role-name">' + meta.label + '</div>' +
         '<div class="role-sub">' + (r === 'factory' ? 'production, no upstream supplier' : 'orders from its own supplier above') + '</div>' +
@@ -417,10 +417,10 @@
           '<div class="stat-box"><div class="lbl">On-hand</div><div class="v">' + rs.onHand + '</div></div>' +
           '<div class="stat-box ' + (rs.backlog > 0 ? 'bad' : '') + '"><div class="lbl">Backlog</div><div class="v">' + rs.backlog + '</div></div>' +
           '<div class="stat-box"><div class="lbl">' + incomingLabel + '</div><div class="v">' + rs._incomingOrderThisRound + '</div></div>' +
-          '<div class="stat-box"><div class="lbl">Cumulative cost</div><div class="v">$' + rs.cumulativeCost.toFixed(0) + '</div></div>' +
+          '<div class="stat-box"><div class="lbl">Cumulative cost</div><div class="v">₹' + rs.cumulativeCost.toFixed(0) + '</div></div>' +
         '</div>' +
         '<div class="order-input-wrap">' +
-          '<label>Your order this week</label>' +
+          '<label>Your order this week (cases)</label>' +
           '<input type="number" min="0" class="order-input" id="order-' + r + '" value="' + suggestedOrder(r) + '" />' +
           '<div class="suggestion">Naive order-up-to suggestion: <b>' + suggestedOrder(r) + '</b> — following this exactly every round is what causes the bullwhip.</div>' +
         '</div>';
@@ -501,13 +501,13 @@
     const demandStdev = stdev(state.demand);
     const factoryStdev = stdev(state.roleState.factory.orderHistory);
     const amplification = demandStdev > 0 ? (factoryStdev / demandStdev) : 0;
-    const perRole = ROLE_ORDER.map(r => ROLE_META[r].label + ': $' + state.roleState[r].cumulativeCost.toFixed(0)).join(' &nbsp;·&nbsp; ');
+    const perRole = ROLE_ORDER.map(r => ROLE_META[r].label + ': ₹' + state.roleState[r].cumulativeCost.toFixed(0)).join(' &nbsp;·&nbsp; ');
 
     gameoverBanner.innerHTML =
       '<h3>Simulation complete — ' + MAX_WEEKS + ' weeks</h3>' +
       '<div>' + perRole + '</div>' +
       '<div class="stat-row">' +
-        '<div class="stat"><div class="lbl">Total system cost</div><div class="v">$' + totalCost.toFixed(0) + '</div></div>' +
+        '<div class="stat"><div class="lbl">Total system cost</div><div class="v">₹' + totalCost.toFixed(0) + '</div></div>' +
         '<div class="stat"><div class="lbl">Demand volatility (std dev)</div><div class="v">' + demandStdev.toFixed(2) + '</div></div>' +
         '<div class="stat"><div class="lbl">Factory order volatility</div><div class="v">' + factoryStdev.toFixed(2) + '</div></div>' +
         '<div class="stat"><div class="lbl">Amplification factor</div><div class="v">' + amplification.toFixed(1) + 'x</div></div>' +

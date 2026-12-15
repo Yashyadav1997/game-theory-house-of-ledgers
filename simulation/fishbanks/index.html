@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Fishbanks — The Tragedy of the Commons</title>
+<title>Fishbanks: Konkan Coast — The Tragedy of the Commons</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -151,9 +151,9 @@
 
   <div class="wrap">
     <header>
-      <div class="kicker">Game Theory / Common-Pool Resources / Tragedy of the Commons</div>
-      <h1>Fishbanks</h1>
-      <p class="sub">You run one fishing company, competing with three others for a single shared fish stock. No one owns the ocean, no one pays for depleting it, and no one can stop anyone else from fishing. Decide how many boats to send out each year — and watch what "everyone acting rationally" does to a resource that belongs to no one.</p>
+      <div class="kicker">Game Theory / Common-Pool Resources / Tragedy of the Commons / Konkan Coast</div>
+      <h1>Fishbanks: Konkan Coast</h1>
+      <p class="sub">You run one fishing company off India's Konkan coast, competing with three others for a single shared pomfret and mackerel stock in the Arabian Sea. No one owns the sea, no one pays for depleting it, and no one can stop anyone else from fishing. Decide how many boats to send out each year — and watch what "everyone acting rationally" does to a resource that belongs to no one, the same dynamic behind India's own real declining catch-per-boat data off Maharashtra and Gujarat.</p>
     </header>
 
     <section id="setup" class="glass setup">
@@ -163,7 +163,7 @@
       <span class="setup-label">Your three competitors this game</span>
       <div class="competitor-list" id="competitorList"></div>
 
-      <button class="start-btn" id="startBtn">Start fishing →</button>
+      <button class="start-btn" id="startBtn">Set sail from the Konkan coast →</button>
     </section>
 
     <section id="game">
@@ -172,7 +172,7 @@
 
       <div class="stock-gauge glass">
         <div class="stock-gauge-top">
-          <span class="label">Shared fish stock</span>
+          <span class="label">Shared fish stock (Arabian Sea)</span>
           <span class="value" id="stockValue">1000</span>
         </div>
         <div class="stock-bar-track"><div class="stock-bar-fill" id="stockBarFill"></div></div>
@@ -202,14 +202,14 @@
       <details class="info glass">
         <summary>Why this matters — the tragedy of the commons</summary>
         <div class="body">
-          <p><b>Garrett Hardin's 1968 essay</b> gave this its name: when a resource is shared, nobody owns the cost of depleting it, so each user's individually rational move is to take as much as they can, now, before someone else does. No one here is being irrational or malicious — every company is just responding to its own incentives. The tragedy is that this is exactly what destroys the shared resource.</p>
-          <p><b>Notice Sustainable Catch Co.</b> It deliberately holds back, targeting only half of the stock's own natural regrowth each year — real restraint, not a token gesture. Watch what happens to the stock anyway if Aggressive Fishing Corp and SteadyState Fishing Ltd. keep fishing at their own fixed pace regardless. One party's self-restraint can slow the decline, but it can't unilaterally fix a shared-resource problem — it still ends in the same place unless <i>everyone's</i> combined effort stays under what the stock can regrow.</p>
-          <p><b>The same shape, a third way:</b> the Beer Game (our previous simulation) showed how local, well-intentioned decisions can wreck a shared system purely through structural delay, with no one to blame. This one shows the same breakdown happening through a shared, depletable resource instead of a shared supply chain. In both, the fix isn't "try harder" or "be more careful" — it's a structural change: enforceable catch limits, quotas, or property rights that make the true cost of overfishing fall on whoever causes it. That's the real-world answer real fisheries use — and it's also, abstractly, a coordination problem the repeated-game Folk Theorem (see the Prisoner's Dilemma simulation) says can only be solved if players can observe each other and threaten credible future punishment.</p>
+          <p><b>Garrett Hardin's 1968 essay</b> gave this its name: when a resource is shared, nobody owns the cost of depleting it, so each user's individually rational move is to take as much as they can, now, before someone else does. No one here is being irrational or malicious — every company is just responding to its own incentives. The tragedy is that this is exactly what destroys the shared resource — and it's not hypothetical: India's own Central Marine Fisheries Research Institute has tracked falling catch-per-unit-effort off the Konkan and Malabar coasts for years, for exactly this reason.</p>
+          <p><b>Notice Matsya Sustainable Fisheries.</b> It deliberately holds back, targeting only half of the stock's own natural regrowth each year — real restraint, not a token gesture. Watch what happens to the stock anyway if Konkan Trawlers Pvt Ltd and Sagar Fishing Co-operative keep fishing at their own fixed pace regardless. One party's self-restraint can slow the decline, but it can't unilaterally fix a shared-resource problem — it still ends in the same place unless <i>everyone's</i> combined effort stays under what the stock can regrow.</p>
+          <p><b>The same shape, a third way:</b> the Beer Game (our previous simulation) showed how local, well-intentioned decisions can wreck a shared system purely through structural delay, with no one to blame. This one shows the same breakdown happening through a shared, depletable resource instead of a shared supply chain. In both, the fix isn't "try harder" or "be more careful" — it's a structural change: enforceable catch limits, quotas, or property rights that make the true cost of overfishing fall on whoever causes it. That's the real-world answer real fisheries use (India's own seasonal fishing ban during the monsoon is one such rule) — and it's also, abstractly, a coordination problem the repeated-game Folk Theorem (see the Prisoner's Dilemma simulation) says can only be solved if players can observe each other and threaten credible future punishment.</p>
         </div>
       </details>
     </section>
 
-    <footer>game theory research repository — simulation/fishbanks</footer>
+    <footer>game theory research repository — simulation/fishbanks — Konkan coast edition</footer>
   </div>
 
 <script>
@@ -228,10 +228,10 @@
   };
 
   const COMPANIES = {
-    player:      { label: 'Your Company',          color: 'var(--player)',      hex: '#22d3ee' },
-    aggressive:  { label: 'Aggressive Fishing Corp', color: 'var(--aggressive)', hex: '#fb7185' },
-    steady:      { label: 'SteadyState Fishing Ltd.', color: 'var(--steady)',    hex: '#fbbf24' },
-    sustainable: { label: 'Sustainable Catch Co.',   color: 'var(--sustainable)', hex: '#34d399' }
+    player:      { label: 'Your Company',               color: 'var(--player)',      hex: '#22d3ee' },
+    aggressive:  { label: 'Konkan Trawlers Pvt Ltd',     color: 'var(--aggressive)', hex: '#fb7185' },
+    steady:      { label: 'Sagar Fishing Co-operative',  color: 'var(--steady)',    hex: '#fbbf24' },
+    sustainable: { label: 'Matsya Sustainable Fisheries', color: 'var(--sustainable)', hex: '#34d399' }
   };
   const COMPANY_ORDER = ['player','aggressive','steady','sustainable'];
   const COMPANY_NOTES = {
@@ -426,7 +426,7 @@
         '<div class="co-stats">' +
           '<div class="stat-box"><div class="lbl">Boats this year</div><div class="v">' + boatsDisplay + '</div></div>' +
           '<div class="stat-box"><div class="lbl">Catch this year</div><div class="v">' + catchDisplay + '</div></div>' +
-          '<div class="stat-box ' + (cs.cumulativeProfit < 0 ? 'bad' : 'good') + '"><div class="lbl">Cumulative profit</div><div class="v">$' + cs.cumulativeProfit.toFixed(0) + '</div></div>' +
+          '<div class="stat-box ' + (cs.cumulativeProfit < 0 ? 'bad' : 'good') + '"><div class="lbl">Cumulative profit</div><div class="v">₹' + cs.cumulativeProfit.toFixed(0) + '</div></div>' +
           '<div class="stat-box"><div class="lbl">Fleet cap</div><div class="v">' + MAX_BOATS + '</div></div>' +
         '</div>';
 
@@ -502,7 +502,7 @@
 
   function showGameOver(){
     const totalFish = COMPANY_ORDER.reduce((a,c) => a + state.companyState[c].catchHistory.reduce((x,y)=>x+y,0), 0);
-    const perRole = COMPANY_ORDER.map(c => COMPANIES[c].label + ': $' + state.companyState[c].cumulativeProfit.toFixed(0)).join(' &nbsp;·&nbsp; ');
+    const perRole = COMPANY_ORDER.map(c => COMPANIES[c].label + ': ₹' + state.companyState[c].cumulativeProfit.toFixed(0)).join(' &nbsp;·&nbsp; ');
 
     gameoverBanner.classList.toggle('collapse', state.collapsed);
     gameoverBanner.innerHTML =

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>The Prisoner's Dilemma — Repeated Game Simulator</title>
+<title>Price War — The Quick-Commerce Dilemma</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -385,15 +385,15 @@
 
   <div class="wrap">
     <header>
-      <div class="kicker">Game Theory / Repeated Games</div>
-      <h1>The Prisoner's Dilemma</h1>
-      <p class="sub">Play round after round against a chosen strategy. Watch what cooperation is actually worth — and what happens to it when the game has a known ending.</p>
+      <div class="kicker">Game Theory / Repeated Games / India's Quick-Commerce Wars</div>
+      <h1>Price War</h1>
+      <p class="sub">You run a quick-commerce startup going head-to-head with a rival app for the same dark-store customers. Play week after week against a chosen rival strategy. Watch what holding your margins is actually worth — and what happens to it when the funding round has a known closing date.</p>
     </header>
 
     <section id="setup" class="glass setup">
       <div class="setup-row">
         <div class="setup-col">
-          <span class="setup-label">Choose your opponent</span>
+          <span class="setup-label">Choose your rival app</span>
           <div class="strategy-grid" id="strategyGrid"></div>
         </div>
         <div class="setup-col" style="max-width:320px;">
@@ -408,7 +408,7 @@
               <div class="mode-desc">Ends at random. Neither player knows when.</div>
             </button>
           </div>
-          <button class="start-btn" id="startBtn">Start the game →</button>
+          <button class="start-btn" id="startBtn">Launch the price war →</button>
         </div>
       </div>
     </section>
@@ -418,12 +418,12 @@
 
       <div class="scoreboard">
         <div class="score-card you glass">
-          <div class="who">You</div>
+          <div class="who">Your Startup</div>
           <div class="val" id="youScore">0</div>
-          <div class="strat">Human player</div>
+          <div class="strat">Founder-led</div>
         </div>
         <div class="score-card opp glass">
-          <div class="who">Opponent</div>
+          <div class="who">Rival App</div>
           <div class="val" id="oppScore">0</div>
           <div class="strat" id="oppStratLabel">—</div>
         </div>
@@ -433,35 +433,35 @@
 
       <div class="main-grid">
         <div class="matrix-card glass">
-          <div class="matrix-title">Payoff matrix (you, opponent)</div>
+          <div class="matrix-title">Quarterly profit matrix (you, rival), ₹ crore notional</div>
           <div class="matrix">
             <div class="corner"></div>
-            <div class="colhead">Opp: Cooperate</div>
-            <div class="colhead">Opp: Defect</div>
-            <div class="rowhead">You: Cooperate</div>
+            <div class="colhead">Rival: Hold Price</div>
+            <div class="colhead">Rival: Discount War</div>
+            <div class="rowhead">You: Hold Price</div>
             <div class="cell" data-cell="CC"><span class="p1">3</span> , <span class="p2">3</span></div>
             <div class="cell" data-cell="CD"><span class="p1">0</span> , <span class="p2">5</span></div>
-            <div class="rowhead">You: Defect</div>
+            <div class="rowhead">You: Discount War</div>
             <div class="cell" data-cell="DC"><span class="p1">5</span> , <span class="p2">0</span></div>
             <div class="cell" data-cell="DD"><span class="p1">1</span> , <span class="p2">1</span></div>
           </div>
         </div>
 
         <div class="arena-card glass">
-          <div class="flavor" id="flavorText">Make your move. Will you cooperate, or defect?</div>
+          <div class="flavor" id="flavorText">Set this week's pricing. Will you hold your margins, or slash prices to grab share?</div>
           <div class="action-row">
             <button class="action-btn cooperate" id="cooperateBtn">
-              <span class="emoji">🤝</span> Cooperate
+              <span class="emoji">🤝</span> Hold Price
             </button>
             <button class="action-btn defect" id="defectBtn">
-              <span class="emoji">⚔️</span> Defect
+              <span class="emoji">⚔️</span> Discount War
             </button>
           </div>
         </div>
       </div>
 
       <div class="chart-card glass">
-        <div class="chart-title">Cumulative score</div>
+        <div class="chart-title">Cumulative quarterly profit (₹ crore notional)</div>
         <svg id="chart" viewBox="0 0 600 160" preserveAspectRatio="none"></svg>
       </div>
 
@@ -472,21 +472,21 @@
 
       <div class="controls-row">
         <button class="ghost-btn" id="newGameBtn">New game</button>
-        <button class="ghost-btn" id="changeOppBtn">Change opponent / mode</button>
+        <button class="ghost-btn" id="changeOppBtn">Change rival / mode</button>
       </div>
 
       <details class="info glass">
         <summary>Why this matters — the theory behind the game</summary>
         <div class="body">
-          <p><b>Cooperation is each player's best joint outcome (3,3), but Defect is each player's dominant move in any single round</b> — whatever the other player does, defecting pays more. Played once, two rational players both defect and get (1,1), worse than if they'd both cooperated. That's the dilemma.</p>
-          <p><b>Fixed, known length:</b> if both players know the game ends after round 10, backward induction unravels cooperation completely. In round 10 — the last round — there's no future to protect, so the dominant move is Defect. Knowing that, round 9 is effectively the last round that matters, so Defect there too. The logic chains all the way back to round 1. (Yale ECON 159, lectures 21-24.)</p>
-          <p><b>Unknown length:</b> when neither player knows which round is the last, every round might not be the last one — there's always a "shadow of the future." That's enough to sustain cooperation as an equilibrium, if the probability of continuing is high enough. This is the core idea behind the Folk Theorem (MIT 14.12, lecture 14, "Implicit Cartels").</p>
+          <p><b>Holding your margins is the best joint outcome for both apps (3,3), but discounting is each founder's dominant move in any single quarter</b> — whatever the rival does, slashing prices grabs more orders this week. Played once, two rational founders both discount and get (1,1), worse off than if they'd both held price. That's the dilemma every quick-commerce founder in India has lived through since 2022.</p>
+          <p><b>Fixed, known length:</b> if both apps know the funding runway ends in 10 quarters, backward induction unravels price discipline completely. In the last quarter — with no future round to protect — the dominant move is to discount hard for growth metrics that quarter's board deck needs. Knowing that, the second-to-last quarter is effectively the last one that matters, so discount there too. The logic chains all the way back to quarter 1. (Yale ECON 159, lectures 21-24.)</p>
+          <p><b>Unknown length:</b> when neither app knows which quarter is its last — because nobody knows exactly when the next funding round (or the music) stops — every quarter might not be the last one. There's always a "shadow of the future." That's enough to sustain mutual price discipline as an equilibrium, if the probability of continuing is high enough. This is the core idea behind the Folk Theorem (MIT 14.12, lecture 14, "Implicit Cartels") — and it's a big part of why India's quick-commerce price wars cooled off once investors made clear the easy money had an end date.</p>
           <p>Try beating <b>Tit-for-Tat</b> in both modes — it's famously hard to beat, and the mode you're in changes what "beating it" even means.</p>
         </div>
       </details>
     </section>
 
-    <footer>game theory research repository — simulation/prisoners-dilemma</footer>
+    <footer>game theory research repository — simulation/prisoners-dilemma — Indian quick-commerce edition</footer>
   </div>
 
 <script>
@@ -495,33 +495,33 @@
 
   const STRATEGIES = {
     allCoop: {
-      name: "Always Cooperate",
-      desc: "Trusts unconditionally, every round, no matter what you do.",
+      name: "Always Holds Price",
+      desc: "Never discounts, every week, no matter what you do. The rival that never joins the race to the bottom.",
       fn: (history) => 'C'
     },
     allDefect: {
-      name: "Always Defect",
-      desc: "Never cooperates. Exploits trust relentlessly.",
+      name: "Always Discounts",
+      desc: "Permanently burning cash on discounts. Exploits any pricing discipline relentlessly.",
       fn: (history) => 'D'
     },
     titForTat: {
       name: "Tit-for-Tat",
-      desc: "Cooperates first, then mirrors your last move exactly. Famously hard to beat.",
+      desc: "Holds price first, then mirrors your last move exactly. Famously hard to beat.",
       fn: (history) => history.length === 0 ? 'C' : history[history.length-1].you
     },
     grim: {
       name: "Grim Trigger",
-      desc: "Cooperates until you defect once, then defects forever. Unforgiving.",
+      desc: "Holds price until you discount once, then discounts forever. Unforgiving.",
       fn: (history) => history.some(r => r.you === 'D') ? 'D' : 'C'
     },
     random: {
       name: "Random",
-      desc: "Flips a coin each round. No pattern to exploit.",
+      desc: "Flips a coin each week. No pattern to exploit — some growth teams really do run like this.",
       fn: () => Math.random() < 0.5 ? 'C' : 'D'
     },
     titFor2Tats: {
       name: "Tit-for-Two-Tats",
-      desc: "Only retaliates after you defect twice in a row. More forgiving than Tit-for-Tat.",
+      desc: "Only retaliates after you discount twice in a row. More forgiving than Tit-for-Tat.",
       fn: (history) => {
         if (history.length < 2) return 'C';
         const last = history[history.length-1], prev = history[history.length-2];
@@ -535,10 +535,10 @@
   };
 
   const FLAVOR = {
-    CC: ["Mutual trust. Both of you walk away better off.", "Cooperation paid off, for now.", "Nobody tried to get greedy. Everybody won a little."],
-    CD: ["You extended trust. They took advantage of it.", "Classic betrayal: you played nice, they didn't.", "That's the risk of cooperating: it only works both ways."],
-    DC: ["You defected while they cooperated: the best possible payoff, at their expense.", "A free ride. Not exactly glorious, but it pays.", "They trusted you. You didn't trust back."],
-    DD: ["Mutual defection, the one-shot Nash equilibrium. Nobody wins.", "Fear bred fear. This is what distrust produces.", "Both of you protected yourselves, and both of you lost."]
+    CC: ["Both apps held their prices. Unit economics actually look sane this week.", "Price discipline held, for now — the CFOs of both apps can breathe.", "Nobody tried to buy growth with investor cash. Everybody's burn rate says thank you."],
+    CD: ["You held your prices. They launched a flash-discount and ate your orders.", "Classic growth-hacking move: you played it steady, they didn't.", "That's the risk of pricing discipline: it only works if both sides keep it."],
+    DC: ["You discounted while they held firm: you grab the orders, at their expense this week.", "A short-term GMV win. Not exactly sustainable, but the dashboard looks great.", "They held the line. You didn't return the favor."],
+    DD: ["Mutual discounting, the one-shot Nash equilibrium. Nobody actually wins — just two burn rates on fire.", "Fear of losing share bred more discounting. This is what a price war produces.", "Both of you protected your market share, and both of you lost margin."]
   };
 
   let state = null;
@@ -614,7 +614,7 @@
     oppStratLabel.textContent = STRATEGIES[state.strategy].name + (state.mode === 'unknown' ? ' - unknown length' : ' - 10 rounds');
     youScoreEl.textContent = '0';
     oppScoreEl.textContent = '0';
-    flavorText.textContent = "Make your move. Will you cooperate, or defect?";
+    flavorText.textContent = "Set this week's pricing. Will you hold your margins, or slash prices to grab share?";
     historyStrip.innerHTML = '';
     clearMatrixHighlight();
     updateRoundIndicator();
@@ -693,10 +693,10 @@
     state.over = true;
     setButtonsEnabled(false);
     let verdict;
-    if (state.youScore > state.oppScore) verdict = "You came out ahead.";
-    else if (state.youScore < state.oppScore) verdict = "Your opponent came out ahead.";
+    if (state.youScore > state.oppScore) verdict = "Your startup came out ahead.";
+    else if (state.youScore < state.oppScore) verdict = "The rival app came out ahead.";
     else verdict = "A dead heat.";
-    gameoverBanner.innerHTML = '<b>Game over</b> after ' + state.history.length + ' rounds. Final score: You ' + state.youScore + ', Opponent ' + state.oppScore + '. ' + verdict;
+    gameoverBanner.innerHTML = '<b>Game over</b> after ' + state.history.length + ' quarters. Final profit: You ₹' + state.youScore + ' cr, Rival ₹' + state.oppScore + ' cr. ' + verdict;
     gameoverBanner.classList.add('visible');
     roundIndicator.innerHTML = 'Finished at round <b>' + state.history.length + '</b>';
   }

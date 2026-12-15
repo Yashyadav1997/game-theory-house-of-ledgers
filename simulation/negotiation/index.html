@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Project Helix — A Three-Party Negotiation</title>
+<title>Term Sheet Day — A Startup Funding Negotiation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -141,18 +141,18 @@
 
   <div class="wrap">
     <header>
-      <div class="kicker">Game Theory / Integrative Bargaining / Added Value</div>
-      <h1>Project Helix</h1>
-      <p class="sub">You are NovaTech, negotiating a three-way joint-venture term sheet with Atlas Manufacturing and Zenith Capital. All three of you must agree to the exact same package. No one can see the others' scoring — but every counter-offer they make tells you something about what they actually value.</p>
+      <div class="kicker">Game Theory / Integrative Bargaining / Added Value / Indian Startup Funding</div>
+      <h1>Term Sheet Day</h1>
+      <p class="sub">You are the founder of Disha Labs, negotiating a Series A term sheet with two investors: Himalaya Ventures and Sahyadri Capital. All three of you must agree to the exact same package. No one can see the others' scoring — but every counter-offer they make tells you something about what they actually value.</p>
     </header>
 
     <section id="briefing" class="panel glass">
-      <h2>Your confidential position (NovaTech)</h2>
-      <p>NovaTech owns the core patented technology behind Project Helix. Atlas brings manufacturing capacity; Zenith brings capital. The three of you must agree on four terms. Here is exactly how <b>you</b> are scored out of 100 points total:</p>
+      <h2>Your confidential position (Disha Labs)</h2>
+      <p>Disha Labs built the product and owns all the IP. Himalaya Ventures is leading this round with the largest check; Sahyadri Capital is co-investing for its strategic distribution reach. The three of you must agree on four terms of the term sheet. Here is exactly how <b>you</b> are scored out of 100 points total:</p>
       <div class="priority-list" id="novaPriorityList"></div>
-      <p>Your walk-away alternative (BATNA) is worth <b>30 points</b> to you. If no deal is reached after 8 rounds, everyone walks away with half their BATNA value instead of a deal.</p>
-      <p>You don't know exactly how Atlas and Zenith are scored — but their counter-offers each round will tell you what they're pushing hardest for, and what they're willing to give up. Read the pattern.</p>
-      <button class="start-btn" id="startBtn">Begin the negotiation →</button>
+      <p>Your walk-away alternative (BATNA) — raising from a different investor syndicate instead — is worth <b>30 points</b> to you. If no deal is reached after 8 rounds, everyone walks away with half their BATNA value instead of a deal.</p>
+      <p>You don't know exactly how Himalaya and Sahyadri are scored — but their counter-offers each round will tell you what they're pushing hardest for, and what they're willing to give up. Read the pattern.</p>
+      <button class="start-btn" id="startBtn">Begin the term sheet negotiation →</button>
     </section>
 
     <section id="game">
@@ -176,15 +176,15 @@
       <details class="info glass">
         <summary>Why this matters — integrative bargaining and added value</summary>
         <div class="body">
-          <p><b>Every issue here has a weight, not just a direction.</b> Atlas and Zenith both generally want the opposite of what NovaTech wants on every single term — but they don't want it <i>equally badly</i> on every term. That gap between "direction" and "intensity" is where all the value in this negotiation lives. A naive 50/50 split on every single issue leaves real value on the table, because it treats every issue as equally important to everyone, when it almost never is.</p>
+          <p><b>Every issue here has a weight, not just a direction.</b> Himalaya and Sahyadri both generally want the opposite of what Disha Labs wants on every single term — but they don't want it <i>equally badly</i> on every term. That gap between "direction" and "intensity" is where all the value in this negotiation lives — the exact gap that shows up in every real Indian startup term sheet, where founders and investors rarely disagree equally hard on equity, board seats, milestones, and budget allocation. A naive 50/50 split on every single issue leaves real value on the table, because it treats every issue as equally important to everyone, when it almost never is.</p>
           <p><b>Logrolling</b> — conceding fully on the issues you care about least, in exchange for getting your way on the one issue you care about most — is how skilled negotiators grow the total pie before they argue about how to split it. This is the live version of the "added value" math in Brandenburger &amp; Stuart's paper already in this repo's <code>papers_classic.md</code>: the size of the deal isn't fixed, and how it's structured changes how much total value exists to divide.</p>
-          <p><b>But creating more value and capturing more of it for yourself are two different problems</b> — this is Howard Raiffa's "negotiator's dilemma." The package that maximizes total value across all three parties isn't automatically the one that maximizes NovaTech's own score. After this negotiation ends, compare your own point total to the total value created across all three parties, and see which one you actually optimized for.</p>
+          <p><b>But creating more value and capturing more of it for yourself are two different problems</b> — this is Howard Raiffa's "negotiator's dilemma." The package that maximizes total value across all three parties isn't automatically the one that maximizes Disha Labs' own score. After this term sheet negotiation ends, compare your own point total to the total value created across all three parties, and see which one you actually optimized for.</p>
           <p><b>You also learned the other parties' priorities only by watching what they pushed back on</b> — the same core idea as Spence's job-market signaling paper in <code>papers_classic.md</code>: real information gets revealed through costly, credible action (what someone keeps fighting for, round after round), not through what anyone simply states.</p>
         </div>
       </details>
     </section>
 
-    <footer>game theory research repository — simulation/negotiation</footer>
+    <footer>game theory research repository — simulation/negotiation — Indian startup term-sheet edition</footer>
   </div>
 
 <script>
@@ -194,36 +194,36 @@
   const MAX_ROUNDS = 8;
 
   const ISSUES = [
-    { key: 'equity', label: "JV Equity Split (NovaTech's ownership share)",
-      levels: ['NovaTech 50% / Atlas 25% / Zenith 25%', 'NovaTech 42.5% / Atlas 28.75% / Zenith 28.75%', 'NovaTech 35% / Atlas 32.5% / Zenith 32.5%', 'NovaTech 27.5% / Atlas 36.25% / Zenith 36.25%', 'NovaTech 20% / Atlas 40% / Zenith 40%'] },
-    { key: 'control', label: 'Operational Control',
-      levels: ['NovaTech leads solely', 'NovaTech leads, Atlas co-leads', 'Joint / rotating leadership', 'Atlas leads, Zenith co-leads', 'Zenith leads solely'] },
-    { key: 'timeline', label: 'Launch Timeline',
-      levels: ['3 months (rushed)', '6 months', '9 months', '12 months', '18 months (careful)'] },
-    { key: 'rnd', label: 'R&D Budget Share',
-      levels: ['40% R&D / 60% Production', '30% R&D / 70% Production', '20% R&D / 80% Production', '10% R&D / 90% Production', '5% R&D / 95% Production'] }
+    { key: 'equity', label: "Founder Equity Retained (Disha Labs' ownership share)",
+      levels: ['Disha Labs 50% / Himalaya 25% / Sahyadri 25%', 'Disha Labs 42.5% / Himalaya 28.75% / Sahyadri 28.75%', 'Disha Labs 35% / Himalaya 32.5% / Sahyadri 32.5%', 'Disha Labs 27.5% / Himalaya 36.25% / Sahyadri 36.25%', 'Disha Labs 20% / Himalaya 40% / Sahyadri 40%'] },
+    { key: 'control', label: 'Board Control',
+      levels: ['Disha Labs leads the board solely', 'Disha Labs leads, Himalaya holds a seat', 'Joint / rotating board control', 'Himalaya leads, Sahyadri holds a seat', 'Sahyadri leads the board solely'] },
+    { key: 'timeline', label: 'Runway to Next Milestone',
+      levels: ['3 months (aggressive sprint)', '6 months', '9 months', '12 months', '18 months (cushioned runway)'] },
+    { key: 'rnd', label: 'Product R&D vs GTM Budget Split',
+      levels: ['40% R&D / 60% GTM', '30% R&D / 70% GTM', '20% R&D / 80% GTM', '10% R&D / 90% GTM', '5% R&D / 95% GTM'] }
   ];
   const ISSUE_KEYS = ISSUES.map(i => i.key);
 
   const PARTIES = {
-    nova:   { label: 'NovaTech (You)', color: 'var(--nova)',   hex: '#22d3ee', bestAt1: true,
+    nova:   { label: 'Disha Labs (You)', color: 'var(--nova)',   hex: '#22d3ee', bestAt1: true,
       weights: { equity: 20, control: 35, timeline: 20, rnd: 25 }, reservation: 30, impasseValue: 15 },
-    atlas:  { label: 'Atlas Manufacturing', color: 'var(--atlas)', hex: '#fbbf24', bestAt1: false,
+    atlas:  { label: 'Himalaya Ventures', color: 'var(--atlas)', hex: '#fbbf24', bestAt1: false,
       weights: { equity: 30, control: 20, timeline: 30, rnd: 20 }, reservation: 65, impasseValue: 33 },
-    zenith: { label: 'Zenith Capital', color: 'var(--zenith)', hex: '#a78bfa', bestAt1: false,
+    zenith: { label: 'Sahyadri Capital', color: 'var(--zenith)', hex: '#a78bfa', bestAt1: false,
       weights: { equity: 35, control: 10, timeline: 15, rnd: 40 }, reservation: 65, impasseValue: 33 }
   };
   const AI_PARTIES = ['atlas', 'zenith'];
 
   const AI_PAIN_LINES = {
-    atlas: { equity: "The equity split still doesn't reflect what we bring to this. We need more.",
-      control: "We're the ones building this thing — we need real operational say.",
-      timeline: "This timeline is too aggressive. Rushing production is how launches fail.",
-      rnd: "Too much of the budget is still going to R&D instead of scaling production." },
-    zenith: { equity: "Our capital is carrying real risk here. The equity split needs to reflect that.",
-      control: "We're comfortable with a lighter hand on control, honestly — that's not our fight.",
-      timeline: "We'd like to see revenue sooner rather than later, but we're not rigid on speed.",
-      rnd: "There's too much budget still earmarked for R&D. We'd rather see it scaling the business." }
+    atlas: { equity: "This equity split still doesn't reflect the check size we're writing. We need more ownership.",
+      control: "We're leading this round — we need a real board seat and real say, not just capital.",
+      timeline: "This runway is too aggressive. Eighteen months of cushion is how you avoid a down round.",
+      rnd: "Too much of this budget is still going to R&D instead of proving out growth metrics for the next round." },
+    zenith: { equity: "Our capital is carrying real risk at this stage. The equity split needs to reflect that.",
+      control: "We're comfortable with a lighter hand on the board, honestly — governance isn't our fight.",
+      timeline: "We'd like to see a longer runway before the next milestone check-in, but we're not rigid on it.",
+      rnd: "There's too much budget still earmarked for R&D. We'd rather see it scaling go-to-market." }
   };
 
   const briefingSection = document.getElementById('briefing');

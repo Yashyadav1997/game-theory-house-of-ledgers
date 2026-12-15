@@ -8,5 +8,6 @@ Personal research repository: curated, verified learning material on game theory
 - [research/papers_recent.md](research/papers_recent.md) — 2026 top-journal research + current affairs
 - [simulation/prisoners-dilemma/index.html](simulation/prisoners-dilemma/index.html) — repeated Prisoner's Dilemma vs. 6 AI strategies, built
 - [simulation/beer-game/index.html](simulation/beer-game/index.html) — MIT Sloan Beer Game, supply-chain bullwhip effect, built
+- [simulation/fishbanks/index.html](simulation/fishbanks/index.html) — Fishbanks, shared fish stock, tragedy of the commons, built
 
 See `CLAUDE.md` for conventions, and `.claude/agents/game-theory-brain.md` for the curator subagent.

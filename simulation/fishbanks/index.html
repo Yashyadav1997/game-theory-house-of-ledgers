@@ -154,6 +154,8 @@
   .ledger-modal p{ color:var(--text-dim); font-size:13.5px; line-height:1.55; margin:0 0 18px; }
   .ledger-modal input{ width:100%; box-sizing:border-box; padding:12px 14px; border-radius:var(--radius-sm); border:1px solid var(--border); background:rgba(255,255,255,0.05); color:var(--text); font-family:var(--font-body); font-size:15px; margin-bottom:14px; }
   .ledger-modal input:focus{ outline:none; border-color:var(--accent-a); }
+  .ledger-modal-error{ color:#ff8a8a; font-size:12.5px; line-height:1.5; margin:-6px 0 14px; display:none; text-align:left; }
+  .ledger-modal-error.visible{ display:block; }
 </style>
 </head>
 <body>
@@ -163,6 +165,8 @@
       <h3>Before you begin</h3>
       <p>Enter your name so your score means something when you compare notes.</p>
       <input type="text" id="ledger-name-input" placeholder="Your name" maxlength="40" autocomplete="off" />
+      <input type="password" id="ledger-password-input" placeholder="Password" autocomplete="off" />
+      <p class="ledger-modal-error" id="ledger-password-error">That's not the right password.</p>
       <button class="start-btn" id="ledger-name-submit" type="button">Continue &rarr;</button>
     </div>
   </div>
@@ -256,24 +260,38 @@
       var name = getPlayerName();
       badge.textContent = name ? ('Playing as ' + name) : 'Set your name';
     }
+    var ACCESS_PASSWORD = 'game of gains';
     function showNameModal(onDone){
       var overlay = document.getElementById('ledger-name-modal');
       var input = document.getElementById('ledger-name-input');
+      var passwordInput = document.getElementById('ledger-password-input');
+      var errorEl = document.getElementById('ledger-password-error');
       if (!overlay || !input){ if (onDone) onDone(); return; }
       input.value = getPlayerName();
+      if (passwordInput) passwordInput.value = '';
+      if (errorEl) errorEl.classList.remove('visible');
       overlay.classList.add('visible');
       setTimeout(function(){ input.focus(); }, 30);
       function submit(){
         var name = (input.value || '').trim().slice(0, 40);
+        var password = passwordInput ? (passwordInput.value || '').trim() : '';
         if (!name){ input.focus(); return; }
+        if (password.toLowerCase() !== ACCESS_PASSWORD){
+          if (errorEl) errorEl.classList.add('visible');
+          if (passwordInput) passwordInput.focus();
+          return;
+        }
+        if (errorEl) errorEl.classList.remove('visible');
         setPlayerName(name);
         overlay.classList.remove('visible');
         updateBadge();
+        if (passwordInput) passwordInput.onkeydown = null;
         if (onDone) onDone();
       }
       var btn = document.getElementById('ledger-name-submit');
       btn.onclick = submit;
       input.onkeydown = function(e){ if (e.key === 'Enter') submit(); };
+      if (passwordInput) passwordInput.onkeydown = function(e){ if (e.key === 'Enter') submit(); };
     }
     function ensurePlayerName(){
       if (!getPlayerName()) showNameModal();

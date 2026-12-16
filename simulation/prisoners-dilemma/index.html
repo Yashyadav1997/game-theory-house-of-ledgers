@@ -387,9 +387,28 @@
     100%{ transform: scale(1); opacity:1; }
   }
   .pop{ animation: popIn 0.25s ease both; }
+
+  .ledger-badge{ position:fixed; top:16px; right:16px; z-index:500; font-family:var(--font-mono); font-size:10.5px; color:var(--text-faint); padding:6px 12px; border-radius:999px; border:1px solid var(--border); cursor:pointer; background:var(--bg2); }
+  .ledger-badge:hover{ color:var(--text); border-color:var(--border-strong); }
+  .ledger-modal-overlay{ position:fixed; inset:0; background:rgba(5,4,3,0.82); backdrop-filter:blur(6px); z-index:1000; display:none; align-items:center; justify-content:center; padding:20px; }
+  .ledger-modal-overlay.visible{ display:flex; }
+  .ledger-modal{ background:var(--bg2); border:1px solid var(--border-strong); border-radius:var(--radius); padding:32px 28px; max-width:420px; width:100%; text-align:center; box-shadow:0 20px 60px rgba(0,0,0,0.5); }
+  .ledger-modal h3{ font-family:var(--font-head); font-size:22px; margin:0 0 10px; background:var(--gradient); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .ledger-modal p{ color:var(--text-dim); font-size:13.5px; line-height:1.55; margin:0 0 18px; }
+  .ledger-modal input{ width:100%; box-sizing:border-box; padding:12px 14px; border-radius:var(--radius-sm); border:1px solid var(--border); background:rgba(255,255,255,0.05); color:var(--text); font-family:var(--font-body); font-size:15px; margin-bottom:14px; }
+  .ledger-modal input:focus{ outline:none; border-color:var(--accent-a); }
 </style>
 </head>
 <body>
+  <button class="ledger-badge" id="ledger-player-badge" type="button">Set your name</button>
+  <div class="ledger-modal-overlay" id="ledger-name-modal">
+    <div class="ledger-modal">
+      <h3>Before you begin</h3>
+      <p>Enter your name so your score means something when you compare notes.</p>
+      <input type="text" id="ledger-name-input" placeholder="Your name" maxlength="40" autocomplete="off" />
+      <button class="start-btn" id="ledger-name-submit" type="button">Continue &rarr;</button>
+    </div>
+  </div>
   <div class="blob b1"></div>
   <div class="blob b2"></div>
   <div class="blob b3"></div>
@@ -398,28 +417,28 @@
     <header>
       <div class="kicker">Chapter I · Repeated Games</div>
       <h1>The Broken Pact</h1>
-      <p class="sub">You lead House Ashford, sharing the Shiverpass trade route with a rival House. Play season after season against a chosen rival's temperament. Watch what honoring the pact is actually worth — and what happens to it when both Houses know exactly when the alliance ends.</p>
+      <p class="sub">You run Ashford &amp; Co., sharing a pricing agreement with a rival firm in the same market. Play quarter after quarter against a chosen rival's temperament. Watch what holding price is actually worth — and what happens to it when both firms know exactly when the agreement ends.</p>
     </header>
 
     <section id="setup" class="glass setup">
       <div class="setup-row">
         <div class="setup-col">
-          <span class="setup-label">Choose your rival House</span>
+          <span class="setup-label">Choose your rival firm</span>
           <div class="strategy-grid" id="strategyGrid"></div>
         </div>
         <div class="setup-col" style="max-width:320px;">
-          <span class="setup-label">Length of the pact</span>
+          <span class="setup-label">Length of the agreement</span>
           <div class="mode-row">
             <button class="mode-btn active" data-mode="fixed" id="modeFixedBtn">
-              Fixed — 10 seasons
-              <div class="mode-desc">Both Houses know exactly when the pact ends.</div>
+              Fixed — 10 quarters
+              <div class="mode-desc">Both firms know exactly when the agreement ends.</div>
             </button>
             <button class="mode-btn" data-mode="unknown" id="modeUnknownBtn">
               Unknown length
-              <div class="mode-desc">Ends without warning. Neither House knows when.</div>
+              <div class="mode-desc">Ends without warning. Neither firm knows when.</div>
             </button>
           </div>
-          <button class="start-btn" id="startBtn">Open the Shiverpass season →</button>
+          <button class="start-btn" id="startBtn">Open quarter one →</button>
         </div>
       </div>
     </section>
@@ -429,70 +448,70 @@
 
       <div class="scoreboard">
         <div class="score-card you glass">
-          <div class="who">House Ashford</div>
+          <div class="who">Ashford &amp; Co.</div>
           <div class="val" id="youScore">0</div>
           <div class="strat">"We Endure, We Profit"</div>
         </div>
         <div class="score-card opp glass">
-          <div class="who">Rival House</div>
+          <div class="who">Rival Firm</div>
           <div class="val" id="oppScore">0</div>
           <div class="strat" id="oppStratLabel">—</div>
         </div>
       </div>
 
-      <div class="round-indicator" id="roundIndicator">Season <b>1</b></div>
+      <div class="round-indicator" id="roundIndicator">Quarter <b>1</b></div>
 
       <div class="main-grid">
         <div class="matrix-card glass">
-          <div class="matrix-title">Seasonal toll matrix (you, rival), gold marks</div>
+          <div class="matrix-title">Quarterly payoff matrix (you, rival), $M</div>
           <div class="matrix">
             <div class="corner"></div>
-            <div class="colhead">Rival: Honor the Pact</div>
-            <div class="colhead">Rival: Raid the Caravan</div>
-            <div class="rowhead">You: Honor the Pact</div>
+            <div class="colhead">Rival: Hold Price</div>
+            <div class="colhead">Rival: Undercut Price</div>
+            <div class="rowhead">You: Hold Price</div>
             <div class="cell" data-cell="CC"><span class="p1">3</span> , <span class="p2">3</span></div>
             <div class="cell" data-cell="CD"><span class="p1">0</span> , <span class="p2">5</span></div>
-            <div class="rowhead">You: Raid the Caravan</div>
+            <div class="rowhead">You: Undercut Price</div>
             <div class="cell" data-cell="DC"><span class="p1">5</span> , <span class="p2">0</span></div>
             <div class="cell" data-cell="DD"><span class="p1">1</span> , <span class="p2">1</span></div>
           </div>
         </div>
 
         <div class="arena-card glass">
-          <div class="flavor" id="flavorText">Decide this season's conduct on the Shiverpass: will you honor the pact, or raid the caravan?</div>
+          <div class="flavor" id="flavorText">Decide this quarter's move: will you hold price, or undercut it?</div>
           <div class="action-row">
             <button class="action-btn cooperate" id="cooperateBtn">
-              <span class="emoji">🤝</span> Honor the Pact
+              <span class="emoji">🤝</span> Hold Price
             </button>
             <button class="action-btn defect" id="defectBtn">
-              <span class="emoji">⚔️</span> Raid the Caravan
+              <span class="emoji">⚔️</span> Undercut Price
             </button>
           </div>
         </div>
       </div>
 
       <div class="chart-card glass">
-        <div class="chart-title">Cumulative gold marks banked, by season</div>
+        <div class="chart-title">Cumulative profit ($M), by quarter</div>
         <svg id="chart" viewBox="0 0 600 160" preserveAspectRatio="none"></svg>
       </div>
 
       <div class="history-card glass">
-        <div class="history-title">Season-by-season history</div>
+        <div class="history-title">Quarter-by-quarter history</div>
         <div class="history-strip" id="historyStrip"></div>
       </div>
 
       <div class="controls-row">
-        <button class="ghost-btn" id="newGameBtn">New pact</button>
-        <button class="ghost-btn" id="changeOppBtn">Change rival House / term</button>
+        <button class="ghost-btn" id="newGameBtn">New agreement</button>
+        <button class="ghost-btn" id="changeOppBtn">Change rival firm / term</button>
       </div>
 
       <details class="info glass">
-        <summary>Why this matters — the theory behind the pact</summary>
+        <summary>Why this matters — the theory behind the agreement</summary>
         <div class="body">
-          <p><b>Honoring the pact is the best joint outcome for both Houses (3,3), but raiding is each House's dominant move in any single season</b> — whatever the rival House does, raiding the caravan grabs more gold this season. Played once, two rational Houses both raid and get (1,1), worse off than if they'd both honored the pact. That's the dilemma every border lord along the Shiverpass has lived through for a thousand years.</p>
-          <p><b>Fixed, known length:</b> if both Houses know the pact's term ends in 10 seasons, backward induction unravels trust completely. In the last season — with no future season to protect — the dominant move is to raid for everything the caravan carries. Knowing that, the second-to-last season is effectively the last one that matters, so raid there too. The logic chains all the way back to season 1. (Yale ECON 159, lectures 21-24.)</p>
-          <p><b>Unknown length:</b> when neither House knows which season is its last — because nobody knows exactly when the pact ends, or when winter finally breaks it — every season might not be the last one. There's always a shadow of the future. That's enough to sustain mutual trust as an equilibrium, if the chance of the pact continuing is high enough. This is the core idea behind the Folk Theorem (MIT 14.12, lecture 14, "Implicit Cartels") — and it's a big part of why long-standing alliances between Great Houses hold even without a written law to enforce them.</p>
-          <p>Try beating <b>House Korrath's Mirror</b> in both modes — it's famously hard to beat, and which mode you're in changes what "beating it" even means.</p>
+          <p><b>Holding price is the best joint outcome for both firms (3,3), but undercutting is each firm's dominant move in any single quarter</b> — whatever the rival firm does, undercutting price grabs more profit this quarter. Played once, two rational firms both undercut and get (1,1), worse off than if they'd both held price. That's the classic pricing dilemma every duopoly faces.</p>
+          <p><b>Fixed, known length:</b> if both firms know the agreement ends in 10 quarters, backward induction unravels trust completely. In the last quarter — with no future quarter to protect — the dominant move is to undercut for everything the market carries. Knowing that, the second-to-last quarter is effectively the last one that matters, so undercut there too. The logic chains all the way back to quarter 1. (Dixit, Skeath &amp; Reiley, <i>Games of Strategy</i>; Yale's Open Courses, ECON 159, lectures 21-24.)</p>
+          <p><b>Unknown length:</b> when neither firm knows which quarter is its last — because nobody knows exactly when the agreement ends, or when the market finally breaks it — every quarter might not be the last one. There's always a shadow of the future. That's enough to sustain mutual trust as an equilibrium, if the chance of the agreement continuing is high enough. This is the core idea behind the Folk Theorem (Fudenberg &amp; Maskin, 1986; MIT 14.12, lecture 14, "Implicit Collusion") — and it's a big part of why long-standing price discipline between rival firms holds even without a written contract to enforce it. See also Robert Axelrod's <i>The Evolution of Cooperation</i> (1984) and Dixit &amp; Nalebuff's <i>The Art of Strategy</i>.</p>
+          <p>Try beating <b>Korrath Group's Mirror</b> in both modes — it's famously hard to beat, and which mode you're in changes what "beating it" even means.</p>
         </div>
       </details>
     </section>
@@ -503,36 +522,95 @@
 <script>
 (function(){
   "use strict";
+  var Ledger = (function(){
+    var NAME_KEY = 'hol_player_name';
+
+    function getPlayerName(){
+      try { return localStorage.getItem(NAME_KEY) || ''; } catch(e){ return ''; }
+    }
+    function setPlayerName(name){
+      try { localStorage.setItem(NAME_KEY, name); } catch(e){}
+    }
+    function playerLine(){
+      var name = getPlayerName();
+      return name ? ('Nice work, ' + name + '. ') : '';
+    }
+    function updateBadge(){
+      var badge = document.getElementById('ledger-player-badge');
+      if (!badge) return;
+      var name = getPlayerName();
+      badge.textContent = name ? ('Playing as ' + name) : 'Set your name';
+    }
+    function showNameModal(onDone){
+      var overlay = document.getElementById('ledger-name-modal');
+      var input = document.getElementById('ledger-name-input');
+      if (!overlay || !input){ if (onDone) onDone(); return; }
+      input.value = getPlayerName();
+      overlay.classList.add('visible');
+      setTimeout(function(){ input.focus(); }, 30);
+      function submit(){
+        var name = (input.value || '').trim().slice(0, 40);
+        if (!name){ input.focus(); return; }
+        setPlayerName(name);
+        overlay.classList.remove('visible');
+        updateBadge();
+        if (onDone) onDone();
+      }
+      var btn = document.getElementById('ledger-name-submit');
+      btn.onclick = submit;
+      input.onkeydown = function(e){ if (e.key === 'Enter') submit(); };
+    }
+    function ensurePlayerName(){
+      if (!getPlayerName()) showNameModal();
+    }
+    function recordScore(chapterTitle, score){
+      try {
+        var key = 'hol_scores';
+        var raw = localStorage.getItem(key);
+        var all = raw ? JSON.parse(raw) : [];
+        all.push({ chapterTitle: chapterTitle, score: score, playedAt: Date.now() });
+        localStorage.setItem(key, JSON.stringify(all.slice(-50)));
+      } catch(e){ /* best-effort, never block gameplay */ }
+    }
+
+    updateBadge();
+    ensurePlayerName();
+    var badgeEl = document.getElementById('ledger-player-badge');
+    if (badgeEl) badgeEl.addEventListener('click', function(){ showNameModal(); });
+
+    return { getPlayerName: getPlayerName, playerLine: playerLine, recordScore: recordScore };
+  })();
+  window.Ledger = Ledger;
 
   const STRATEGIES = {
     allCoop: {
-      name: "House Thorne — The Honor-Bound",
-      desc: "Never raids, season after season, no matter the provocation. The House that never joins a raiding war.",
+      name: "Thorne & Co. — The Honor-Bound",
+      desc: "Never undercuts, quarter after quarter, no matter the provocation. The firm that never joins a price war.",
       fn: (history) => 'C'
     },
     allDefect: {
-      name: "House Vrask — The Oathbreakers",
-      desc: "Raids the caravan every season without fail. Exploits any trust relentlessly.",
+      name: "Vrask Capital — The Oathbreakers",
+      desc: "Undercuts price every quarter without fail. Exploits any trust relentlessly.",
       fn: (history) => 'D'
     },
     titForTat: {
-      name: "House Korrath — The Mirror",
-      desc: "Honors the pact first, then mirrors your last move exactly. Famously hard to outplay.",
+      name: "Korrath Group — The Mirror",
+      desc: "Holds price first, then mirrors your last move exactly. Famously hard to outplay.",
       fn: (history) => history.length === 0 ? 'C' : history[history.length-1].you
     },
     grim: {
-      name: "House Drammon — The Unforgiving",
-      desc: "Honors the pact until you raid once, then raids forever after. No second chances.",
+      name: "Drammon Partners — The Unforgiving",
+      desc: "Holds price until you undercut once, then undercuts forever after. No second chances.",
       fn: (history) => history.some(r => r.you === 'D') ? 'D' : 'C'
     },
     random: {
-      name: "The Freeblades — Hired Swords",
-      desc: "A mercenary company with no banner and no pattern. Some seasons they raid, some they don't — nobody knows why.",
+      name: "The Freelancers — Independent Operators",
+      desc: "No parent company and no pattern. Some quarters they undercut, some they don't — nobody knows why.",
       fn: () => Math.random() < 0.5 ? 'C' : 'D'
     },
     titFor2Tats: {
-      name: "House Veyne — The Patient",
-      desc: "Only retaliates after you raid twice running. More forgiving than House Korrath's mirror.",
+      name: "Veyne Industries — The Patient",
+      desc: "Only retaliates after you undercut twice running. More forgiving than Korrath Group's mirror.",
       fn: (history) => {
         if (history.length < 2) return 'C';
         const last = history[history.length-1], prev = history[history.length-2];
@@ -546,10 +624,10 @@
   };
 
   const FLAVOR = {
-    CC: ["Both Houses honored the pact. The Shiverpass stays quiet, and both treasuries stay healthy.", "Trust held, for now — the stewards of both Houses can breathe easy.", "Neither House reached for the easy coin. Both granaries thank them for it."],
-    CD: ["You honored the pact. They raided your caravan under cover of night.", "An old border trick: you played it steady, they didn't.", "That's the risk of honor: it only works if both sides keep their word."],
-    DC: ["You raided while they held firm: the caravan's gold is yours this season, at their expense.", "A short-term windfall. Not exactly honorable, but the treasury looks great.", "They held the pact. You didn't return the favor."],
-    DD: ["Mutual raiding, the one-shot Nash equilibrium. Nobody actually wins — just two granaries on fire.", "Fear of being raided bred more raiding. This is what a broken pact produces.", "Both of you protected your pride, and both of you lost the harvest."]
+    CC: ["Both firms held price. The market stays calm, and both P&amp;Ls stay healthy.", "Trust held, for now — both finance teams can breathe easy.", "Neither firm reached for the easy margin grab. Both quarters thank them for it."],
+    CD: ["You held price. They undercut you without warning.", "An old pricing trick: you played it steady, they didn't.", "That's the risk of discipline: it only works if both sides keep their word."],
+    DC: ["You undercut while they held firm: the market share is yours this quarter, at their expense.", "A short-term windfall. Not exactly collegial, but the P&amp;L looks great.", "They held price. You didn't return the favor."],
+    DD: ["Mutual undercutting, the one-shot Nash equilibrium. Nobody actually wins — just two margins on fire.", "Fear of being undercut bred more undercutting. This is what a broken pricing agreement produces.", "Both of you protected your share, and both of you lost the margin."]
   };
 
   let state = null;
@@ -635,10 +713,10 @@
     setupSection.style.display = 'none';
     gameSection.classList.add('visible');
     gameoverBanner.classList.remove('visible');
-    oppStratLabel.textContent = STRATEGIES[state.strategy].name + (state.mode === 'unknown' ? ' - unknown length' : ' - 10 seasons');
+    oppStratLabel.textContent = STRATEGIES[state.strategy].name + (state.mode === 'unknown' ? ' - unknown length' : ' - 10 quarters');
     youScoreEl.textContent = '0';
     oppScoreEl.textContent = '0';
-    flavorText.textContent = "Decide this season's conduct on the Shiverpass: will you honor the pact, or raid the caravan?";
+    flavorText.textContent = "Decide this quarter's move: will you hold price, or undercut it?";
     historyStrip.innerHTML = '';
     clearMatrixHighlight();
     updateRoundIndicator();
@@ -655,9 +733,9 @@
 
   function updateRoundIndicator(){
     if (state.mode === 'fixed'){
-      roundIndicator.innerHTML = 'Season <b>' + state.round + '</b> of <b>' + state.maxRounds + '</b>';
+      roundIndicator.innerHTML = 'Quarter <b>' + state.round + '</b> of <b>' + state.maxRounds + '</b>';
     } else {
-      roundIndicator.innerHTML = 'Season <b>' + state.round + '</b> <span style="opacity:0.6">(the pact\'s end is unknown)</span>';
+      roundIndicator.innerHTML = 'Quarter <b>' + state.round + '</b> <span style="opacity:0.6">(the agreement\'s end is unknown)</span>';
     }
   }
 
@@ -703,7 +781,7 @@
       // theory section promises could vanish after a single round, which
       // defeats the point of this mode. Players are never told the floor
       // exists, same as a real indefinitely-repeated game.
-      const MIN_ROUNDS_UNKNOWN = 5;
+      const MIN_ROUNDS_UNKNOWN = 8;
       const p = 0.88;
       continues = state.round < 40 && (state.round < MIN_ROUNDS_UNKNOWN || Math.random() < p);
     }
@@ -723,12 +801,15 @@
     state.over = true;
     setButtonsEnabled(false);
     let verdict;
-    if (state.youScore > state.oppScore) verdict = "House Ashford came out ahead.";
-    else if (state.youScore < state.oppScore) verdict = "The rival House came out ahead.";
-    else verdict = "A dead heat — pact and raid alike, in the end.";
-    gameoverBanner.innerHTML = '<b>The pact is settled</b> after ' + state.history.length + ' seasons. Final tally: House Ashford banked Ⓖ' + state.youScore + ', the rival House banked Ⓖ' + state.oppScore + '. ' + verdict;
+    if (state.youScore > state.oppScore) verdict = "Ashford & Co. came out ahead.";
+    else if (state.youScore < state.oppScore) verdict = "The rival firm came out ahead.";
+    else verdict = "A dead heat — holding and undercutting alike, in the end.";
+    const myScore = Math.max(0, Math.min(200, Math.round(state.youScore / (state.history.length * 3) * 100)));
+    gameoverBanner.innerHTML = '<b>The agreement is settled</b> after ' + state.history.length + ' quarters. Final tally: Ashford & Co. banked $' + state.youScore + 'M, the rival firm banked $' + state.oppScore + 'M. ' + verdict +
+      '<div style="margin-top:10px;font-family:var(--font-mono);font-size:13px;color:var(--text-dim)">' + (window.Ledger ? window.Ledger.playerLine() : '') + 'Your score (vs. mutual-cooperation benchmark): <b style="color:var(--text)">' + myScore + '</b></div>';
     gameoverBanner.classList.add('visible');
-    roundIndicator.innerHTML = 'Finished at season <b>' + state.history.length + '</b>';
+    roundIndicator.innerHTML = 'Finished at quarter <b>' + state.history.length + '</b>';
+    if (window.Ledger) window.Ledger.recordScore('The Broken Pact', myScore);
   }
 
   function addHistoryItem(roundNum, youMove, oppMove){

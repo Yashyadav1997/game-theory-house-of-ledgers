@@ -136,9 +136,28 @@
   footer{ text-align:center; margin-top:50px; font-size:11.5px; color: var(--text-faint); font-family: var(--font-mono); }
 
   @keyframes fadeUp{ from{ opacity:0; transform: translateY(14px); } to{ opacity:1; transform: translateY(0); } }
+
+  .ledger-badge{ position:fixed; top:16px; right:16px; z-index:500; font-family:var(--font-mono); font-size:10.5px; color:var(--text-faint); padding:6px 12px; border-radius:999px; border:1px solid var(--border); cursor:pointer; background:var(--bg); }
+  .ledger-badge:hover{ color:var(--text); border-color:var(--border-strong); }
+  .ledger-modal-overlay{ position:fixed; inset:0; background:rgba(5,4,3,0.82); backdrop-filter:blur(6px); z-index:1000; display:none; align-items:center; justify-content:center; padding:20px; }
+  .ledger-modal-overlay.visible{ display:flex; }
+  .ledger-modal{ background:var(--bg); border:1px solid var(--border-strong); border-radius:var(--radius); padding:32px 28px; max-width:420px; width:100%; text-align:center; box-shadow:0 20px 60px rgba(0,0,0,0.5); }
+  .ledger-modal h3{ font-family:var(--font-head); font-size:22px; margin:0 0 10px; background:var(--gradient); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .ledger-modal p{ color:var(--text-dim); font-size:13.5px; line-height:1.55; margin:0 0 18px; }
+  .ledger-modal input{ width:100%; box-sizing:border-box; padding:12px 14px; border-radius:var(--radius-sm); border:1px solid var(--border); background:rgba(255,255,255,0.05); color:var(--text); font-family:var(--font-body); font-size:15px; margin-bottom:14px; }
+  .ledger-modal input:focus{ outline:none; border-color:var(--accent-a); }
 </style>
 </head>
 <body>
+  <button class="ledger-badge" id="ledger-player-badge" type="button">Set your name</button>
+  <div class="ledger-modal-overlay" id="ledger-name-modal">
+    <div class="ledger-modal">
+      <h3>Before you begin</h3>
+      <p>Enter your name so your score means something when you compare notes.</p>
+      <input type="text" id="ledger-name-input" placeholder="Your name" maxlength="40" autocomplete="off" />
+      <button class="start-btn" id="ledger-name-submit" type="button">Continue &rarr;</button>
+    </div>
+  </div>
   <div class="blob b1"></div>
   <div class="blob b2"></div>
   <div class="blob b3"></div>
@@ -147,16 +166,16 @@
     <header>
       <div class="kicker">Chapter IV · Integrative Bargaining</div>
       <h1>The Alliance Accord</h1>
-      <p class="sub">You speak for House Ashford, brokering an alliance accord with two other Houses: House Korrath and House Veyne. All three Houses must agree to the exact same terms. No House can see the others' true priorities — but every counter-demand they make tells you something about what they actually value.</p>
+      <p class="sub">You negotiate for Ashford &amp; Co., brokering a three-way joint-venture agreement with two other firms: Korrath Group and Veyne Industries. All three firms must agree to the exact same term sheet. No firm can see the others' true priorities — but every counter-offer they make tells you something about what they actually value.</p>
     </header>
 
     <section id="briefing" class="panel glass">
-      <h2>Your confidential position (House Ashford)</h2>
-      <p>House Ashford holds the land and the old claim. House Korrath is leading this accord with the largest host; House Veyne is joining for its strategic trade routes. The three Houses must agree on four terms of the Accord. Here is exactly how <b>you</b> are scored out of 100 points total:</p>
+      <h2>Your confidential position (Ashford &amp; Co.)</h2>
+      <p>Ashford &amp; Co. holds the founding IP and the original market position. Korrath Group is leading this venture with the largest capital commitment; Veyne Industries is joining for its strategic distribution network. The three firms must agree on four terms of the deal. Here is exactly how <b>you</b> are scored out of 100 points total:</p>
       <div class="priority-list" id="novaPriorityList"></div>
-      <p>Your walk-away alternative (BATNA) — raising a host from a different alliance of lesser houses instead — is worth <b>30 points</b> to you. If no accord is reached after 8 rounds, every House walks away with half their BATNA value instead of a deal.</p>
-      <p>You don't know exactly how House Korrath and House Veyne are scored — but their counter-demands each round will tell you what they're pushing hardest for, and what they're willing to give up. Read the pattern.</p>
-      <button class="start-btn" id="startBtn">Begin the alliance negotiation →</button>
+      <p>Your walk-away alternative (BATNA) — pursuing a smaller partnership elsewhere instead — is worth <b>30 points</b> to you. If no deal is reached after 8 rounds, every firm walks away with half their BATNA value instead of a deal.</p>
+      <p>You don't know exactly how Korrath Group and Veyne Industries are scored — but their counter-offers each round will tell you what they're pushing hardest for, and what they're willing to give up. Read the pattern.</p>
+      <button class="start-btn" id="startBtn">Begin the negotiation →</button>
     </section>
 
     <section id="game">
@@ -173,17 +192,17 @@
       </div>
 
       <div class="history-panel glass" id="historyPanel" style="display:none">
-        <h3>Council log</h3>
+        <h3>Negotiation log</h3>
         <div id="historyList"></div>
       </div>
 
       <details class="info glass">
         <summary>Why this matters — integrative bargaining and added value</summary>
         <div class="body">
-          <p><b>Every issue here has a weight, not just a direction.</b> House Korrath and House Veyne both generally want the opposite of what House Ashford wants on every single term — but they don't want it <i>equally badly</i> on every term. That gap between "direction" and "intensity" is where all the value in this negotiation lives. A naive 50/50 split on every single issue leaves real value on the table, because it treats every issue as equally important to everyone, when it almost never is.</p>
+          <p><b>Every issue here has a weight, not just a direction.</b> Korrath Group and Veyne Industries both generally want the opposite of what Ashford &amp; Co. wants on every single term — but they don't want it <i>equally badly</i> on every term. That gap between "direction" and "intensity" is where all the value in this negotiation lives. A naive 50/50 split on every single issue leaves real value on the table, because it treats every issue as equally important to everyone, when it almost never is.</p>
           <p><b>Logrolling</b> — conceding fully on the issues you care about least, in exchange for getting your way on the one issue you care about most — is how skilled negotiators grow the total pie before they argue about how to split it. This is the live version of the "added value" math in Brandenburger &amp; Stuart's paper already in this repo's <code>papers_classic.md</code>: the size of the deal isn't fixed, and how it's structured changes how much total value exists to divide.</p>
-          <p><b>But creating more value and capturing more of it for yourself are two different problems</b> — this is Howard Raiffa's "negotiator's dilemma." The terms that maximize total value across all three Houses aren't automatically the ones that maximize House Ashford's own score. After this accord ends, compare your own point total to the total value created across all three Houses, and see which one you actually optimized for.</p>
-          <p><b>You also learned the other Houses' priorities only by watching what they pushed back on</b> — the same core idea as Spence's job-market signaling paper in <code>papers_classic.md</code>: real information gets revealed through costly, credible action (what someone keeps fighting for, round after round), not through what anyone simply states.</p>
+          <p><b>But creating more value and capturing more of it for yourself are two different problems</b> — this is Howard Raiffa's "negotiator's dilemma" (<i>The Art and Science of Negotiation</i>, 1982). The terms that maximize total value across all three firms aren't automatically the ones that maximize Ashford &amp; Co.'s own score. After this negotiation ends, compare your own point total to the total value created across all three firms, and see which one you actually optimized for. This chapter's framework also draws on David Lax &amp; James Sebenius' <i>3-D Negotiation</i> (2006) and Adam Brandenburger &amp; Barry Nalebuff's <i>Co-opetition</i> (1996).</p>
+          <p><b>You also learned the other firms' priorities only by watching what they pushed back on</b> — the same core idea as Spence's job-market signaling paper in <code>papers_classic.md</code>: real information gets revealed through costly, credible action (what someone keeps fighting for, round after round), not through what anyone simply states.</p>
         </div>
       </details>
     </section>
@@ -194,40 +213,99 @@
 <script>
 (function(){
   "use strict";
+  var Ledger = (function(){
+    var NAME_KEY = 'hol_player_name';
+
+    function getPlayerName(){
+      try { return localStorage.getItem(NAME_KEY) || ''; } catch(e){ return ''; }
+    }
+    function setPlayerName(name){
+      try { localStorage.setItem(NAME_KEY, name); } catch(e){}
+    }
+    function playerLine(){
+      var name = getPlayerName();
+      return name ? ('Nice work, ' + name + '. ') : '';
+    }
+    function updateBadge(){
+      var badge = document.getElementById('ledger-player-badge');
+      if (!badge) return;
+      var name = getPlayerName();
+      badge.textContent = name ? ('Playing as ' + name) : 'Set your name';
+    }
+    function showNameModal(onDone){
+      var overlay = document.getElementById('ledger-name-modal');
+      var input = document.getElementById('ledger-name-input');
+      if (!overlay || !input){ if (onDone) onDone(); return; }
+      input.value = getPlayerName();
+      overlay.classList.add('visible');
+      setTimeout(function(){ input.focus(); }, 30);
+      function submit(){
+        var name = (input.value || '').trim().slice(0, 40);
+        if (!name){ input.focus(); return; }
+        setPlayerName(name);
+        overlay.classList.remove('visible');
+        updateBadge();
+        if (onDone) onDone();
+      }
+      var btn = document.getElementById('ledger-name-submit');
+      btn.onclick = submit;
+      input.onkeydown = function(e){ if (e.key === 'Enter') submit(); };
+    }
+    function ensurePlayerName(){
+      if (!getPlayerName()) showNameModal();
+    }
+    function recordScore(chapterTitle, score){
+      try {
+        var key = 'hol_scores';
+        var raw = localStorage.getItem(key);
+        var all = raw ? JSON.parse(raw) : [];
+        all.push({ chapterTitle: chapterTitle, score: score, playedAt: Date.now() });
+        localStorage.setItem(key, JSON.stringify(all.slice(-50)));
+      } catch(e){ /* best-effort, never block gameplay */ }
+    }
+
+    updateBadge();
+    ensurePlayerName();
+    var badgeEl = document.getElementById('ledger-player-badge');
+    if (badgeEl) badgeEl.addEventListener('click', function(){ showNameModal(); });
+
+    return { getPlayerName: getPlayerName, playerLine: playerLine, recordScore: recordScore };
+  })();
+  window.Ledger = Ledger;
 
   const MAX_ROUNDS = 8;
 
   const ISSUES = [
-    { key: 'equity', label: "Lands &amp; Levies Retained (House Ashford's share)",
-      levels: ['Ashford 50% / Korrath 25% / Veyne 25%', 'Ashford 42.5% / Korrath 28.75% / Veyne 28.75%', 'Ashford 35% / Korrath 32.5% / Veyne 32.5%', 'Ashford 27.5% / Korrath 36.25% / Veyne 36.25%', 'Ashford 20% / Korrath 40% / Veyne 40%'] },
-    { key: 'control', label: 'Council Seats',
-      levels: ['Ashford leads the council solely', 'Ashford leads, Korrath holds a seat', 'Joint / rotating council control', 'Korrath leads, Veyne holds a seat', 'Veyne leads the council solely'] },
-    { key: 'timeline', label: 'Truce Duration Before the Next Harvest Tithe',
-      levels: ['3 months (a rushed truce)', '6 months', '9 months', '12 months', '18 months (a generous truce)'] },
-    { key: 'rnd', label: 'Steel vs. Silver (army vs. trade-coin allocation)',
-      levels: ['40% Steel / 60% Silver', '30% Steel / 70% Silver', '20% Steel / 80% Silver', '10% Steel / 90% Silver', '5% Steel / 95% Silver'] }
+    { key: 'equity', label: "Equity Retained (Ashford &amp; Co.'s share)",
+      levels: ['Ashford & Co. 50% / Korrath Group 25% / Veyne Industries 25%', 'Ashford & Co. 42.5% / Korrath Group 28.75% / Veyne Industries 28.75%', 'Ashford & Co. 35% / Korrath Group 32.5% / Veyne Industries 32.5%', 'Ashford & Co. 27.5% / Korrath Group 36.25% / Veyne Industries 36.25%', 'Ashford & Co. 20% / Korrath Group 40% / Veyne Industries 40%'] },
+    { key: 'control', label: 'Board Control',
+      levels: ['Ashford & Co. controls the board solely', 'Ashford & Co. leads, Korrath Group holds a seat', 'Joint / rotating board control', 'Korrath Group leads, Veyne Industries holds a seat', 'Veyne Industries controls the board solely'] },
+    { key: 'timeline', label: 'Lock-Up Period Before Next Funding Round',
+      levels: ['3 months (a rushed lock-up)', '6 months', '9 months', '12 months', '18 months (a generous lock-up)'] },
+    { key: 'rnd', label: 'R&amp;D vs. Growth Spend (engineering vs. go-to-market allocation)',
+      levels: ['40% R&D / 60% Growth', '30% R&D / 70% Growth', '20% R&D / 80% Growth', '10% R&D / 90% Growth', '5% R&D / 95% Growth'] }
   ];
   const ISSUE_KEYS = ISSUES.map(i => i.key);
 
   const PARTIES = {
-    nova:   { label: 'House Ashford (You)', color: 'var(--nova)',   hex: '#22d3ee', bestAt1: true,
+    nova:   { label: 'Ashford & Co. (You)', color: 'var(--nova)',   hex: '#22d3ee', bestAt1: true,
       weights: { equity: 20, control: 35, timeline: 20, rnd: 25 }, reservation: 30, impasseValue: 15 },
-    atlas:  { label: 'House Korrath', color: 'var(--atlas)', hex: '#fbbf24', bestAt1: false,
+    atlas:  { label: 'Korrath Group', color: 'var(--atlas)', hex: '#fbbf24', bestAt1: false,
       weights: { equity: 30, control: 20, timeline: 30, rnd: 20 }, reservation: 65, impasseValue: 33 },
-    zenith: { label: 'House Veyne', color: 'var(--zenith)', hex: '#a78bfa', bestAt1: false,
+    zenith: { label: 'Veyne Industries', color: 'var(--zenith)', hex: '#a78bfa', bestAt1: false,
       weights: { equity: 35, control: 10, timeline: 15, rnd: 40 }, reservation: 65, impasseValue: 33 }
   };
   const AI_PARTIES = ['atlas', 'zenith'];
 
   const AI_PAIN_LINES = {
-    atlas: { equity: "This share still doesn't reflect the host we're committing. We need more land and levies.",
-      control: "We're leading this host — we need a real council seat and real say, not just swords.",
-      timeline: "This truce is too short. A generous truce is how you avoid marching into a bad winter.",
-      rnd: "Too much is still going to steel instead of proving out the trade routes for next season." },
-    zenith: { equity: "Our ships are carrying real risk on this venture. The share needs to reflect that.",
-      control: "We're comfortable with a lighter hand on the council, honestly — governance isn't our fight.",
-      timeline: "We'd like to see a longer truce before the next tithe comes due, but we're not rigid on it.",
-      rnd: "There's too much still earmarked for steel. We'd rather see it spent widening the trade routes." }
+    atlas: { equity: "This share still doesn't reflect the capital we're committing. We need more equity.",
+      control: "We're leading this venture — we need real board representation, not just capital.",
+      timeline: "This lock-up is too short. A longer lock-up is how you avoid a messy next round.",
+      rnd: "Too much is still going to R&D instead of proving out go-to-market for next quarter." },
+    zenith: { equity: "Our network is carrying real risk on this venture. The share needs to reflect that.",
+      control: "We're comfortable with a lighter hand on the board, honestly — governance isn't our focus.",
+      timeline: "We'd like to see a longer lock-up before the next round, but we're not rigid on it.",
+      rnd: "There's too much still earmarked for R&D. We'd rather see it spent widening distribution." }
   };
 
   const briefingSection = document.getElementById('briefing');
@@ -432,6 +510,8 @@
     outcomeBanner.innerHTML = html;
     outcomeBanner.classList.add('visible');
     proposeBtn.disabled = true;
+    const c4Score = state.dealReached ? Math.round(novaScore) : Math.round(PARTIES.nova.impasseValue);
+    if (window.Ledger) window.Ledger.recordScore('The Alliance Accord', c4Score);
   }
 
   function propose(){

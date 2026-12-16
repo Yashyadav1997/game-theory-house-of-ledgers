@@ -143,9 +143,28 @@
   @keyframes fadeUp{ from{ opacity:0; transform: translateY(14px); } to{ opacity:1; transform: translateY(0); } }
   @keyframes popIn{ 0%{ transform: scale(0.95); opacity:0.6; } 100%{ transform: scale(1); opacity:1; } }
   .pop{ animation: popIn 0.25s ease both; }
+
+  .ledger-badge{ position:fixed; top:16px; right:16px; z-index:500; font-family:var(--font-mono); font-size:10.5px; color:var(--text-faint); padding:6px 12px; border-radius:999px; border:1px solid var(--border); cursor:pointer; background:var(--bg); }
+  .ledger-badge:hover{ color:var(--text); border-color:var(--border-strong); }
+  .ledger-modal-overlay{ position:fixed; inset:0; background:rgba(5,4,3,0.82); backdrop-filter:blur(6px); z-index:1000; display:none; align-items:center; justify-content:center; padding:20px; }
+  .ledger-modal-overlay.visible{ display:flex; }
+  .ledger-modal{ background:var(--bg); border:1px solid var(--border-strong); border-radius:var(--radius); padding:32px 28px; max-width:420px; width:100%; text-align:center; box-shadow:0 20px 60px rgba(0,0,0,0.5); }
+  .ledger-modal h3{ font-family:var(--font-head); font-size:22px; margin:0 0 10px; background:var(--gradient); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .ledger-modal p{ color:var(--text-dim); font-size:13.5px; line-height:1.55; margin:0 0 18px; }
+  .ledger-modal input{ width:100%; box-sizing:border-box; padding:12px 14px; border-radius:var(--radius-sm); border:1px solid var(--border); background:rgba(255,255,255,0.05); color:var(--text); font-family:var(--font-body); font-size:15px; margin-bottom:14px; }
+  .ledger-modal input:focus{ outline:none; border-color:var(--accent-a); }
 </style>
 </head>
 <body>
+  <button class="ledger-badge" id="ledger-player-badge" type="button">Set your name</button>
+  <div class="ledger-modal-overlay" id="ledger-name-modal">
+    <div class="ledger-modal">
+      <h3>Before you begin</h3>
+      <p>Enter your name so your score means something when you compare notes.</p>
+      <input type="text" id="ledger-name-input" placeholder="Your name" maxlength="40" autocomplete="off" />
+      <button class="start-btn" id="ledger-name-submit" type="button">Continue &rarr;</button>
+    </div>
+  </div>
   <div class="blob b1"></div>
   <div class="blob b2"></div>
   <div class="blob b3"></div>
@@ -154,17 +173,17 @@
     <header>
       <div class="kicker">Chapter II · Supply Chains</div>
       <h1>The Long Supply</h1>
-      <p class="sub">You run House Ashford's entire provisioning chain for a long winter campaign: Garrison Quartermaster, Keep's Castellan, Regional Seneschal, Granary-Master. Each week, each link only sees its own orders and stores — no one sees the whole chain, and no one talks to anyone else. Watch what that does to a single, modest change in the host's real demand.</p>
+      <p class="sub">You run Ashford &amp; Co.'s entire supply chain through a demand surge: Retailer, Wholesaler, Distributor, Factory. Each week, each link only sees its own orders and inventory — no one sees the whole chain, and no one talks to anyone else. Watch what that does to a single, modest change in end-customer demand.</p>
     </header>
 
     <section id="setup" class="glass setup">
-      <span class="setup-label">The war host's demand pattern</span>
+      <span class="setup-label">The end-customer demand pattern</span>
       <div class="pattern-grid" id="patternGrid"></div>
 
-      <span class="setup-label">Supply-wagon travel time (weeks between an order being filled and the wagons arriving)</span>
+      <span class="setup-label">Shipping lead time (weeks between an order being filled and the shipment arriving)</span>
       <div class="leadtime-row" id="leadtimeRow"></div>
 
-      <button class="start-btn" id="startBtn">Begin provisioning the campaign →</button>
+      <button class="start-btn" id="startBtn">Start managing the chain →</button>
     </section>
 
     <section id="game">
@@ -175,12 +194,12 @@
 
       <div class="advance-row">
         <button class="advance-btn" id="advanceBtn">Send the order → Advance the week</button>
-        <button class="ghost-btn" id="changeSetupBtn">Change provisioning plan</button>
+        <button class="ghost-btn" id="changeSetupBtn">Change supply plan</button>
       </div>
 
       <div class="chart-card glass">
         <div class="chart-title">Orders placed each week — the bullwhip</div>
-        <div class="chart-sub">Watch how far upstream (the Granary-Master) over-reacts to a small, permanent change in the host's real demand.</div>
+        <div class="chart-sub">Watch how far upstream (the Factory) over-reacts to a small, permanent change in end-customer demand.</div>
         <svg id="chartOrders" viewBox="0 0 640 200" preserveAspectRatio="none"></svg>
         <div class="legend" id="legendOrders"></div>
       </div>
@@ -195,9 +214,9 @@
       <details class="info glass">
         <summary>Why this matters — the bullwhip effect</summary>
         <div class="body">
-          <p><b>Every link here is behaving reasonably.</b> Each one only sees its own incoming orders and stores, reacts to what it sees, and sends an order up the chain. Nobody is irrational, nobody is lying, nobody is colluding or raiding. And yet a demand change of a few wagon-loads at the garrison gate turns into wild, expensive swings by the time it reaches the Granary-Master — this is exactly the dynamic every House runs into the moment a modest border garrison becomes a full winter campaign.</p>
-          <p><b>Why it happens:</b> wagons take real time to arrive (the travel time you chose — longer still the farther the Seneschal's depot sits from the capital), so every link is always reacting to slightly stale information. When stores look low, the natural response is to over-order to rebuild a buffer and protect against running out — but that extra order looks like a wave of real demand to the link above, which over-orders in turn, and so on up the chain. This is the same mechanism Jay Forrester identified in 1958 ("industrial dynamics") and MIT Sloan later turned into this exact exercise.</p>
-          <p><b>The suggested "order-up-to" number</b> shown under each input is the textbook naive ordering rule: replace what you just sent out, plus close the gap to a target buffer, all in one week. Try following it exactly every week — the bullwhip still happens. That's the real lesson: this isn't a bug caused by someone ordering carelessly, or any one Seneschal or Castellan being bad at their job. It's what locally sensible, zero-communication decision-making does structurally, across any chain with delay in it — which is exactly why wise stewards push real demand counts back down the chain instead of relying on each link's own stores.</p>
+          <p><b>Every link here is behaving reasonably.</b> Each one only sees its own incoming orders and inventory, reacts to what it sees, and sends an order up the chain. Nobody is irrational, nobody is lying, nobody is colluding. And yet a demand change of a few units at the storefront turns into wild, expensive swings by the time it reaches the Factory — this is exactly the dynamic every supply chain runs into the moment a modest demand surge hits.</p>
+          <p><b>Why it happens:</b> shipments take real time to arrive (the lead time you chose — longer still the farther upstream you go), so every link is always reacting to slightly stale information. When inventory looks low, the natural response is to over-order to rebuild a buffer and protect against running out — but that extra order looks like a wave of real demand to the link above, which over-orders in turn, and so on up the chain. This is the same mechanism Jay Forrester identified in 1958 ("industrial dynamics") at MIT, later formalized by John Sterman in his textbook <i>Business Dynamics</i> (2000) and Peter Senge's <i>The Fifth Discipline</i> (1990), and MIT Sloan turned into this exact exercise — the Beer Distribution Game.</p>
+          <p><b>The suggested "order-up-to" number</b> shown under each input is the textbook naive ordering rule: replace what you just sent out, plus close the gap to a target buffer, all in one week. Try following it exactly every week — the bullwhip still happens. That's the real lesson: this isn't a bug caused by someone ordering carelessly, or any one Wholesaler or Distributor being bad at their job. It's what locally sensible, zero-communication decision-making does structurally, across any chain with delay in it — which is exactly why disciplined supply chains push real demand data back down the chain instead of relying on each link's own inventory (information sharing is the practical fix).</p>
           <p>This is the same deep idea as the Tragedy of the Commons (our next trial, the Shared Tides): individually rational local decisions producing a collectively bad global outcome, with no villain anywhere in the system.</p>
         </div>
       </details>
@@ -209,6 +228,65 @@
 <script>
 (function(){
   "use strict";
+  var Ledger = (function(){
+    var NAME_KEY = 'hol_player_name';
+
+    function getPlayerName(){
+      try { return localStorage.getItem(NAME_KEY) || ''; } catch(e){ return ''; }
+    }
+    function setPlayerName(name){
+      try { localStorage.setItem(NAME_KEY, name); } catch(e){}
+    }
+    function playerLine(){
+      var name = getPlayerName();
+      return name ? ('Nice work, ' + name + '. ') : '';
+    }
+    function updateBadge(){
+      var badge = document.getElementById('ledger-player-badge');
+      if (!badge) return;
+      var name = getPlayerName();
+      badge.textContent = name ? ('Playing as ' + name) : 'Set your name';
+    }
+    function showNameModal(onDone){
+      var overlay = document.getElementById('ledger-name-modal');
+      var input = document.getElementById('ledger-name-input');
+      if (!overlay || !input){ if (onDone) onDone(); return; }
+      input.value = getPlayerName();
+      overlay.classList.add('visible');
+      setTimeout(function(){ input.focus(); }, 30);
+      function submit(){
+        var name = (input.value || '').trim().slice(0, 40);
+        if (!name){ input.focus(); return; }
+        setPlayerName(name);
+        overlay.classList.remove('visible');
+        updateBadge();
+        if (onDone) onDone();
+      }
+      var btn = document.getElementById('ledger-name-submit');
+      btn.onclick = submit;
+      input.onkeydown = function(e){ if (e.key === 'Enter') submit(); };
+    }
+    function ensurePlayerName(){
+      if (!getPlayerName()) showNameModal();
+    }
+    function recordScore(chapterTitle, score){
+      try {
+        var key = 'hol_scores';
+        var raw = localStorage.getItem(key);
+        var all = raw ? JSON.parse(raw) : [];
+        all.push({ chapterTitle: chapterTitle, score: score, playedAt: Date.now() });
+        localStorage.setItem(key, JSON.stringify(all.slice(-50)));
+      } catch(e){ /* best-effort, never block gameplay */ }
+    }
+
+    updateBadge();
+    ensurePlayerName();
+    var badgeEl = document.getElementById('ledger-player-badge');
+    if (badgeEl) badgeEl.addEventListener('click', function(){ showNameModal(); });
+
+    return { getPlayerName: getPlayerName, playerLine: playerLine, recordScore: recordScore };
+  })();
+  window.Ledger = Ledger;
 
   const HOLDING_COST = 0.5;
   const BACKLOG_COST = 1.0;
@@ -218,10 +296,10 @@
 
   const ROLE_ORDER = ['retailer','wholesaler','distributor','factory'];
   const ROLE_META = {
-    retailer:    { label: 'Garrison Quartermaster', color: 'var(--retailer)',    hex: '#22d3ee' },
-    wholesaler:  { label: "Keep's Castellan",       color: 'var(--wholesaler)',  hex: '#a78bfa' },
-    distributor: { label: 'Regional Seneschal',     color: 'var(--distributor)', hex: '#fbbf24' },
-    factory:     { label: 'Granary-Master',         color: 'var(--factory)',    hex: '#fb7185' }
+    retailer:    { label: 'Retailer',    color: 'var(--retailer)',    hex: '#22d3ee' },
+    wholesaler:  { label: 'Wholesaler',  color: 'var(--wholesaler)',  hex: '#a78bfa' },
+    distributor: { label: 'Distributor', color: 'var(--distributor)', hex: '#fbbf24' },
+    factory:     { label: 'Factory',     color: 'var(--factory)',    hex: '#fb7185' }
   };
   const DOWNSTREAM_OF = { wholesaler: 'retailer', distributor: 'wholesaler', factory: 'distributor' };
 
@@ -236,9 +314,9 @@
   }
 
   const PATTERNS = {
-    classicStep: { name: 'The Siege Begins', desc: 'Steady 4 wagon-loads/week, then permanently jumps to 8/week at week 5 — the siege starts and never lets up. The original MIT scenario.' },
-    spike:       { name: 'The Harvest Feast', desc: 'Steady 4 wagon-loads/week, a two-week feast-tide spike to 12, then straight back down to 4.' },
-    steady:      { name: 'Peacetime Rationing (control)', desc: 'A flat 4 wagon-loads/week the whole game. Use this to see what "no bullwhip" looks like.' }
+    classicStep: { name: 'The Step Change', desc: 'Steady 4 units/week, then permanently jumps to 8/week at week 5 — a demand surge that never lets up. The original MIT scenario.' },
+    spike:       { name: 'The Seasonal Spike', desc: 'Steady 4 units/week, a two-week holiday spike to 12, then straight back down to 4.' },
+    steady:      { name: 'Steady State (control)', desc: 'A flat 4 units/week the whole game. Use this to see what "no bullwhip" looks like.' }
   };
 
 
@@ -425,20 +503,20 @@
       const card = document.createElement('div');
       card.className = 'role-card glass';
       card.style.setProperty('--role-color', meta.hex);
-      const incomingLabel = r === 'retailer' ? "The host's demand" : 'Incoming order';
+      const incomingLabel = r === 'retailer' ? 'End-customer demand' : 'Incoming order';
       card.innerHTML =
         '<div class="role-name">' + meta.label + '</div>' +
-        '<div class="role-sub">' + (r === 'factory' ? "the capital's granaries, no supplier above" : 'orders from the link above it in the chain') + '</div>' +
+        '<div class="role-sub">' + (r === 'factory' ? "the plant, no supplier above" : 'orders from the link above it in the chain') + '</div>' +
         '<div class="role-stats">' +
           '<div class="stat-box"><div class="lbl">In store</div><div class="v">' + rs.onHand + '</div></div>' +
           '<div class="stat-box ' + (rs.backlog > 0 ? 'bad' : '') + '"><div class="lbl">Backlog</div><div class="v">' + rs.backlog + '</div></div>' +
           '<div class="stat-box"><div class="lbl">' + incomingLabel + '</div><div class="v">' + rs._incomingOrderThisRound + '</div></div>' +
-          '<div class="stat-box"><div class="lbl">Cumulative cost</div><div class="v">Ⓖ' + rs.cumulativeCost.toFixed(0) + '</div></div>' +
+          '<div class="stat-box"><div class="lbl">Cumulative cost</div><div class="v">$' + rs.cumulativeCost.toFixed(0) + '</div></div>' +
         '</div>' +
         '<div class="order-input-wrap">' +
-          '<label>Your order this week (wagon-loads)</label>' +
+          '<label>Your order this week (units)</label>' +
           '<input type="number" min="0" max="' + MAX_ORDER + '" class="order-input" id="order-' + r + '" value="' + suggestedOrder(r) + '" />' +
-          '<div class="suggestion">Naive order-up-to suggestion: <b>' + suggestedOrder(r) + '</b> — following this exactly every week is what causes the bullwhip. (Capped at ' + MAX_ORDER + ' wagon-loads/week.)</div>' +
+          '<div class="suggestion">Naive order-up-to suggestion: <b>' + suggestedOrder(r) + '</b> — following this exactly every week is what causes the bullwhip. (Capped at ' + MAX_ORDER + ' units/week.)</div>' +
         '</div>';
       roleGrid.appendChild(card);
     });
@@ -517,19 +595,22 @@
     const demandStdev = stdev(state.demand);
     const factoryStdev = stdev(state.roleState.factory.orderHistory);
     const amplification = demandStdev > 0 ? (factoryStdev / demandStdev) : 0;
-    const perRole = ROLE_ORDER.map(r => ROLE_META[r].label + ': Ⓖ' + state.roleState[r].cumulativeCost.toFixed(0)).join(' &nbsp;·&nbsp; ');
+    const perRole = ROLE_ORDER.map(r => ROLE_META[r].label + ': $' + state.roleState[r].cumulativeCost.toFixed(0)).join(' &nbsp;·&nbsp; ');
+    const c2Score = Math.max(0, Math.min(100, Math.round(100 / (1 + totalCost / 300))));
 
     gameoverBanner.innerHTML =
-      '<h3>The campaign ends — ' + MAX_WEEKS + ' weeks</h3>' +
+      '<h3>The supply chain run ends — ' + MAX_WEEKS + ' weeks</h3>' +
       '<div>' + perRole + '</div>' +
       '<div class="stat-row">' +
-        '<div class="stat"><div class="lbl">Total system cost</div><div class="v">Ⓖ' + totalCost.toFixed(0) + '</div></div>' +
+        '<div class="stat"><div class="lbl">Total system cost</div><div class="v">$' + totalCost.toFixed(0) + '</div></div>' +
         '<div class="stat"><div class="lbl">Demand volatility (std dev)</div><div class="v">' + demandStdev.toFixed(2) + '</div></div>' +
         '<div class="stat"><div class="lbl">Factory order volatility</div><div class="v">' + factoryStdev.toFixed(2) + '</div></div>' +
         '<div class="stat"><div class="lbl">Amplification factor</div><div class="v">' + amplification.toFixed(1) + 'x</div></div>' +
+        '<div class="stat"><div class="lbl">Your efficiency score</div><div class="v">' + c2Score + '</div></div>' +
       '</div>';
     gameoverBanner.classList.add('visible');
     advanceBtn.disabled = true;
+    if (window.Ledger) window.Ledger.recordScore('The Long Supply', c2Score);
   }
 
   function startGame(){

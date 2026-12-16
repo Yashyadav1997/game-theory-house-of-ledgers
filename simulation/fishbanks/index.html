@@ -144,9 +144,28 @@
   footer{ text-align:center; margin-top:50px; font-size:11.5px; color: var(--text-faint); font-family: var(--font-mono); }
 
   @keyframes fadeUp{ from{ opacity:0; transform: translateY(14px); } to{ opacity:1; transform: translateY(0); } }
+
+  .ledger-badge{ position:fixed; top:16px; right:16px; z-index:500; font-family:var(--font-mono); font-size:10.5px; color:var(--text-faint); padding:6px 12px; border-radius:999px; border:1px solid var(--border); cursor:pointer; background:var(--bg); }
+  .ledger-badge:hover{ color:var(--text); border-color:var(--border-strong); }
+  .ledger-modal-overlay{ position:fixed; inset:0; background:rgba(5,4,3,0.82); backdrop-filter:blur(6px); z-index:1000; display:none; align-items:center; justify-content:center; padding:20px; }
+  .ledger-modal-overlay.visible{ display:flex; }
+  .ledger-modal{ background:var(--bg); border:1px solid var(--border-strong); border-radius:var(--radius); padding:32px 28px; max-width:420px; width:100%; text-align:center; box-shadow:0 20px 60px rgba(0,0,0,0.5); }
+  .ledger-modal h3{ font-family:var(--font-head); font-size:22px; margin:0 0 10px; background:var(--gradient); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .ledger-modal p{ color:var(--text-dim); font-size:13.5px; line-height:1.55; margin:0 0 18px; }
+  .ledger-modal input{ width:100%; box-sizing:border-box; padding:12px 14px; border-radius:var(--radius-sm); border:1px solid var(--border); background:rgba(255,255,255,0.05); color:var(--text); font-family:var(--font-body); font-size:15px; margin-bottom:14px; }
+  .ledger-modal input:focus{ outline:none; border-color:var(--accent-a); }
 </style>
 </head>
 <body>
+  <button class="ledger-badge" id="ledger-player-badge" type="button">Set your name</button>
+  <div class="ledger-modal-overlay" id="ledger-name-modal">
+    <div class="ledger-modal">
+      <h3>Before you begin</h3>
+      <p>Enter your name so your score means something when you compare notes.</p>
+      <input type="text" id="ledger-name-input" placeholder="Your name" maxlength="40" autocomplete="off" />
+      <button class="start-btn" id="ledger-name-submit" type="button">Continue &rarr;</button>
+    </div>
+  </div>
   <div class="blob b1"></div>
   <div class="blob b2"></div>
   <div class="blob b3"></div>
@@ -155,17 +174,17 @@
     <header>
       <div class="kicker">Chapter III · The Tragedy of the Commons</div>
       <h1>The Shared Tides</h1>
-      <p class="sub">You lead House Ashford's fleet upon the Saltmere, competing with three rival Houses for a single shared silverfin shoal. No House owns the water, none pays for depleting it, and none can stop another from fishing. Decide how many ships to send out each year — and watch what "every House acting rationally" does to a resource that belongs to no one.</p>
+      <p class="sub">You run Ashford &amp; Co.'s fishing fleet in the North Strait, competing with three rival firms for a single shared fish stock. No firm owns the water, none pays for depleting it, and none can stop another from fishing. Decide how many boats to send out each year — and watch what "every firm acting rationally" does to a resource that belongs to no one.</p>
     </header>
 
     <section id="setup" class="glass setup">
-      <span class="setup-label">The Saltmere's fragility</span>
+      <span class="setup-label">The fishery's fragility</span>
       <div class="difficulty-grid" id="difficultyGrid"></div>
 
-      <span class="setup-label">The three rival Houses this game</span>
+      <span class="setup-label">The three rival firms this game</span>
       <div class="competitor-list" id="competitorList"></div>
 
-      <button class="start-btn" id="startBtn">Set sail onto the Saltmere →</button>
+      <button class="start-btn" id="startBtn">Launch the fleet →</button>
     </section>
 
     <section id="game">
@@ -174,28 +193,28 @@
 
       <div class="stock-gauge glass">
         <div class="stock-gauge-top">
-          <span class="label">Shared silverfin stock (the Saltmere)</span>
+          <span class="label">Shared fish stock (the North Strait)</span>
           <span class="value" id="stockValue">1000</span>
         </div>
         <div class="stock-bar-track"><div class="stock-bar-fill" id="stockBarFill"></div></div>
-        <div class="stock-gauge-note">Silverfin regrow each year, but only up to a point — and the closer the stock gets to zero, the less it can regrow.</div>
+        <div class="stock-gauge-note">The stock regrows each year, but only up to a point — and the closer it gets to zero, the less it can regrow.</div>
       </div>
 
       <div class="company-grid" id="companyGrid"></div>
 
       <div class="advance-row">
-        <button class="advance-btn" id="advanceBtn">Deploy ships → Fish this year</button>
+        <button class="advance-btn" id="advanceBtn">Deploy boats → Fish this year</button>
         <button class="ghost-btn" id="changeSetupBtn">Change setup</button>
       </div>
 
       <div class="chart-card glass">
-        <div class="chart-title">Shared silverfin stock over time</div>
+        <div class="chart-title">Shared fish stock over time</div>
         <div class="chart-sub">This is the commons. Once it hits bottom, it stays there — fishing effort can't bring back a collapsed stock within the game.</div>
         <svg id="chartStock" viewBox="0 0 640 200" preserveAspectRatio="none"></svg>
       </div>
 
       <div class="chart-card glass">
-        <div class="chart-title">Cumulative marks banked per House</div>
+        <div class="chart-title">Cumulative profit ($) per firm</div>
         <div class="chart-sub">Whoever fishes hardest, soonest, often leads on paper — right up until the stock they all depend on gives out.</div>
         <svg id="chartProfit" viewBox="0 0 640 200" preserveAspectRatio="none"></svg>
         <div class="legend" id="legendProfit"></div>
@@ -204,9 +223,10 @@
       <details class="info glass">
         <summary>Why this matters — the tragedy of the commons</summary>
         <div class="body">
-          <p><b>Garrett Hardin's 1968 essay</b> gave this its name: when a resource is shared, nobody owns the cost of depleting it, so each House's individually rational move is to take as much as it can, now, before another House does. No House here is being irrational or malicious — each is just responding to its own incentives. The tragedy is that this is exactly what destroys the shared resource.</p>
-          <p><b>Notice House Thorne.</b> It deliberately holds back, taking only half of the shoal's own natural regrowth each year — real restraint, not a token gesture. Watch what happens to the stock anyway if House Vrask and House Korrath keep fishing at their own pace regardless. One House's self-restraint can slow the decline, but it can't unilaterally fix a shared-resource problem — it still ends in the same place unless <i>every</i> House's combined effort stays under what the stock can regrow.</p>
-          <p><b>The same shape, a third way:</b> The Long Supply (our previous trial) showed how local, well-intentioned decisions can wreck a shared system purely through structural delay, with no one to blame. This one shows the same breakdown happening through a shared, depletable resource instead of a shared supply chain. In both, the fix isn't "try harder" or "be more careful" — it's a structural change: enforceable catch limits, quotas, or rights that make the true cost of overfishing fall on whoever causes it. That's also, abstractly, a coordination problem the repeated-game Folk Theorem (see The Broken Pact) says can only be solved if Houses can observe each other and threaten credible future punishment.</p>
+          <p><b>Garrett Hardin's 1968 essay in <i>Science</i></b> gave this its name: when a resource is shared, nobody owns the cost of depleting it, so each firm's individually rational move is to take as much as it can, now, before a competitor does. No firm here is being irrational or malicious — each is just responding to its own incentives. The tragedy is that this is exactly what destroys the shared resource.</p>
+          <p><b>Notice Thorne &amp; Co.</b> It deliberately holds back, taking only half of the stock's own natural regrowth each year — real restraint, not a token gesture. Watch what happens to the stock anyway if Vrask Capital and Korrath Group keep fishing at their own pace regardless. One firm's self-restraint can slow the decline, but it can't unilaterally fix a shared-resource problem — it still ends in the same place unless <i>every</i> firm's combined effort stays under what the stock can regrow. Elinor Ostrom's Nobel-winning work (<i>Governing the Commons</i>, 1990) showed communities can sometimes solve this without top-down regulation — but only by building exactly this kind of mutual monitoring and enforcement.</p>
+          <p><b>The same shape, a third way:</b> The Long Supply (our previous trial) showed how local, well-intentioned decisions can wreck a shared system purely through structural delay, with no one to blame. This one shows the same breakdown happening through a shared, depletable resource instead of a shared supply chain. In both, the fix isn't "try harder" or "be more careful" — it's a structural change: enforceable catch limits, quotas, or rights that make the true cost of overfishing fall on whoever causes it. That's also, abstractly, a coordination problem the repeated-game Folk Theorem (see The Broken Pact) says can only be solved if firms can observe each other and threaten credible future punishment.</p>
+          <p><b>The source:</b> this chapter is a business framing of Fishbanks, the renewable-resource simulation developed by Dennis Meadows, John Sterman and Andrew King at MIT Sloan — used in MBA and executive-education programs worldwide to teach common-pool resource management.</p>
         </div>
       </details>
     </section>
@@ -217,6 +237,65 @@
 <script>
 (function(){
   "use strict";
+  var Ledger = (function(){
+    var NAME_KEY = 'hol_player_name';
+
+    function getPlayerName(){
+      try { return localStorage.getItem(NAME_KEY) || ''; } catch(e){ return ''; }
+    }
+    function setPlayerName(name){
+      try { localStorage.setItem(NAME_KEY, name); } catch(e){}
+    }
+    function playerLine(){
+      var name = getPlayerName();
+      return name ? ('Nice work, ' + name + '. ') : '';
+    }
+    function updateBadge(){
+      var badge = document.getElementById('ledger-player-badge');
+      if (!badge) return;
+      var name = getPlayerName();
+      badge.textContent = name ? ('Playing as ' + name) : 'Set your name';
+    }
+    function showNameModal(onDone){
+      var overlay = document.getElementById('ledger-name-modal');
+      var input = document.getElementById('ledger-name-input');
+      if (!overlay || !input){ if (onDone) onDone(); return; }
+      input.value = getPlayerName();
+      overlay.classList.add('visible');
+      setTimeout(function(){ input.focus(); }, 30);
+      function submit(){
+        var name = (input.value || '').trim().slice(0, 40);
+        if (!name){ input.focus(); return; }
+        setPlayerName(name);
+        overlay.classList.remove('visible');
+        updateBadge();
+        if (onDone) onDone();
+      }
+      var btn = document.getElementById('ledger-name-submit');
+      btn.onclick = submit;
+      input.onkeydown = function(e){ if (e.key === 'Enter') submit(); };
+    }
+    function ensurePlayerName(){
+      if (!getPlayerName()) showNameModal();
+    }
+    function recordScore(chapterTitle, score){
+      try {
+        var key = 'hol_scores';
+        var raw = localStorage.getItem(key);
+        var all = raw ? JSON.parse(raw) : [];
+        all.push({ chapterTitle: chapterTitle, score: score, playedAt: Date.now() });
+        localStorage.setItem(key, JSON.stringify(all.slice(-50)));
+      } catch(e){ /* best-effort, never block gameplay */ }
+    }
+
+    updateBadge();
+    ensurePlayerName();
+    var badgeEl = document.getElementById('ledger-player-badge');
+    if (badgeEl) badgeEl.addEventListener('click', function(){ showNameModal(); });
+
+    return { getPlayerName: getPlayerName, playerLine: playerLine, recordScore: recordScore };
+  })();
+  window.Ledger = Ledger;
 
   const MAX_YEARS = 25;
   const PRICE_PER_FISH = 12;
@@ -224,22 +303,22 @@
   const MAX_BOATS = 30;
 
   const DIFFICULTIES = {
-    balanced:  { name: "The Saltmere's Bounty", desc: 'K=1000, growth rate 0.35. A healthy but not invincible stock.', K: 1000, r: 0.35, q: 0.01, collapseAt: 15 },
-    fragile:   { name: 'The Dying Tide',        desc: 'K=700, growth rate 0.22. Slower to recover from overfishing — the real-world case of long-lived, slow-breeding species.', K: 700, r: 0.22, q: 0.012, collapseAt: 12 },
-    resilient: { name: 'The Teeming Sea',       desc: 'K=1200, growth rate 0.5. Fast-breeding stock that can absorb more pressure before trouble starts.', K: 1200, r: 0.5, q: 0.009, collapseAt: 15 }
+    balanced:  { name: "Healthy Market", desc: 'K=1000, growth rate 0.35. A healthy but not invincible stock.', K: 1000, r: 0.35, q: 0.01, collapseAt: 15 },
+    fragile:   { name: 'Fragile Market', desc: 'K=700, growth rate 0.22. Slower to recover from overfishing — the real-world case of long-lived, slow-breeding species.', K: 700, r: 0.22, q: 0.012, collapseAt: 12 },
+    resilient: { name: 'Resilient Market', desc: 'K=1200, growth rate 0.5. Fast-breeding stock that can absorb more pressure before trouble starts.', K: 1200, r: 0.5, q: 0.009, collapseAt: 15 }
   };
 
   const COMPANIES = {
-    player:      { label: 'House Ashford', color: 'var(--player)',      hex: '#22d3ee' },
-    aggressive:  { label: 'House Vrask',   color: 'var(--aggressive)', hex: '#fb7185' },
-    steady:      { label: 'House Korrath', color: 'var(--steady)',    hex: '#fbbf24' },
-    sustainable: { label: 'House Thorne',  color: 'var(--sustainable)', hex: '#34d399' }
+    player:      { label: 'Ashford & Co.', color: 'var(--player)',      hex: '#22d3ee' },
+    aggressive:  { label: 'Vrask Capital', color: 'var(--aggressive)', hex: '#fb7185' },
+    steady:      { label: 'Korrath Group', color: 'var(--steady)',    hex: '#fbbf24' },
+    sustainable: { label: 'Thorne & Co.',  color: 'var(--sustainable)', hex: '#34d399' }
   };
   const COMPANY_ORDER = ['player','aggressive','steady','sustainable'];
   const COMPANY_NOTES = {
-    aggressive: 'Always sends out its full fleet, season after season, regardless of the shoal\'s health.',
-    steady: 'Sends the same fixed number of ships every season, never adjusting to the shoal.',
-    sustainable: 'Takes only half of the shoal\'s own current regrowth — genuine, deliberate restraint.'
+    aggressive: 'Always sends out its full fleet, year after year, regardless of the stock\'s health.',
+    steady: 'Sends the same fixed number of boats every year, never adjusting to the stock.',
+    sustainable: 'Takes only half of the stock\'s own current regrowth — genuine, deliberate restraint.'
   };
 
 
@@ -441,7 +520,7 @@
         '<div class="co-stats">' +
           '<div class="stat-box"><div class="lbl">Ships this year</div><div class="v">' + boatsDisplay + '</div></div>' +
           '<div class="stat-box"><div class="lbl">Catch this year</div><div class="v">' + catchDisplay + '</div></div>' +
-          '<div class="stat-box ' + (cs.cumulativeProfit < 0 ? 'bad' : 'good') + '"><div class="lbl">Cumulative profit</div><div class="v">Ⓖ' + cs.cumulativeProfit.toFixed(0) + '</div></div>' +
+          '<div class="stat-box ' + (cs.cumulativeProfit < 0 ? 'bad' : 'good') + '"><div class="lbl">Cumulative profit</div><div class="v">$' + cs.cumulativeProfit.toFixed(0) + '</div></div>' +
           '<div class="stat-box"><div class="lbl">Fleet cap</div><div class="v">' + MAX_BOATS + '</div></div>' +
         '</div>';
 
@@ -517,21 +596,24 @@
 
   function showGameOver(){
     const totalFish = COMPANY_ORDER.reduce((a,c) => a + state.companyState[c].catchHistory.reduce((x,y)=>x+y,0), 0);
-    const perRole = COMPANY_ORDER.map(c => COMPANIES[c].label + ': Ⓖ' + state.companyState[c].cumulativeProfit.toFixed(0)).join(' &nbsp;·&nbsp; ');
+    const perRole = COMPANY_ORDER.map(c => COMPANIES[c].label + ': $' + state.companyState[c].cumulativeProfit.toFixed(0)).join(' &nbsp;·&nbsp; ');
+    const c3Score = Math.max(0, Math.min(100, Math.round(50 + state.companyState.player.cumulativeProfit / 40)));
 
     gameoverBanner.classList.toggle('collapse', state.collapsed);
     gameoverBanner.innerHTML =
       (state.collapsed
-        ? '<h3>The Saltmere has collapsed</h3><div>The shared stock fell to ' + Math.round(state.stock) + ' in year ' + (state.round - 1) + ' and can no longer support fishing. Every House loses the resource at once — including whoever was "winning" on profit right up to the end.</div>'
-        : '<h3>The season\'s fishing ends — ' + MAX_YEARS + ' years</h3><div>The Saltmere survived the full game at a final stock of ' + Math.round(state.stock) + ' / ' + state.cfg.K + '.</div>'
+        ? '<h3>The fishery has collapsed</h3><div>The shared stock fell to ' + Math.round(state.stock) + ' in year ' + (state.round - 1) + ' and can no longer support fishing. Every firm loses the resource at once — including whoever was "winning" on profit right up to the end.</div>'
+        : '<h3>The fishing season ends — ' + MAX_YEARS + ' years</h3><div>The fishery survived the full game at a final stock of ' + Math.round(state.stock) + ' / ' + state.cfg.K + '.</div>'
       ) +
       '<div style="margin-top:10px">' + perRole + '</div>' +
       '<div class="stat-row">' +
-        '<div class="stat"><div class="lbl">Total silverfin caught (all Houses)</div><div class="v">' + totalFish.toFixed(0) + '</div></div>' +
+        '<div class="stat"><div class="lbl">Total fish caught (all firms)</div><div class="v">' + totalFish.toFixed(0) + '</div></div>' +
         '<div class="stat"><div class="lbl">Final stock</div><div class="v">' + Math.round(state.stock) + '</div></div>' +
+        '<div class="stat"><div class="lbl">Your fleet score</div><div class="v">' + c3Score + '</div></div>' +
       '</div>';
     gameoverBanner.classList.add('visible');
     advanceBtn.disabled = true;
+    if (window.Ledger) window.Ledger.recordScore('The Shared Tides', c3Score);
   }
 
   function startGame(){

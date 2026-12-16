@@ -787,6 +787,24 @@
   footer{ text-align:center; margin-top:50px; font-size:11.5px; color: var(--text-faint); font-family: var(--font-mono); }
 
   @keyframes fadeUp{ from{ opacity:0; transform: translateY(14px); } to{ opacity:1; transform: translateY(0); } }
+
+  /* ===== Ledger: name modal, player badge, master archive ===== */
+  .ledger-player-badge{ font-family: var(--font-mono); font-size: 10.5px; color: var(--text-faint); padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); cursor: pointer; white-space: nowrap; background: none; }
+  .ledger-player-badge:hover{ color: var(--text); border-color: var(--border-strong); }
+  .ledger-modal-overlay{ position: fixed; inset: 0; background: rgba(5,4,3,0.82); backdrop-filter: blur(6px); z-index: 1000; display: none; align-items: center; justify-content: center; padding: 20px; }
+  .ledger-modal-overlay.visible{ display: flex; }
+  .ledger-modal{ background: var(--bg2); border: 1px solid var(--border-strong); border-radius: var(--radius); padding: 32px 28px; max-width: 420px; width: 100%; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+  .ledger-modal h3{ font-family: var(--font-head); font-size: 22px; margin: 0 0 10px; background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .ledger-modal p{ color: var(--text-dim); font-size: 13.5px; line-height: 1.55; margin: 0 0 18px; }
+  .ledger-modal input{ width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: rgba(255,255,255,0.05); color: var(--text); font-family: var(--font-body); font-size: 15px; margin-bottom: 14px; }
+  .ledger-modal input:focus{ outline: none; border-color: var(--accent-a); }
+  .ledger-archive-link{ display: inline-block; margin-top: 10px; font-family: var(--font-mono); font-size: 10.5px; color: var(--text-faint); cursor: pointer; border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; }
+  .ledger-archive-link:hover{ color: var(--text); border-color: var(--border-strong); }
+  .master-table{ width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+  .master-table th, .master-table td{ padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+  .master-table th{ color: var(--text-faint); font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .master-denied{ text-align: center; padding: 40px 20px; color: var(--text-dim); font-size: 14px; }
+  #ledger-master-body{ overflow-x: auto; }
 </style>
 </head>
 <body>
@@ -803,7 +821,17 @@
       <button class="nav-link" data-view="view-c3">III &middot; <span class="nav-label">The Shared Tides</span></button>
       <button class="nav-link" data-view="view-c4">IV &middot; <span class="nav-label">The Alliance Accord</span></button>
     </div>
+    <button class="ledger-player-badge" id="ledger-player-badge" type="button">Set your name</button>
   </nav>
+
+  <div class="ledger-modal-overlay" id="ledger-name-modal">
+    <div class="ledger-modal">
+      <h3>Welcome to House of Ledgers</h3>
+      <p>Enter your name so the Ledger-Keeper can track how you do across each trial. Only you and the Ledger-Keeper will ever see your scores.</p>
+      <input type="text" id="ledger-name-input" placeholder="Your name" maxlength="40" autocomplete="off" />
+      <button class="start-btn" id="ledger-name-submit" type="button">Enter the Great Hall &rarr;</button>
+    </div>
+  </div>
 
   <div class="page-views">
     <section id="cover-view" class="view visible">
@@ -812,7 +840,7 @@
           <div class="sigil-badge">&#129418;</div>
           <div class="kicker">A Game Theory Saga, in the Mold of Game of Thrones</div>
           <h1 class="mega">House of Ledgers</h1>
-          <p class="sub">Four trials. Four Houses. One market to rule. Lead House Ashford through a broken pact, a long siege, a shared tide and a marriage accord &mdash; each a classic game-theory problem dressed in steel and silver.</p>
+          <p class="sub">Four trials. Four firms. One market to win. Lead Ashford &amp; Co. through a broken pricing pact, a bullwhip-prone supply chain, a shared resource under strain, and a joint-venture negotiation &mdash; each a classic game-theory problem drawn straight from the b-school playbook.</p>
           <div class="motto">HOUSE ASHFORD &middot; &ldquo;We Endure, We Profit&rdquo;</div>
         </div>
 
@@ -821,7 +849,7 @@
             <div class="chapter-num">Chapter I</div>
             <div class="chapter-emoji">&#9876;&#65039;</div>
             <h2>The Broken Pact</h2>
-            <p>A repeated Prisoner's Dilemma over a shared mountain trade route. Honor the pact, or raid the caravan &mdash; against six rival temperaments, in a world where the game might end on a known season, or never let you know when the last one falls.</p>
+            <p>A repeated Prisoner's Dilemma over a shared distribution corridor. Hold the price, or undercut it &mdash; against six rival temperaments, in a market where the game might end on a known quarter, or never tell you when the last one falls.</p>
             <div class="chapter-tags"><span>Repeated games</span><span>Folk Theorem</span></div>
             <div class="enter-btn">Enter the trial &rarr;</div>
           </div>
@@ -829,7 +857,7 @@
             <div class="chapter-num">Chapter II</div>
             <div class="chapter-emoji">&#127806;</div>
             <h2>The Long Supply</h2>
-            <p>Provision House Ashford's war host through a long winter campaign across four links of command. Each link sees only its own orders and stores &mdash; watch a small, honest change in demand become a wild, expensive swing by the time it reaches the Granary-Master.</p>
+            <p>Run Ashford &amp; Co.'s supply chain through a demand surge across four links of command: Retailer, Wholesaler, Distributor, Factory. Each link sees only its own orders and inventory &mdash; watch a small, honest change in demand become a wild, expensive swing by the time it reaches the Factory.</p>
             <div class="chapter-tags"><span>Supply chains</span><span>The Bullwhip Effect</span></div>
             <div class="enter-btn">Enter the trial &rarr;</div>
           </div>
@@ -837,7 +865,7 @@
             <div class="chapter-num">Chapter III</div>
             <div class="chapter-emoji">&#127754;</div>
             <h2>The Shared Tides</h2>
-            <p>Four Houses, one shared silverfin shoal in the Saltmere. No House owns the water, none pays for depleting it, and none can stop another from fishing. Decide how many ships to send out &mdash; and watch what everyone acting rationally does to a commons that belongs to no one.</p>
+            <p>Four firms, one shared fish stock in the North Strait. No firm owns the water, none pays for depleting it, and none can stop another from fishing. Decide how many boats to send out &mdash; and watch what everyone acting rationally does to a commons that belongs to no one.</p>
             <div class="chapter-tags"><span>Tragedy of the commons</span><span>Common-pool resources</span></div>
             <div class="enter-btn">Enter the trial &rarr;</div>
           </div>
@@ -845,7 +873,7 @@
             <div class="chapter-num">Chapter IV</div>
             <div class="chapter-emoji">&#128141;</div>
             <h2>The Alliance Accord</h2>
-            <p>Broker a three-House alliance with House Korrath and House Veyne. No House can see the others' true priorities &mdash; but every counter-demand reveals what they actually value. Grow the pie before you argue about how to split it.</p>
+            <p>Broker a three-firm joint venture with Korrath Group and Veyne Industries. No firm can see the others' true priorities &mdash; but every counter-offer reveals what they actually value. Grow the pie before you argue about how to split it.</p>
             <div class="chapter-tags"><span>Integrative bargaining</span><span>Added value</span></div>
             <div class="enter-btn">Enter the trial &rarr;</div>
           </div>
@@ -862,6 +890,20 @@
         </div>
 
         <footer class="site-footer">house of ledgers &mdash; a game theory playground &middot; four trials, one market</footer>
+        <div style="text-align:center;">
+          <span class="ledger-archive-link" id="ledger-archive-link" data-target="master-view" tabindex="0" role="button">Results Archive &rarr;</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="master-view" class="view">
+      <div class="wrap" style="max-width:800px;">
+        <h1>The Ledger-Keeper's Archive</h1>
+        <p class="sub">Every player who has entered their name and completed a trial appears below, with their best score per chapter. Visible only to the Ledger-Keeper.</p>
+        <div id="ledger-master-body"></div>
+        <div style="text-align:center;margin-top:24px;">
+          <button class="nav-link" data-view="cover-view">&larr; Back to the Great Hall</button>
+        </div>
       </div>
     </section>
 
@@ -870,28 +912,28 @@
     <header>
       <div class="kicker">Chapter I · Repeated Games</div>
       <h1>The Broken Pact</h1>
-      <p class="sub">You lead House Ashford, sharing the Shiverpass trade route with a rival House. Play season after season against a chosen rival's temperament. Watch what honoring the pact is actually worth — and what happens to it when both Houses know exactly when the alliance ends.</p>
+      <p class="sub">You run Ashford &amp; Co., competing in a shared distribution corridor against one rival firm. Play quarter after quarter against a chosen rival's temperament. Watch what holding the price is actually worth — and what happens to it when both firms know exactly when the agreement ends.</p>
     </header>
 
     <section id="c1-setup" class="glass setup">
       <div class="setup-row">
         <div class="setup-col">
-          <span class="setup-label">Choose your rival House</span>
+          <span class="setup-label">Choose your rival firm</span>
           <div class="strategy-grid" id="c1-strategyGrid"></div>
         </div>
         <div class="setup-col" style="max-width:320px;">
-          <span class="setup-label">Length of the pact</span>
+          <span class="setup-label">Length of the agreement</span>
           <div class="mode-row">
             <button class="mode-btn active" data-mode="fixed" id="c1-modeFixedBtn">
-              Fixed — 10 seasons
-              <div class="mode-desc">Both Houses know exactly when the pact ends.</div>
+              Fixed — 10 quarters
+              <div class="mode-desc">Both firms know exactly when the agreement ends.</div>
             </button>
             <button class="mode-btn" data-mode="unknown" id="c1-modeUnknownBtn">
               Unknown length
-              <div class="mode-desc">Ends without warning. Neither House knows when.</div>
+              <div class="mode-desc">Ends without warning. Neither firm knows when.</div>
             </button>
           </div>
-          <button class="start-btn" id="c1-startBtn">Open the Shiverpass season →</button>
+          <button class="start-btn" id="c1-startBtn">Open quarter one →</button>
         </div>
       </div>
     </section>
@@ -901,70 +943,71 @@
 
       <div class="scoreboard">
         <div class="score-card you glass">
-          <div class="who">House Ashford</div>
+          <div class="who">Ashford &amp; Co.</div>
           <div class="val" id="c1-youScore">0</div>
           <div class="strat">"We Endure, We Profit"</div>
         </div>
         <div class="score-card opp glass">
-          <div class="who">Rival House</div>
+          <div class="who">Rival Firm</div>
           <div class="val" id="c1-oppScore">0</div>
           <div class="strat" id="c1-oppStratLabel">—</div>
         </div>
       </div>
 
-      <div class="round-indicator" id="c1-roundIndicator">Season <b>1</b></div>
+      <div class="round-indicator" id="c1-roundIndicator">Quarter <b>1</b></div>
 
       <div class="main-grid">
         <div class="matrix-card glass">
-          <div class="matrix-title">Seasonal toll matrix (you, rival), gold marks</div>
+          <div class="matrix-title">Quarterly payoff matrix (you, rival), $M</div>
           <div class="matrix">
             <div class="corner"></div>
-            <div class="colhead">Rival: Honor the Pact</div>
-            <div class="colhead">Rival: Raid the Caravan</div>
-            <div class="rowhead">You: Honor the Pact</div>
+            <div class="colhead">Rival: Hold Price</div>
+            <div class="colhead">Rival: Undercut Price</div>
+            <div class="rowhead">You: Hold Price</div>
             <div class="cell" data-cell="CC"><span class="p1">3</span> , <span class="p2">3</span></div>
             <div class="cell" data-cell="CD"><span class="p1">0</span> , <span class="p2">5</span></div>
-            <div class="rowhead">You: Raid the Caravan</div>
+            <div class="rowhead">You: Undercut Price</div>
             <div class="cell" data-cell="DC"><span class="p1">5</span> , <span class="p2">0</span></div>
             <div class="cell" data-cell="DD"><span class="p1">1</span> , <span class="p2">1</span></div>
           </div>
         </div>
 
         <div class="arena-card glass">
-          <div class="flavor" id="c1-flavorText">Decide this season's conduct on the Shiverpass: will you honor the pact, or raid the caravan?</div>
+          <div class="flavor" id="c1-flavorText">Decide this quarter's move: will you hold the price, or undercut it?</div>
           <div class="action-row">
             <button class="action-btn cooperate" id="c1-cooperateBtn">
-              <span class="emoji">🤝</span> Honor the Pact
+              <span class="emoji">🤝</span> Hold Price
             </button>
             <button class="action-btn defect" id="c1-defectBtn">
-              <span class="emoji">⚔️</span> Raid the Caravan
+              <span class="emoji">⚔️</span> Undercut Price
             </button>
           </div>
         </div>
       </div>
 
       <div class="chart-card glass">
-        <div class="chart-title">Cumulative gold marks banked, by season</div>
+        <div class="chart-title">Cumulative profit ($M), by quarter</div>
         <svg id="c1-chart" viewBox="0 0 600 160" preserveAspectRatio="none"></svg>
       </div>
 
       <div class="history-card glass">
-        <div class="history-title">Season-by-season history</div>
+        <div class="history-title">Quarter-by-quarter history</div>
         <div class="history-strip" id="c1-historyStrip"></div>
       </div>
 
       <div class="controls-row">
-        <button class="ghost-btn" id="c1-newGameBtn">New pact</button>
-        <button class="ghost-btn" id="c1-changeOppBtn">Change rival House / term</button>
+        <button class="ghost-btn" id="c1-newGameBtn">New agreement</button>
+        <button class="ghost-btn" id="c1-changeOppBtn">Change rival firm / term</button>
       </div>
 
       <details class="info glass">
-        <summary>Why this matters — the theory behind the pact</summary>
+        <summary>Why this matters — the theory behind the agreement</summary>
         <div class="body">
-          <p><b>Honoring the pact is the best joint outcome for both Houses (3,3), but raiding is each House's dominant move in any single season</b> — whatever the rival House does, raiding the caravan grabs more gold this season. Played once, two rational Houses both raid and get (1,1), worse off than if they'd both honored the pact. That's the dilemma every border lord along the Shiverpass has lived through for a thousand years.</p>
-          <p><b>Fixed, known length:</b> if both Houses know the pact's term ends in 10 seasons, backward induction unravels trust completely. In the last season — with no future season to protect — the dominant move is to raid for everything the caravan carries. Knowing that, the second-to-last season is effectively the last one that matters, so raid there too. The logic chains all the way back to season 1. (Yale ECON 159, lectures 21-24.)</p>
-          <p><b>Unknown length:</b> when neither House knows which season is its last — because nobody knows exactly when the pact ends, or when winter finally breaks it — every season might not be the last one. There's always a shadow of the future. That's enough to sustain mutual trust as an equilibrium, if the chance of the pact continuing is high enough. This is the core idea behind the Folk Theorem (MIT 14.12, lecture 14, "Implicit Cartels") — and it's a big part of why long-standing alliances between Great Houses hold even without a written law to enforce them.</p>
-          <p>Try beating <b>House Korrath's Mirror</b> in both modes — it's famously hard to beat, and which mode you're in changes what "beating it" even means.</p>
+          <p><b>Holding price is the best joint outcome for both firms (3,3), but undercutting is each firm's dominant move in any single quarter</b> — whatever the rival does, undercutting wins more margin this quarter. Played once, two rational firms both undercut and get (1,1), worse off than if they'd both held price. That's the dilemma every pair of oligopolists sharing a market has lived through for a century.</p>
+          <p><b>Fixed, known length:</b> if both firms know the agreement runs exactly 10 quarters, backward induction unravels trust completely. In the last quarter — with no future quarter to protect — the dominant move is to undercut for everything on the table. Knowing that, the second-to-last quarter is effectively the last one that matters, so undercut there too. The logic chains all the way back to quarter 1. (See Dixit, Skeath &amp; Reiley, <i>Games of Strategy</i>; Yale's Open Courses, ECON 159, lectures 21&ndash;24.)</p>
+          <p><b>Unknown length:</b> when neither firm knows which quarter is its last — because nobody knows exactly when the agreement will be renegotiated or terminated — every quarter might not be the last one. There's always a shadow of the future. That's enough to sustain mutual restraint as an equilibrium, if the odds of the relationship continuing are high enough. This is the core idea behind the Folk Theorem (Fudenberg &amp; Maskin, 1986; MIT 14.12, lecture 14, "Implicit Collusion") — and it's a big part of why long-standing supplier and competitor relationships hold together without a signed contract to enforce them.</p>
+          <p>Try beating <b>Korrath Group's Mirror</b> strategy (tit-for-tat) in both modes — it's famously hard to beat, and which mode you're in changes what "beating it" even means.</p>
+          <p><b>The source:</b> this chapter is a business framing of Robert Axelrod's classic iterated Prisoner's Dilemma tournaments (<i>The Evolution of Cooperation</i>, 1984) — still core reading in game theory courses at Wharton, INSEAD and Yale SOM, and the standard worked example in Dixit &amp; Nalebuff's <i>The Art of Strategy</i>.</p>
         </div>
       </details>
     </section>
@@ -978,17 +1021,17 @@
     <header>
       <div class="kicker">Chapter II · Supply Chains</div>
       <h1>The Long Supply</h1>
-      <p class="sub">You run House Ashford's entire provisioning chain for a long winter campaign: Garrison Quartermaster, Keep's Castellan, Regional Seneschal, Granary-Master. Each week, each link only sees its own orders and stores — no one sees the whole chain, and no one talks to anyone else. Watch what that does to a single, modest change in the host's real demand.</p>
+      <p class="sub">You run Ashford &amp; Co.'s entire distribution chain during a demand surge: Retailer, Wholesaler, Distributor, Factory. Each link sees only its own orders and inventory — no one sees the whole chain, and no one talks to anyone else. Watch what that does to a single, modest change in real end-customer demand.</p>
     </header>
 
     <section id="c2-setup" class="glass setup">
-      <span class="setup-label">The war host's demand pattern</span>
+      <span class="setup-label">The end-customer demand pattern</span>
       <div class="pattern-grid" id="c2-patternGrid"></div>
 
-      <span class="setup-label">Supply-wagon travel time (weeks between an order being filled and the wagons arriving)</span>
+      <span class="setup-label">Shipping lead time (weeks between an order being placed and the delivery arriving)</span>
       <div class="leadtime-row" id="c2-leadtimeRow"></div>
 
-      <button class="start-btn" id="c2-startBtn">Begin provisioning the campaign →</button>
+      <button class="start-btn" id="c2-startBtn">Start managing the chain →</button>
     </section>
 
     <section id="c2-game">
@@ -999,12 +1042,12 @@
 
       <div class="advance-row">
         <button class="advance-btn" id="c2-advanceBtn">Send the order → Advance the week</button>
-        <button class="ghost-btn" id="c2-changeSetupBtn">Change provisioning plan</button>
+        <button class="ghost-btn" id="c2-changeSetupBtn">Change supply plan</button>
       </div>
 
       <div class="chart-card glass">
         <div class="chart-title">Orders placed each week — the bullwhip</div>
-        <div class="chart-sub">Watch how far upstream (the Granary-Master) over-reacts to a small, permanent change in the host's real demand.</div>
+        <div class="chart-sub">Watch how far upstream (the Factory) over-reacts to a small, permanent change in real end-customer demand.</div>
         <svg id="c2-chartOrders" viewBox="0 0 640 200" preserveAspectRatio="none"></svg>
         <div class="legend" id="c2-legendOrders"></div>
       </div>
@@ -1019,9 +1062,9 @@
       <details class="info glass">
         <summary>Why this matters — the bullwhip effect</summary>
         <div class="body">
-          <p><b>Every link here is behaving reasonably.</b> Each one only sees its own incoming orders and stores, reacts to what it sees, and sends an order up the chain. Nobody is irrational, nobody is lying, nobody is colluding or raiding. And yet a demand change of a few wagon-loads at the garrison gate turns into wild, expensive swings by the time it reaches the Granary-Master — this is exactly the dynamic every House runs into the moment a modest border garrison becomes a full winter campaign.</p>
-          <p><b>Why it happens:</b> wagons take real time to arrive (the travel time you chose — longer still the farther the Seneschal's depot sits from the capital), so every link is always reacting to slightly stale information. When stores look low, the natural response is to over-order to rebuild a buffer and protect against running out — but that extra order looks like a wave of real demand to the link above, which over-orders in turn, and so on up the chain. This is the same mechanism Jay Forrester identified in 1958 ("industrial dynamics") and MIT Sloan later turned into this exact exercise.</p>
-          <p><b>The suggested "order-up-to" number</b> shown under each input is the textbook naive ordering rule: replace what you just sent out, plus close the gap to a target buffer, all in one week. Try following it exactly every week — the bullwhip still happens. That's the real lesson: this isn't a bug caused by someone ordering carelessly, or any one Seneschal or Castellan being bad at their job. It's what locally sensible, zero-communication decision-making does structurally, across any chain with delay in it — which is exactly why wise stewards push real demand counts back down the chain instead of relying on each link's own stores.</p>
+          <p><b>Every link here is behaving reasonably.</b> Each one only sees its own incoming orders and inventory, reacts to what it sees, and sends an order up the chain. Nobody is irrational, nobody is lying, nobody is colluding or price-fixing. And yet a demand change of a few units at the storefront turns into wild, expensive swings by the time it reaches the Factory — this is exactly the dynamic every supply chain runs into the moment a modest, steady order flow turns into a demand surge.</p>
+          <p><b>Why it happens:</b> shipments take real time to arrive (the lead time you chose — longer still the farther upstream a link sits), so every link is always reacting to slightly stale information. When inventory looks low, the natural response is to over-order to rebuild a buffer and protect against running out — but that extra order looks like a wave of real demand to the link above, which over-orders in turn, and so on up the chain. This is the same mechanism Jay Forrester identified in 1958 as "industrial dynamics," which MIT Sloan later built into the famous Beer Distribution Game — the direct basis for this chapter (see John Sterman's <i>Business Dynamics</i>, 2000, and Peter Senge's <i>The Fifth Discipline</i>, 1990).</p>
+          <p><b>The suggested "order-up-to" number</b> shown under each input is the textbook naive ordering rule: replace what you just sent out, plus close the gap to a target buffer, all in one week. Try following it exactly every week — the bullwhip still happens. That's the real lesson: this isn't a bug caused by someone ordering carelessly, or any one Wholesaler or Distributor being bad at their job. It's what locally sensible, zero-communication decision-making does structurally, across any chain with delay in it — which is exactly why disciplined supply chains push real point-of-sale demand data back down the chain (information sharing) instead of relying on each link's own order history.</p>
           <p>This is the same deep idea as the Tragedy of the Commons (our next trial, the Shared Tides): individually rational local decisions producing a collectively bad global outcome, with no villain anywhere in the system.</p>
         </div>
       </details>
@@ -1036,17 +1079,17 @@
     <header>
       <div class="kicker">Chapter III · The Tragedy of the Commons</div>
       <h1>The Shared Tides</h1>
-      <p class="sub">You lead House Ashford's fleet upon the Saltmere, competing with three rival Houses for a single shared silverfin shoal. No House owns the water, none pays for depleting it, and none can stop another from fishing. Decide how many ships to send out each year — and watch what "every House acting rationally" does to a resource that belongs to no one.</p>
+      <p class="sub">You run Ashford &amp; Co.'s fishing fleet in the North Strait, competing with three rival firms for a single shared fish stock. No firm owns the water, none pays for depleting it, and none can stop another from fishing. Decide how many boats to send out each year — and watch what "every firm acting rationally" does to a resource that belongs to no one.</p>
     </header>
 
     <section id="c3-setup" class="glass setup">
-      <span class="setup-label">The Saltmere's fragility</span>
+      <span class="setup-label">The fishery's fragility</span>
       <div class="difficulty-grid" id="c3-difficultyGrid"></div>
 
-      <span class="setup-label">The three rival Houses this game</span>
+      <span class="setup-label">The three rival firms this game</span>
       <div class="competitor-list" id="c3-competitorList"></div>
 
-      <button class="start-btn" id="c3-startBtn">Set sail onto the Saltmere →</button>
+      <button class="start-btn" id="c3-startBtn">Launch the fleet →</button>
     </section>
 
     <section id="c3-game">
@@ -1055,28 +1098,28 @@
 
       <div class="stock-gauge glass">
         <div class="stock-gauge-top">
-          <span class="label">Shared silverfin stock (the Saltmere)</span>
+          <span class="label">Shared fish stock (the North Strait)</span>
           <span class="value" id="c3-stockValue">1000</span>
         </div>
         <div class="stock-bar-track"><div class="stock-bar-fill" id="c3-stockBarFill"></div></div>
-        <div class="stock-gauge-note">Silverfin regrow each year, but only up to a point — and the closer the stock gets to zero, the less it can regrow.</div>
+        <div class="stock-gauge-note">The stock regrows each year, but only up to a point — and the closer it gets to zero, the less it can regrow.</div>
       </div>
 
       <div class="company-grid" id="c3-companyGrid"></div>
 
       <div class="advance-row">
-        <button class="advance-btn" id="c3-advanceBtn">Deploy ships → Fish this year</button>
+        <button class="advance-btn" id="c3-advanceBtn">Deploy boats → Fish this year</button>
         <button class="ghost-btn" id="c3-changeSetupBtn">Change setup</button>
       </div>
 
       <div class="chart-card glass">
-        <div class="chart-title">Shared silverfin stock over time</div>
+        <div class="chart-title">Shared fish stock over time</div>
         <div class="chart-sub">This is the commons. Once it hits bottom, it stays there — fishing effort can't bring back a collapsed stock within the game.</div>
         <svg id="c3-chartStock" viewBox="0 0 640 200" preserveAspectRatio="none"></svg>
       </div>
 
       <div class="chart-card glass">
-        <div class="chart-title">Cumulative marks banked per House</div>
+        <div class="chart-title">Cumulative profit ($) per firm</div>
         <div class="chart-sub">Whoever fishes hardest, soonest, often leads on paper — right up until the stock they all depend on gives out.</div>
         <svg id="c3-chartProfit" viewBox="0 0 640 200" preserveAspectRatio="none"></svg>
         <div class="legend" id="c3-legendProfit"></div>
@@ -1085,9 +1128,10 @@
       <details class="info glass">
         <summary>Why this matters — the tragedy of the commons</summary>
         <div class="body">
-          <p><b>Garrett Hardin's 1968 essay</b> gave this its name: when a resource is shared, nobody owns the cost of depleting it, so each House's individually rational move is to take as much as it can, now, before another House does. No House here is being irrational or malicious — each is just responding to its own incentives. The tragedy is that this is exactly what destroys the shared resource.</p>
-          <p><b>Notice House Thorne.</b> It deliberately holds back, taking only half of the shoal's own natural regrowth each year — real restraint, not a token gesture. Watch what happens to the stock anyway if House Vrask and House Korrath keep fishing at their own pace regardless. One House's self-restraint can slow the decline, but it can't unilaterally fix a shared-resource problem — it still ends in the same place unless <i>every</i> House's combined effort stays under what the stock can regrow.</p>
-          <p><b>The same shape, a third way:</b> The Long Supply (our previous trial) showed how local, well-intentioned decisions can wreck a shared system purely through structural delay, with no one to blame. This one shows the same breakdown happening through a shared, depletable resource instead of a shared supply chain. In both, the fix isn't "try harder" or "be more careful" — it's a structural change: enforceable catch limits, quotas, or rights that make the true cost of overfishing fall on whoever causes it. That's also, abstractly, a coordination problem the repeated-game Folk Theorem (see The Broken Pact) says can only be solved if Houses can observe each other and threaten credible future punishment.</p>
+          <p><b>Garrett Hardin's 1968 essay in <i>Science</i></b> gave this its name: when a resource is shared, nobody owns the cost of depleting it, so each firm's individually rational move is to take as much as it can, now, before a competitor does. No firm here is being irrational or malicious — each is just responding to its own incentives. The tragedy is that this is exactly what destroys the shared resource.</p>
+          <p><b>Notice Thorne &amp; Co.</b> It deliberately holds back, taking only half of the stock's own natural regrowth each year — real restraint, not a token gesture. Watch what happens to the stock anyway if Vrask Capital and Korrath Group keep fishing at their own pace regardless. One firm's self-restraint can slow the decline, but it can't unilaterally fix a shared-resource problem — it still ends in the same place unless <i>every</i> firm's combined effort stays under what the stock can regrow. Elinor Ostrom's Nobel-winning work (<i>Governing the Commons</i>, 1990) showed communities can sometimes solve this without top-down regulation — but only by building exactly this kind of mutual monitoring and enforcement.</p>
+          <p><b>The same shape, a third way:</b> The Long Supply (our previous trial) showed how local, well-intentioned decisions can wreck a shared system purely through structural delay, with no one to blame. This one shows the same breakdown happening through a shared, depletable resource instead of a shared supply chain. In both, the fix isn't "try harder" or "be more careful" — it's a structural change: enforceable catch limits, quotas, or rights that make the true cost of overfishing fall on whoever causes it. That's also, abstractly, a coordination problem the repeated-game Folk Theorem (see The Broken Pact) says can only be solved if firms can observe each other and threaten credible future punishment.</p>
+          <p><b>The source:</b> this chapter is a business framing of Fishbanks, the renewable-resource simulation developed by Dennis Meadows, John Sterman and Andrew King at MIT Sloan — used in MBA and executive-education programs worldwide to teach common-pool resource management.</p>
         </div>
       </details>
     </section>
@@ -1101,16 +1145,16 @@
     <header>
       <div class="kicker">Chapter IV · Integrative Bargaining</div>
       <h1>The Alliance Accord</h1>
-      <p class="sub">You speak for House Ashford, brokering an alliance accord with two other Houses: House Korrath and House Veyne. All three Houses must agree to the exact same terms. No House can see the others' true priorities — but every counter-demand they make tells you something about what they actually value.</p>
+      <p class="sub">You negotiate for Ashford &amp; Co., brokering a three-way joint-venture agreement with two other firms: Korrath Group and Veyne Industries. All three firms must agree to the exact same term sheet. No firm can see the others' true priorities — but every counter-offer they make tells you something about what they actually value.</p>
     </header>
 
     <section id="c4-briefing" class="panel glass">
-      <h2>Your confidential position (House Ashford)</h2>
-      <p>House Ashford holds the land and the old claim. House Korrath is leading this accord with the largest host; House Veyne is joining for its strategic trade routes. The three Houses must agree on four terms of the Accord. Here is exactly how <b>you</b> are scored out of 100 points total:</p>
+      <h2>Your confidential position (Ashford &amp; Co.)</h2>
+      <p>Ashford &amp; Co. holds the founding IP and the original market position. Korrath Group is leading this venture with the largest capital commitment; Veyne Industries is joining for its strategic distribution network. The three firms must agree on four terms of the deal. Here is exactly how <b>you</b> are scored out of 100 points total:</p>
       <div class="priority-list" id="c4-novaPriorityList"></div>
-      <p>Your walk-away alternative (BATNA) — raising a host from a different alliance of lesser houses instead — is worth <b>30 points</b> to you. If no accord is reached after 8 rounds, every House walks away with half their BATNA value instead of a deal.</p>
-      <p>You don't know exactly how House Korrath and House Veyne are scored — but their counter-demands each round will tell you what they're pushing hardest for, and what they're willing to give up. Read the pattern.</p>
-      <button class="start-btn" id="c4-startBtn">Begin the alliance negotiation →</button>
+      <p>Your walk-away alternative (BATNA) — pursuing a smaller partnership elsewhere instead — is worth <b>30 points</b> to you. If no deal is reached after 8 rounds, every firm walks away with half their BATNA value instead of a deal.</p>
+      <p>You don't know exactly how Korrath Group and Veyne Industries are scored — but their counter-offers each round will tell you what they're pushing hardest for, and what they're willing to give up. Read the pattern.</p>
+      <button class="start-btn" id="c4-startBtn">Begin the negotiation →</button>
     </section>
 
     <section id="c4-game">
@@ -1127,17 +1171,17 @@
       </div>
 
       <div class="history-panel glass" id="c4-historyPanel" style="display:none">
-        <h3>Council log</h3>
+        <h3>Negotiation log</h3>
         <div id="c4-historyList"></div>
       </div>
 
       <details class="info glass">
         <summary>Why this matters — integrative bargaining and added value</summary>
         <div class="body">
-          <p><b>Every issue here has a weight, not just a direction.</b> House Korrath and House Veyne both generally want the opposite of what House Ashford wants on every single term — but they don't want it <i>equally badly</i> on every term. That gap between "direction" and "intensity" is where all the value in this negotiation lives. A naive 50/50 split on every single issue leaves real value on the table, because it treats every issue as equally important to everyone, when it almost never is.</p>
+          <p><b>Every issue here has a weight, not just a direction.</b> Korrath Group and Veyne Industries both generally want the opposite of what Ashford &amp; Co. wants on every single term — but they don't want it <i>equally badly</i> on every term. That gap between "direction" and "intensity" is where all the value in this negotiation lives. A naive 50/50 split on every single issue leaves real value on the table, because it treats every issue as equally important to everyone, when it almost never is.</p>
           <p><b>Logrolling</b> — conceding fully on the issues you care about least, in exchange for getting your way on the one issue you care about most — is how skilled negotiators grow the total pie before they argue about how to split it. This is the live version of the "added value" math in Brandenburger &amp; Stuart's paper already in this repo's <code>papers_classic.md</code>: the size of the deal isn't fixed, and how it's structured changes how much total value exists to divide.</p>
-          <p><b>But creating more value and capturing more of it for yourself are two different problems</b> — this is Howard Raiffa's "negotiator's dilemma." The terms that maximize total value across all three Houses aren't automatically the ones that maximize House Ashford's own score. After this accord ends, compare your own point total to the total value created across all three Houses, and see which one you actually optimized for.</p>
-          <p><b>You also learned the other Houses' priorities only by watching what they pushed back on</b> — the same core idea as Spence's job-market signaling paper in <code>papers_classic.md</code>: real information gets revealed through costly, credible action (what someone keeps fighting for, round after round), not through what anyone simply states.</p>
+          <p><b>But creating more value and capturing more of it for yourself are two different problems</b> — this is Howard Raiffa's "negotiator's dilemma" (<i>The Art and Science of Negotiation</i>, 1982). The terms that maximize total value across all three firms aren't automatically the ones that maximize Ashford &amp; Co.'s own score. After this negotiation ends, compare your own point total to the total value created across all three firms, and see which one you actually optimized for. This chapter's framework also draws on David Lax &amp; James Sebenius' <i>3-D Negotiation</i> (2006) and Adam Brandenburger &amp; Barry Nalebuff's <i>Co-opetition</i> (1996) — staples of negotiation courses at Harvard, Kellogg and INSEAD.</p>
+          <p><b>You also learned the other firms' priorities only by watching what they pushed back on</b> — the same core idea as Spence's job-market signaling paper in <code>papers_classic.md</code>: real information gets revealed through costly, credible action (what someone keeps fighting for, round after round), not through what anyone simply states.</p>
         </div>
       </details>
     </section>
@@ -1150,39 +1194,230 @@
 
 <script>
 
+  /* ===== Ledger: player identity + shared scoring (db + user capabilities) ===== */
+  var Ledger = (function(){
+    var dbPromise = null;
+    var userPromise = null;
+    var NAME_KEY = 'hol_player_name';
+
+    function getPlayerName(){
+      try { return localStorage.getItem(NAME_KEY) || ''; } catch(e){ return ''; }
+    }
+    function setPlayerName(name){
+      try { localStorage.setItem(NAME_KEY, name); } catch(e){}
+    }
+
+    function getDb(){
+      if (!dbPromise){
+        dbPromise = (window.claude && typeof window.claude.use === 'function')
+          ? window.claude.use('db').catch(function(){ return null; })
+          : Promise.resolve(null);
+      }
+      return dbPromise;
+    }
+    function getUser(){
+      if (!userPromise){
+        userPromise = (window.claude && typeof window.claude.use === 'function')
+          ? window.claude.use('user').catch(function(){ return null; })
+          : Promise.resolve(null);
+      }
+      return userPromise;
+    }
+
+    function updateBadge(){
+      var badge = document.getElementById('ledger-player-badge');
+      if (!badge) return;
+      var name = getPlayerName();
+      badge.textContent = name ? ('Playing as ' + name) : 'Set your name';
+    }
+
+    function showNameModal(onDone){
+      var overlay = document.getElementById('ledger-name-modal');
+      var input = document.getElementById('ledger-name-input');
+      if (!overlay || !input){ if (onDone) onDone(); return; }
+      input.value = getPlayerName();
+      overlay.classList.add('visible');
+      setTimeout(function(){ input.focus(); }, 30);
+
+      function submit(){
+        var name = (input.value || '').trim().slice(0, 40);
+        if (!name){ input.focus(); return; }
+        setPlayerName(name);
+        overlay.classList.remove('visible');
+        updateBadge();
+        submitBtn.onclick = null;
+        input.onkeydown = null;
+        if (onDone) onDone();
+      }
+
+      var submitBtn = document.getElementById('ledger-name-submit');
+      submitBtn.onclick = submit;
+      input.onkeydown = function(e){ if (e.key === 'Enter') submit(); };
+    }
+
+    function ensurePlayerName(onDone){
+      if (getPlayerName()){ if (onDone) onDone(); return; }
+      showNameModal(onDone);
+    }
+
+    function recordScore(chapterKey, chapterTitle, scoreVal, rawLabel, rawVal){
+      try {
+        Promise.all([getDb(), getUser()]).then(function(results){
+          var db = results[0], user = results[1];
+          if (!db || !user || typeof user.id !== 'function') return;
+          return user.id().then(function(selfId){
+            if (!selfId) return;
+            var path = 'scores/' + selfId;
+            var entry = {
+              score: Math.round(scoreVal),
+              rawLabel: rawLabel,
+              rawVal: rawVal,
+              playedAt: Date.now()
+            };
+            return db.doc(path).get().then(function(snap){
+              var existing = (snap && snap.exists) ? snap.data() : null;
+              var prevBest = existing && existing[chapterKey] ? existing[chapterKey] : null;
+              var attempts = (prevBest && prevBest.attempts || 0) + 1;
+              var best = (prevBest && prevBest.score >= entry.score) ? prevBest : entry;
+              best = Object.assign({}, best, { attempts: attempts, lastScore: entry.score, lastPlayedAt: entry.playedAt });
+              var field = {};
+              field[chapterKey] = best;
+              field.playerName = getPlayerName() || 'Anonymous';
+              field.updatedAt = Date.now();
+              if (existing){
+                return db.doc(path).update(field);
+              }
+              return db.doc(path).set(field);
+            });
+          });
+        }).catch(function(){ /* scoring is best-effort; never block gameplay */ });
+      } catch(e){ /* ignore */ }
+    }
+
+    var CHAPTER_ORDER = ['ch1', 'ch2', 'ch3', 'ch4'];
+    var CHAPTER_LABELS = { ch1: 'I · Broken Pact', ch2: 'II · Long Supply', ch3: 'III · Shared Tides', ch4: 'IV · Alliance Accord' };
+
+    function renderMasterLedger(){
+      var body = document.getElementById('ledger-master-body');
+      if (!body) return;
+      body.innerHTML = '';
+      var loading = document.createElement('p');
+      loading.style.cssText = 'color:var(--text-dim);text-align:center;padding:20px;';
+      loading.textContent = 'Loading…';
+      body.appendChild(loading);
+
+      getDb().then(function(db){
+        if (!db){
+          body.innerHTML = '';
+          var p = document.createElement('div');
+          p.className = 'master-denied';
+          p.textContent = 'The archive needs you to be signed in to Claude on this page.';
+          body.appendChild(p);
+          return;
+        }
+        return db.collection('scores').get().then(function(snap){
+          body.innerHTML = '';
+          var docs = (snap && snap.docs) || [];
+          if (!docs.length){
+            var p = document.createElement('div');
+            p.className = 'master-denied';
+            p.textContent = 'No results recorded yet.';
+            body.appendChild(p);
+            return;
+          }
+          var table = document.createElement('table');
+          table.className = 'master-table';
+          var thead = document.createElement('thead');
+          var headRow = document.createElement('tr');
+          ['Player'].concat(CHAPTER_ORDER.map(function(k){ return CHAPTER_LABELS[k]; })).concat(['Last active']).forEach(function(h){
+            var th = document.createElement('th');
+            th.textContent = h;
+            headRow.appendChild(th);
+          });
+          thead.appendChild(headRow);
+          table.appendChild(thead);
+
+          var tbody = document.createElement('tbody');
+          docs.forEach(function(d){
+            var r = d.data() || {};
+            var tr = document.createElement('tr');
+            var tdName = document.createElement('td');
+            tdName.textContent = r.playerName || 'Anonymous';
+            tr.appendChild(tdName);
+            var latest = r.updatedAt || 0;
+            CHAPTER_ORDER.forEach(function(k){
+              var td = document.createElement('td');
+              var ch = r[k];
+              if (ch){
+                td.textContent = ch.score + ' (x' + (ch.attempts || 1) + ')';
+                if (ch.lastPlayedAt && ch.lastPlayedAt > latest) latest = ch.lastPlayedAt;
+              } else {
+                td.textContent = '—';
+              }
+              tr.appendChild(td);
+            });
+            var tdWhen = document.createElement('td');
+            tdWhen.textContent = latest ? new Date(latest).toLocaleString() : '—';
+            tr.appendChild(tdWhen);
+            tbody.appendChild(tr);
+          });
+          table.appendChild(tbody);
+          body.appendChild(table);
+        });
+      }).catch(function(){
+        body.innerHTML = '';
+        var p = document.createElement('div');
+        p.className = 'master-denied';
+        p.textContent = 'Only the Ledger-Keeper may open this archive.';
+        body.appendChild(p);
+      });
+    }
+
+    updateBadge();
+    ensurePlayerName();
+
+    var badgeEl = document.getElementById('ledger-player-badge');
+    if (badgeEl) badgeEl.addEventListener('click', function(){ showNameModal(); });
+    var archiveLink = document.getElementById('ledger-archive-link');
+    if (archiveLink) archiveLink.addEventListener('click', renderMasterLedger);
+
+    return { getPlayerName: getPlayerName, ensurePlayerName: ensurePlayerName, recordScore: recordScore, renderMasterLedger: renderMasterLedger };
+  })();
+  window.Ledger = Ledger;
+
   /* ===== Chapter I: The Broken Pact ===== */
 (function(){
   "use strict";
 
   const STRATEGIES = {
     allCoop: {
-      name: "House Thorne — The Honor-Bound",
-      desc: "Never raids, season after season, no matter the provocation. The House that never joins a raiding war.",
+      name: "Thorne & Co. — The Honor-Bound",
+      desc: "Never undercuts, quarter after quarter, no matter the provocation. The firm that never starts a price war.",
       fn: (history) => 'C'
     },
     allDefect: {
-      name: "House Vrask — The Oathbreakers",
-      desc: "Raids the caravan every season without fail. Exploits any trust relentlessly.",
+      name: "Vrask Capital — The Oathbreakers",
+      desc: "Undercuts the price every quarter without fail. Exploits any trust relentlessly.",
       fn: (history) => 'D'
     },
     titForTat: {
-      name: "House Korrath — The Mirror",
-      desc: "Honors the pact first, then mirrors your last move exactly. Famously hard to outplay.",
+      name: "Korrath Group — The Mirror",
+      desc: "Holds price first, then mirrors your last move exactly. Famously hard to outplay.",
       fn: (history) => history.length === 0 ? 'C' : history[history.length-1].you
     },
     grim: {
-      name: "House Drammon — The Unforgiving",
-      desc: "Honors the pact until you raid once, then raids forever after. No second chances.",
+      name: "Drammon Partners — The Unforgiving",
+      desc: "Holds price until you undercut once, then undercuts forever after. No second chances.",
       fn: (history) => history.some(r => r.you === 'D') ? 'D' : 'C'
     },
     random: {
-      name: "The Freeblades — Hired Swords",
-      desc: "A mercenary company with no banner and no pattern. Some seasons they raid, some they don't — nobody knows why.",
+      name: "The Freelancers — Independent Operators",
+      desc: "No parent firm and no fixed pattern. Some quarters they undercut, some they don't — nobody knows why.",
       fn: () => Math.random() < 0.5 ? 'C' : 'D'
     },
     titFor2Tats: {
-      name: "House Veyne — The Patient",
-      desc: "Only retaliates after you raid twice running. More forgiving than House Korrath's mirror.",
+      name: "Veyne Industries — The Patient",
+      desc: "Only retaliates after you undercut twice running. More forgiving than Korrath Group's mirror.",
       fn: (history) => {
         if (history.length < 2) return 'C';
         const last = history[history.length-1], prev = history[history.length-2];
@@ -1196,10 +1431,10 @@
   };
 
   const FLAVOR = {
-    CC: ["Both Houses honored the pact. The Shiverpass stays quiet, and both treasuries stay healthy.", "Trust held, for now — the stewards of both Houses can breathe easy.", "Neither House reached for the easy coin. Both granaries thank them for it."],
-    CD: ["You honored the pact. They raided your caravan under cover of night.", "An old border trick: you played it steady, they didn't.", "That's the risk of honor: it only works if both sides keep their word."],
-    DC: ["You raided while they held firm: the caravan's gold is yours this season, at their expense.", "A short-term windfall. Not exactly honorable, but the treasury looks great.", "They held the pact. You didn't return the favor."],
-    DD: ["Mutual raiding, the one-shot Nash equilibrium. Nobody actually wins — just two granaries on fire.", "Fear of being raided bred more raiding. This is what a broken pact produces.", "Both of you protected your pride, and both of you lost the harvest."]
+    CC: ["Both firms held price. The market stays calm, and both P&amp;Ls stay healthy.", "Trust held, for now — both finance teams can breathe easy.", "Neither firm reached for the easy margin. Both balance sheets thank them for it."],
+    CD: ["You held price. They undercut you without warning.", "An old move: you played it steady, they didn't.", "That's the risk of holding price: it only works if both sides keep their word."],
+    DC: ["You undercut while they held firm: the extra margin is yours this quarter, at their expense.", "A short-term windfall. Not exactly collegial, but the P&amp;L looks great.", "They held price. You didn't return the favor."],
+    DD: ["Mutual undercutting, the one-shot Nash equilibrium. Nobody actually wins — just two margins on fire.", "Fear of being undercut bred more undercutting. This is what a broken pricing agreement produces.", "Both of you protected your pride, and both of you lost the margin."]
   };
 
   let state = null;
@@ -1285,10 +1520,10 @@
     setupSection.style.display = 'none';
     gameSection.classList.add('visible');
     gameoverBanner.classList.remove('visible');
-    oppStratLabel.textContent = STRATEGIES[state.strategy].name + (state.mode === 'unknown' ? ' - unknown length' : ' - 10 seasons');
+    oppStratLabel.textContent = STRATEGIES[state.strategy].name + (state.mode === 'unknown' ? ' - unknown length' : ' - 10 quarters');
     youScoreEl.textContent = '0';
     oppScoreEl.textContent = '0';
-    flavorText.textContent = "Decide this season's conduct on the Shiverpass: will you honor the pact, or raid the caravan?";
+    flavorText.textContent = "Decide this quarter's move: will you hold the price, or undercut it?";
     historyStrip.innerHTML = '';
     clearMatrixHighlight();
     updateRoundIndicator();
@@ -1305,9 +1540,9 @@
 
   function updateRoundIndicator(){
     if (state.mode === 'fixed'){
-      roundIndicator.innerHTML = 'Season <b>' + state.round + '</b> of <b>' + state.maxRounds + '</b>';
+      roundIndicator.innerHTML = 'Quarter <b>' + state.round + '</b> of <b>' + state.maxRounds + '</b>';
     } else {
-      roundIndicator.innerHTML = 'Season <b>' + state.round + '</b> <span style="opacity:0.6">(the pact\'s end is unknown)</span>';
+      roundIndicator.innerHTML = 'Quarter <b>' + state.round + '</b> <span style="opacity:0.6">(the agreement\'s end is unknown)</span>';
     }
   }
 
@@ -1353,7 +1588,7 @@
       // theory section promises could vanish after a single round, which
       // defeats the point of this mode. Players are never told the floor
       // exists, same as a real indefinitely-repeated game.
-      const MIN_ROUNDS_UNKNOWN = 5;
+      const MIN_ROUNDS_UNKNOWN = 8;
       const p = 0.88;
       continues = state.round < 40 && (state.round < MIN_ROUNDS_UNKNOWN || Math.random() < p);
     }
@@ -1373,12 +1608,15 @@
     state.over = true;
     setButtonsEnabled(false);
     let verdict;
-    if (state.youScore > state.oppScore) verdict = "House Ashford came out ahead.";
-    else if (state.youScore < state.oppScore) verdict = "The rival House came out ahead.";
-    else verdict = "A dead heat — pact and raid alike, in the end.";
-    gameoverBanner.innerHTML = '<b>The pact is settled</b> after ' + state.history.length + ' seasons. Final tally: House Ashford banked Ⓖ' + state.youScore + ', the rival House banked Ⓖ' + state.oppScore + '. ' + verdict;
+    if (state.youScore > state.oppScore) verdict = "Ashford & Co. came out ahead.";
+    else if (state.youScore < state.oppScore) verdict = "The rival firm came out ahead.";
+    else verdict = "A dead heat — price held and undercut alike, in the end.";
+    const c1Score = Math.max(0, Math.min(200, Math.round(state.youScore / (state.history.length * 3) * 100)));
+    gameoverBanner.innerHTML = '<b>The agreement is settled</b> after ' + state.history.length + ' quarters. Final tally: Ashford & Co. banked $' + state.youScore + 'M, the rival firm banked $' + state.oppScore + 'M. ' + verdict +
+      '<div class="stat-row"><div class="stat"><div class="lbl">Your score (vs. mutual-cooperation benchmark)</div><div class="v">' + c1Score + '</div></div></div>';
     gameoverBanner.classList.add('visible');
-    roundIndicator.innerHTML = 'Finished at season <b>' + state.history.length + '</b>';
+    roundIndicator.innerHTML = 'Finished at quarter <b>' + state.history.length + '</b>';
+    if (window.Ledger) window.Ledger.recordScore('ch1', 'I . Broken Pact', c1Score, 'Net banked', '$' + state.youScore + 'M');
   }
 
   function addHistoryItem(roundNum, youMove, oppMove){
@@ -1443,10 +1681,10 @@
 
   const ROLE_ORDER = ['retailer','wholesaler','distributor','factory'];
   const ROLE_META = {
-    retailer:    { label: 'Garrison Quartermaster', color: 'var(--retailer)',    hex: '#e0a940' },
-    wholesaler:  { label: "Keep's Castellan",       color: 'var(--wholesaler)',  hex: '#9c3b54' },
-    distributor: { label: 'Regional Seneschal',     color: 'var(--distributor)', hex: '#c98f3a' },
-    factory:     { label: 'Granary-Master',         color: 'var(--factory)',    hex: '#c23b46' }
+    retailer:    { label: 'Retailer',    color: 'var(--retailer)',    hex: '#e0a940' },
+    wholesaler:  { label: 'Wholesaler',  color: 'var(--wholesaler)',  hex: '#9c3b54' },
+    distributor: { label: 'Distributor', color: 'var(--distributor)', hex: '#c98f3a' },
+    factory:     { label: 'Factory',     color: 'var(--factory)',    hex: '#c23b46' }
   };
   const DOWNSTREAM_OF = { wholesaler: 'retailer', distributor: 'wholesaler', factory: 'distributor' };
 
@@ -1461,9 +1699,9 @@
   }
 
   const PATTERNS = {
-    classicStep: { name: 'The Siege Begins', desc: 'Steady 4 wagon-loads/week, then permanently jumps to 8/week at week 5 — the siege starts and never lets up. The original MIT scenario.' },
-    spike:       { name: 'The Harvest Feast', desc: 'Steady 4 wagon-loads/week, a two-week feast-tide spike to 12, then straight back down to 4.' },
-    steady:      { name: 'Peacetime Rationing (control)', desc: 'A flat 4 wagon-loads/week the whole game. Use this to see what "no bullwhip" looks like.' }
+    classicStep: { name: 'The Step Change', desc: 'Steady 4 units/week, then permanently jumps to 8/week at week 5 — demand steps up and never comes back down. The original MIT scenario.' },
+    spike:       { name: 'The Seasonal Spike', desc: 'Steady 4 units/week, a two-week holiday spike to 12, then straight back down to 4.' },
+    steady:      { name: 'Steady State (control)', desc: 'A flat 4 units/week the whole game. Use this to see what "no bullwhip" looks like.' }
   };
 
 
@@ -1650,7 +1888,7 @@
       const card = document.createElement('div');
       card.className = 'role-card glass';
       card.style.setProperty('--entity-color', meta.hex);
-      const incomingLabel = r === 'retailer' ? "The host's demand" : 'Incoming order';
+      const incomingLabel = r === 'retailer' ? "End-customer demand" : 'Incoming order';
       card.innerHTML =
         '<div class="role-name">' + meta.label + '</div>' +
         '<div class="role-sub">' + (r === 'factory' ? "the capital's granaries, no supplier above" : 'orders from the link above it in the chain') + '</div>' +
@@ -1658,12 +1896,12 @@
           '<div class="stat-box"><div class="lbl">In store</div><div class="v">' + rs.onHand + '</div></div>' +
           '<div class="stat-box ' + (rs.backlog > 0 ? 'bad' : '') + '"><div class="lbl">Backlog</div><div class="v">' + rs.backlog + '</div></div>' +
           '<div class="stat-box"><div class="lbl">' + incomingLabel + '</div><div class="v">' + rs._incomingOrderThisRound + '</div></div>' +
-          '<div class="stat-box"><div class="lbl">Cumulative cost</div><div class="v">Ⓖ' + rs.cumulativeCost.toFixed(0) + '</div></div>' +
+          '<div class="stat-box"><div class="lbl">Cumulative cost</div><div class="v">$' + rs.cumulativeCost.toFixed(0) + '</div></div>' +
         '</div>' +
         '<div class="order-input-wrap">' +
-          '<label>Your order this week (wagon-loads)</label>' +
+          '<label>Your order this week (units)</label>' +
           '<input type="number" min="0" max="' + MAX_ORDER + '" class="order-input" id="c2-order-' + r + '" value="' + suggestedOrder(r) + '" />' +
-          '<div class="suggestion">Naive order-up-to suggestion: <b>' + suggestedOrder(r) + '</b> — following this exactly every week is what causes the bullwhip. (Capped at ' + MAX_ORDER + ' wagon-loads/week.)</div>' +
+          '<div class="suggestion">Naive order-up-to suggestion: <b>' + suggestedOrder(r) + '</b> — following this exactly every week is what causes the bullwhip. (Capped at ' + MAX_ORDER + ' units/week.)</div>' +
         '</div>';
       roleGrid.appendChild(card);
     });
@@ -1742,19 +1980,22 @@
     const demandStdev = stdev(state.demand);
     const factoryStdev = stdev(state.roleState.factory.orderHistory);
     const amplification = demandStdev > 0 ? (factoryStdev / demandStdev) : 0;
-    const perRole = ROLE_ORDER.map(r => ROLE_META[r].label + ': Ⓖ' + state.roleState[r].cumulativeCost.toFixed(0)).join(' &nbsp;·&nbsp; ');
+    const perRole = ROLE_ORDER.map(r => ROLE_META[r].label + ': $' + state.roleState[r].cumulativeCost.toFixed(0)).join(' &nbsp;·&nbsp; ');
+    const c2Score = Math.max(0, Math.min(100, Math.round(100 / (1 + totalCost / 300))));
 
     gameoverBanner.innerHTML =
-      '<h3>The campaign ends — ' + MAX_WEEKS + ' weeks</h3>' +
+      '<h3>The supply chain run ends — ' + MAX_WEEKS + ' weeks</h3>' +
       '<div>' + perRole + '</div>' +
       '<div class="stat-row">' +
-        '<div class="stat"><div class="lbl">Total system cost</div><div class="v">Ⓖ' + totalCost.toFixed(0) + '</div></div>' +
+        '<div class="stat"><div class="lbl">Total system cost</div><div class="v">$' + totalCost.toFixed(0) + '</div></div>' +
         '<div class="stat"><div class="lbl">Demand volatility (std dev)</div><div class="v">' + demandStdev.toFixed(2) + '</div></div>' +
         '<div class="stat"><div class="lbl">Factory order volatility</div><div class="v">' + factoryStdev.toFixed(2) + '</div></div>' +
         '<div class="stat"><div class="lbl">Amplification factor</div><div class="v">' + amplification.toFixed(1) + 'x</div></div>' +
+        '<div class="stat"><div class="lbl">Your efficiency score</div><div class="v">' + c2Score + '</div></div>' +
       '</div>';
     gameoverBanner.classList.add('visible');
     advanceBtn.disabled = true;
+    if (window.Ledger) window.Ledger.recordScore('ch2', 'II . Long Supply', c2Score, 'Total system cost', '$' + totalCost.toFixed(0));
   }
 
   function startGame(){
@@ -1804,22 +2045,22 @@
   const MAX_BOATS = 30;
 
   const DIFFICULTIES = {
-    balanced:  { name: "The Saltmere's Bounty", desc: 'K=1000, growth rate 0.35. A healthy but not invincible stock.', K: 1000, r: 0.35, q: 0.01, collapseAt: 15 },
-    fragile:   { name: 'The Dying Tide',        desc: 'K=700, growth rate 0.22. Slower to recover from overfishing — the real-world case of long-lived, slow-breeding species.', K: 700, r: 0.22, q: 0.012, collapseAt: 12 },
-    resilient: { name: 'The Teeming Sea',       desc: 'K=1200, growth rate 0.5. Fast-breeding stock that can absorb more pressure before trouble starts.', K: 1200, r: 0.5, q: 0.009, collapseAt: 15 }
+    balanced:  { name: "Healthy Market", desc: 'K=1000, growth rate 0.35. A healthy but not invincible stock.', K: 1000, r: 0.35, q: 0.01, collapseAt: 15 },
+    fragile:   { name: 'Fragile Market', desc: 'K=700, growth rate 0.22. Slower to recover from overfishing — the real-world case of long-lived, slow-breeding species.', K: 700, r: 0.22, q: 0.012, collapseAt: 12 },
+    resilient: { name: 'Resilient Market', desc: 'K=1200, growth rate 0.5. Fast-breeding stock that can absorb more pressure before trouble starts.', K: 1200, r: 0.5, q: 0.009, collapseAt: 15 }
   };
 
   const COMPANIES = {
-    player:      { label: 'House Ashford', color: 'var(--player)',      hex: '#e0a940' },
-    aggressive:  { label: 'House Vrask',   color: 'var(--aggressive)', hex: '#c23b46' },
-    steady:      { label: 'House Korrath', color: 'var(--steady)',    hex: '#c98f3a' },
-    sustainable: { label: 'House Thorne',  color: 'var(--sustainable)', hex: '#5fa876' }
+    player:      { label: 'Ashford & Co.', color: 'var(--player)',      hex: '#e0a940' },
+    aggressive:  { label: 'Vrask Capital', color: 'var(--aggressive)', hex: '#c23b46' },
+    steady:      { label: 'Korrath Group', color: 'var(--steady)',    hex: '#c98f3a' },
+    sustainable: { label: 'Thorne & Co.',  color: 'var(--sustainable)', hex: '#5fa876' }
   };
   const COMPANY_ORDER = ['player','aggressive','steady','sustainable'];
   const COMPANY_NOTES = {
-    aggressive: 'Always sends out its full fleet, season after season, regardless of the shoal\'s health.',
-    steady: 'Sends the same fixed number of ships every season, never adjusting to the shoal.',
-    sustainable: 'Takes only half of the shoal\'s own current regrowth — genuine, deliberate restraint.'
+    aggressive: 'Always sends out its full fleet, year after year, regardless of the stock\'s health.',
+    steady: 'Sends the same fixed number of boats every year, never adjusting to the stock.',
+    sustainable: 'Takes only half of the stock\'s own current regrowth — genuine, deliberate restraint.'
   };
 
 
@@ -2021,7 +2262,7 @@
         '<div class="co-stats">' +
           '<div class="stat-box"><div class="lbl">Ships this year</div><div class="v">' + boatsDisplay + '</div></div>' +
           '<div class="stat-box"><div class="lbl">Catch this year</div><div class="v">' + catchDisplay + '</div></div>' +
-          '<div class="stat-box ' + (cs.cumulativeProfit < 0 ? 'bad' : 'good') + '"><div class="lbl">Cumulative profit</div><div class="v">Ⓖ' + cs.cumulativeProfit.toFixed(0) + '</div></div>' +
+          '<div class="stat-box ' + (cs.cumulativeProfit < 0 ? 'bad' : 'good') + '"><div class="lbl">Cumulative profit</div><div class="v">$' + cs.cumulativeProfit.toFixed(0) + '</div></div>' +
           '<div class="stat-box"><div class="lbl">Fleet cap</div><div class="v">' + MAX_BOATS + '</div></div>' +
         '</div>';
 
@@ -2097,21 +2338,24 @@
 
   function showGameOver(){
     const totalFish = COMPANY_ORDER.reduce((a,c) => a + state.companyState[c].catchHistory.reduce((x,y)=>x+y,0), 0);
-    const perRole = COMPANY_ORDER.map(c => COMPANIES[c].label + ': Ⓖ' + state.companyState[c].cumulativeProfit.toFixed(0)).join(' &nbsp;·&nbsp; ');
+    const perRole = COMPANY_ORDER.map(c => COMPANIES[c].label + ': $' + state.companyState[c].cumulativeProfit.toFixed(0)).join(' &nbsp;·&nbsp; ');
+    const c3Score = Math.max(0, Math.min(100, Math.round(50 + state.companyState.player.cumulativeProfit / 40)));
 
     gameoverBanner.classList.toggle('collapse', state.collapsed);
     gameoverBanner.innerHTML =
       (state.collapsed
-        ? '<h3>The Saltmere has collapsed</h3><div>The shared stock fell to ' + Math.round(state.stock) + ' in year ' + (state.round - 1) + ' and can no longer support fishing. Every House loses the resource at once — including whoever was "winning" on profit right up to the end.</div>'
-        : '<h3>The season\'s fishing ends — ' + MAX_YEARS + ' years</h3><div>The Saltmere survived the full game at a final stock of ' + Math.round(state.stock) + ' / ' + state.cfg.K + '.</div>'
+        ? '<h3>The fishery has collapsed</h3><div>The shared stock fell to ' + Math.round(state.stock) + ' in year ' + (state.round - 1) + ' and can no longer support fishing. Every firm loses the resource at once — including whoever was "winning" on profit right up to the end.</div>'
+        : '<h3>The fishing season ends — ' + MAX_YEARS + ' years</h3><div>The fishery survived the full game at a final stock of ' + Math.round(state.stock) + ' / ' + state.cfg.K + '.</div>'
       ) +
       '<div style="margin-top:10px">' + perRole + '</div>' +
       '<div class="stat-row">' +
-        '<div class="stat"><div class="lbl">Total silverfin caught (all Houses)</div><div class="v">' + totalFish.toFixed(0) + '</div></div>' +
+        '<div class="stat"><div class="lbl">Total fish caught (all firms)</div><div class="v">' + totalFish.toFixed(0) + '</div></div>' +
         '<div class="stat"><div class="lbl">Final stock</div><div class="v">' + Math.round(state.stock) + '</div></div>' +
+        '<div class="stat"><div class="lbl">Your fleet score</div><div class="v">' + c3Score + '</div></div>' +
       '</div>';
     gameoverBanner.classList.add('visible');
     advanceBtn.disabled = true;
+    if (window.Ledger) window.Ledger.recordScore('ch3', 'III . Shared Tides', c3Score, 'Cumulative profit', '$' + state.companyState.player.cumulativeProfit.toFixed(0));
   }
 
   function startGame(){
@@ -2156,36 +2400,36 @@
   const MAX_ROUNDS = 8;
 
   const ISSUES = [
-    { key: 'equity', label: "Lands &amp; Levies Retained (House Ashford's share)",
-      levels: ['Ashford 50% / Korrath 25% / Veyne 25%', 'Ashford 42.5% / Korrath 28.75% / Veyne 28.75%', 'Ashford 35% / Korrath 32.5% / Veyne 32.5%', 'Ashford 27.5% / Korrath 36.25% / Veyne 36.25%', 'Ashford 20% / Korrath 40% / Veyne 40%'] },
-    { key: 'control', label: 'Council Seats',
-      levels: ['Ashford leads the council solely', 'Ashford leads, Korrath holds a seat', 'Joint / rotating council control', 'Korrath leads, Veyne holds a seat', 'Veyne leads the council solely'] },
-    { key: 'timeline', label: 'Truce Duration Before the Next Harvest Tithe',
-      levels: ['3 months (a rushed truce)', '6 months', '9 months', '12 months', '18 months (a generous truce)'] },
-    { key: 'rnd', label: 'Steel vs. Silver (army vs. trade-coin allocation)',
-      levels: ['40% Steel / 60% Silver', '30% Steel / 70% Silver', '20% Steel / 80% Silver', '10% Steel / 90% Silver', '5% Steel / 95% Silver'] }
+    { key: 'equity', label: "Equity Retained (Ashford &amp; Co.'s share)",
+      levels: ['Ashford & Co. 50% / Korrath Group 25% / Veyne Industries 25%', 'Ashford & Co. 42.5% / Korrath Group 28.75% / Veyne Industries 28.75%', 'Ashford & Co. 35% / Korrath Group 32.5% / Veyne Industries 32.5%', 'Ashford & Co. 27.5% / Korrath Group 36.25% / Veyne Industries 36.25%', 'Ashford & Co. 20% / Korrath Group 40% / Veyne Industries 40%'] },
+    { key: 'control', label: 'Board Control',
+      levels: ['Ashford & Co. controls the board solely', 'Ashford & Co. leads, Korrath Group holds a seat', 'Joint / rotating board control', 'Korrath Group leads, Veyne Industries holds a seat', 'Veyne Industries controls the board solely'] },
+    { key: 'timeline', label: 'Lock-Up Period Before Next Funding Round',
+      levels: ['3 months (a rushed lock-up)', '6 months', '9 months', '12 months', '18 months (a generous lock-up)'] },
+    { key: 'rnd', label: 'R&amp;D vs. Growth Spend (engineering vs. go-to-market allocation)',
+      levels: ['40% R&D / 60% Growth', '30% R&D / 70% Growth', '20% R&D / 80% Growth', '10% R&D / 90% Growth', '5% R&D / 95% Growth'] }
   ];
   const ISSUE_KEYS = ISSUES.map(i => i.key);
 
   const PARTIES = {
-    nova:   { label: 'House Ashford (You)', color: 'var(--nova)',   hex: '#e0a940', bestAt1: true,
+    nova:   { label: 'Ashford & Co. (You)', color: 'var(--nova)',   hex: '#e0a940', bestAt1: true,
       weights: { equity: 20, control: 35, timeline: 20, rnd: 25 }, reservation: 30, impasseValue: 15 },
-    atlas:  { label: 'House Korrath', color: 'var(--atlas)', hex: '#c98f3a', bestAt1: false,
+    atlas:  { label: 'Korrath Group', color: 'var(--atlas)', hex: '#c98f3a', bestAt1: false,
       weights: { equity: 30, control: 20, timeline: 30, rnd: 20 }, reservation: 65, impasseValue: 33 },
-    zenith: { label: 'House Veyne', color: 'var(--zenith)', hex: '#9c3b54', bestAt1: false,
+    zenith: { label: 'Veyne Industries', color: 'var(--zenith)', hex: '#9c3b54', bestAt1: false,
       weights: { equity: 35, control: 10, timeline: 15, rnd: 40 }, reservation: 65, impasseValue: 33 }
   };
   const AI_PARTIES = ['atlas', 'zenith'];
 
   const AI_PAIN_LINES = {
-    atlas: { equity: "This share still doesn't reflect the host we're committing. We need more land and levies.",
-      control: "We're leading this host — we need a real council seat and real say, not just swords.",
-      timeline: "This truce is too short. A generous truce is how you avoid marching into a bad winter.",
-      rnd: "Too much is still going to steel instead of proving out the trade routes for next season." },
-    zenith: { equity: "Our ships are carrying real risk on this venture. The share needs to reflect that.",
-      control: "We're comfortable with a lighter hand on the council, honestly — governance isn't our fight.",
-      timeline: "We'd like to see a longer truce before the next tithe comes due, but we're not rigid on it.",
-      rnd: "There's too much still earmarked for steel. We'd rather see it spent widening the trade routes." }
+    atlas: { equity: "This share still doesn't reflect the capital we're committing. We need more equity.",
+      control: "We're leading this venture — we need real board representation, not just capital.",
+      timeline: "This lock-up is too short. A longer lock-up is how you avoid a messy next round.",
+      rnd: "Too much is still going to R&D instead of proving out go-to-market for next quarter." },
+    zenith: { equity: "Our network is carrying real risk on this venture. The share needs to reflect that.",
+      control: "We're comfortable with a lighter hand on the board, honestly — governance isn't our focus.",
+      timeline: "We'd like to see a longer lock-up before the next round, but we're not rigid on it.",
+      rnd: "There's too much still earmarked for R&D. We'd rather see it spent widening distribution." }
   };
 
   const briefingSection = document.getElementById('c4-briefing');
@@ -2390,6 +2634,8 @@
     outcomeBanner.innerHTML = html;
     outcomeBanner.classList.add('visible');
     proposeBtn.disabled = true;
+    const c4Score = state.dealReached ? Math.round(novaScore) : Math.round(PARTIES.nova.impasseValue);
+    if (window.Ledger) window.Ledger.recordScore('ch4', 'IV . Alliance Accord', c4Score, 'Deal value', c4Score + ' / 100');
   }
 
   function propose(){

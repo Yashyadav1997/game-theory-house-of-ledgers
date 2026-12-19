@@ -173,7 +173,7 @@ export default function SharedTides() {
               <div className="grid gap-2.5" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(170px,1fr))" }}>
                 {(Object.keys(DIFFICULTIES) as DifficultyKey[]).map((key) => (
                   <div key={key} role="button" tabIndex={0} onClick={() => setSelectedDifficulty(key)} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && setSelectedDifficulty(key)}
-                    className="glass-sm p-3 text-left cursor-pointer"
+                    className={"glass-sm p-3 text-left cursor-pointer" + (selectedDifficulty === key ? " card-select-pulse" : "")}
                     style={selectedDifficulty === key ? { borderColor: "var(--ocean)", background: "rgba(63,127,176,0.12)", boxShadow: "0 0 0 1px rgba(63,127,176,0.3)" } : undefined}>
                     <div className="font-semibold text-sm mb-1">{DIFFICULTIES[key].name}</div>
                     <div className="text-xs leading-[1.4]" style={{ color: "var(--text-dim)" }}>{DIFFICULTIES[key].desc}</div>

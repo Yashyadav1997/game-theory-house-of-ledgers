@@ -203,7 +203,7 @@ export default function BrokenPact() {
                     tabIndex={0}
                     onClick={() => setSelectedStrategy(key)}
                     onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && setSelectedStrategy(key)}
-                    className="glass-sm p-3 text-left cursor-pointer transition-all hover:-translate-y-0.5"
+                    className={"glass-sm p-3 text-left cursor-pointer transition-all hover:-translate-y-0.5" + (selectedStrategy === key ? " card-select-pulse" : "")}
                     style={selectedStrategy === key ? { borderColor: "var(--gold)", background: "linear-gradient(135deg, rgba(224,169,64,0.12), rgba(156,59,84,0.1))", boxShadow: "0 0 0 1px rgba(224,169,64,0.25)" } : undefined}
                   >
                     <div className="font-semibold text-sm mb-1">{s.name}</div>
@@ -222,7 +222,7 @@ export default function BrokenPact() {
                     key={m}
                     type="button"
                     onClick={() => setSelectedMode(m)}
-                    className="flex-1 glass-sm p-3.5 text-left text-[13px] font-semibold cursor-pointer"
+                    className={"flex-1 glass-sm p-3.5 text-left text-[13px] font-semibold cursor-pointer" + (selectedMode === m ? " card-select-pulse" : "")}
                     style={{ color: "var(--text)", fontFamily: "var(--font-body)", ...(selectedMode === m ? { borderColor: "var(--burgundy)", background: "linear-gradient(135deg, rgba(156,59,84,0.14), rgba(224,169,64,0.08))", boxShadow: "0 0 0 1px rgba(156,59,84,0.3)" } : {}) }}
                   >
                     {m === "fixed" ? "Fixed — 10 quarters" : "Unknown length"}

@@ -220,7 +220,7 @@ export default function LongSupply() {
               <div className="grid gap-2.5" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(170px,1fr))" }}>
                 {(Object.keys(PATTERNS) as PatternKey[]).map((key) => (
                   <div key={key} role="button" tabIndex={0} onClick={() => setSelectedPattern(key)} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && setSelectedPattern(key)}
-                    className="glass-sm p-3 text-left cursor-pointer"
+                    className={"glass-sm p-3 text-left cursor-pointer" + (selectedPattern === key ? " card-select-pulse" : "")}
                     style={selectedPattern === key ? { borderColor: "var(--gold)", background: "linear-gradient(135deg, rgba(224,169,64,0.12), rgba(181,106,60,0.1))", boxShadow: "0 0 0 1px rgba(224,169,64,0.25)" } : undefined}>
                     <div className="font-semibold text-sm mb-1">{PATTERNS[key].name}</div>
                     <div className="text-xs leading-[1.4]" style={{ color: "var(--text-dim)" }}>{PATTERNS[key].desc}</div>
@@ -233,7 +233,7 @@ export default function LongSupply() {
               <div className="flex gap-2.5 mb-4.5">
                 {[1, 2, 3].map((n) => (
                   <button key={n} type="button" onClick={() => setSelectedLeadTime(n)}
-                    className="flex-1 glass-sm py-3 text-sm cursor-pointer"
+                    className={"flex-1 glass-sm py-3 text-sm cursor-pointer" + (selectedLeadTime === n ? " card-select-pulse" : "")}
                     style={selectedLeadTime === n ? { borderColor: "var(--copper)", background: "rgba(181,106,60,0.15)" } : undefined}>
                     {n} {n === 1 ? "week" : "weeks"}
                   </button>

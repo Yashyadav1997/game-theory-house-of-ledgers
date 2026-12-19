@@ -268,7 +268,7 @@ export default function AllianceAccord() {
                         tabIndex={0}
                         onClick={() => { setPkg({ ...pkg, [issue.key]: lvl }); setAfterSubmit(false); }}
                         onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && setPkg({ ...pkg, [issue.key]: lvl })}
-                        className="px-3 py-2 rounded-lg border text-xs cursor-pointer flex-1 min-w-[140px]"
+                        className={"px-3 py-2 rounded-lg border text-xs cursor-pointer flex-1 min-w-[140px]" + (active ? " card-select-pulse" : "")}
                         style={active ? { borderColor: "var(--gold)", background: "rgba(224,169,64,0.12)" } : { borderColor: "var(--border)", background: "rgba(255,255,255,0.02)", color: "var(--text-dim)" }}
                       >
                         {lv}

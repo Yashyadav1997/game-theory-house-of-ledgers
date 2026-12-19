@@ -4,6 +4,7 @@ import TorchField from "../components/TorchField";
 interface Chapter {
   to: string;
   num: string;
+  numeral: string;
   emoji: string;
   title: string;
   desc: string;
@@ -16,6 +17,7 @@ const CHAPTERS: Chapter[] = [
   {
     to: "/broken-pact",
     num: "Chapter I",
+    numeral: "I",
     emoji: "⚔️",
     title: "The Broken Pact",
     desc: "A repeated Prisoner's Dilemma over a shared distribution corridor. Hold the price, or undercut it — against six rival temperaments, in a market where the game might end on a known quarter, or never tell you when the last one falls.",
@@ -26,6 +28,7 @@ const CHAPTERS: Chapter[] = [
   {
     to: "/long-supply",
     num: "Chapter II",
+    numeral: "II",
     emoji: "🌾",
     title: "The Long Supply",
     desc: "Run Ashford & Co.'s supply chain through a demand surge across four links of command: Retailer, Wholesaler, Distributor, Factory. Each link sees only its own orders and inventory — watch a small, honest change in demand become a wild, expensive swing by the time it reaches the Factory.",
@@ -36,6 +39,7 @@ const CHAPTERS: Chapter[] = [
   {
     to: "/shared-tides",
     num: "Chapter III",
+    numeral: "III",
     emoji: "🌊",
     title: "The Shared Tides",
     desc: "Four firms, one shared fish stock in the North Strait. No firm owns the water, none pays for depleting it, and none can stop another from fishing. Decide how many boats to send out — and watch what everyone acting rationally does to a commons that belongs to no one.",
@@ -46,6 +50,7 @@ const CHAPTERS: Chapter[] = [
   {
     to: "/alliance-accord",
     num: "Chapter IV",
+    numeral: "IV",
     emoji: "💍",
     title: "The Alliance Accord",
     desc: "Broker a three-firm joint venture with Korrath Group and Veyne Industries. No firm can see the others' true priorities — but every counter-offer reveals what they actually value. Grow the pie before you argue about how to split it.",
@@ -118,7 +123,7 @@ export default function GreatHall() {
             tabIndex={0}
             onClick={() => navigate(c.to)}
             onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && navigate(c.to)}
-            className="relative text-left p-7 cursor-pointer border rounded-[var(--radius)] transition-all duration-200 hover:-translate-y-1"
+            className="group relative overflow-hidden text-left p-7 cursor-pointer border rounded-[var(--radius)] transition-all duration-200 hover:-translate-y-1"
             style={{
               background: "var(--surface)",
               borderColor: "var(--border)",
@@ -135,7 +140,28 @@ export default function GreatHall() {
               e.currentTarget.style.borderColor = "var(--border)";
               e.currentTarget.style.borderTopColor = c.accent;
             }}
+            onMouseMove={(e) => {
+              const rect = e.currentTarget.getBoundingClientRect();
+              e.currentTarget.style.setProperty("--mx", `${((e.clientX - rect.left) / rect.width) * 100}%`);
+              e.currentTarget.style.setProperty("--my", `${((e.clientY - rect.top) / rect.height) * 100}%`);
+            }}
           >
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+              style={{
+                WebkitMaskImage: "radial-gradient(140px at var(--mx, 50%) var(--my, 50%), black 0%, transparent 100%)",
+                maskImage: "radial-gradient(140px at var(--mx, 50%) var(--my, 50%), black 0%, transparent 100%)",
+                background: `radial-gradient(140px at var(--mx, 50%) var(--my, 50%), ${c.glow}, transparent 70%)`,
+              }}
+            >
+              <span
+                className="select-none font-black"
+                style={{ fontFamily: "var(--font-display)", fontSize: 150, color: c.accent, opacity: 0.28, lineHeight: 1 }}
+              >
+                {c.numeral}
+              </span>
+            </div>
             <div className="text-[11px] uppercase mb-2.5" style={{ fontFamily: "var(--font-mono)", letterSpacing: "0.12em", color: c.accent }}>
               {c.num}
             </div>

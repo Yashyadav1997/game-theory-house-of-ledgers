@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg: #0b0907;
+    --bg2: #120d09;
+    --surface: rgba(255, 240, 210, 0.045);
+    --surface-strong: rgba(255, 240, 210, 0.08);
+    --border: rgba(255, 220, 170, 0.1);
+    --border-strong: rgba(255, 220, 170, 0.18);
+    --text: #f3ead9;
+    --text-dim: #b3a38a;
+    --text-faint: #7a6c58;
+
+    --cooperate: #5fa876;
+    --cooperate-dim: #16301f;
+    --defect: #c23b46;
+    --defect-dim: #3a151a;
+
+    /* House Ashford gold is the constant thread; each chapter pairs it with its own accent. */
+    --gold: #e0a940;
+    --burgundy: #9c3b54;
+    --copper: #b56a3c;
+    --ocean: #3f7fb0;
+    --purple: #7a4fa0;
+
+    --accent-a: var(--gold);
+    --accent-b: var(--burgundy);
+    --gradient: linear-gradient(135deg, var(--accent-a), var(--accent-b));
+
+    --radius: 18px;
+    --radius-sm: 12px;
+
+    --font-head: "Cinzel", "Space Grotesk", ui-sans-serif, system-ui, serif;
+    --font-display: "Manufacturing Consent", "UnifrakturMaguntia", "Old English Text MT", serif;
+    --font-body: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    margin: 0;
+    font-family: var(--font-body);
+    color: var(--text);
+    background: var(--bg);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .glass {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+  }
+  .glass-sm {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.fade-up {
+  animation: fadeUp 0.6s ease both;
+}
+
+@keyframes popIn {
+  0% {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.pop {
+  animation: popIn 0.25s ease both;
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+.gradient-text {
+  background: var(--gradient);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientShift 7s ease infinite;
+}
+
+@keyframes drift1 {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(40px, 30px);
+  }
+}
+@keyframes drift2 {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-30px, -40px);
+  }
+}
